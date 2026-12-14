@@ -1,0 +1,635 @@
+/* ---------- 1. Hero con cotizador ---------- */
+.hero2 {
+  position: relative;
+  isolation: isolate;
+  background: var(--blue);
+  color: #dce5f0;
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+.hero2__bg.smart-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--blue);
+}
+.hero2::before {
+  /* Velo de marca para que el texto se lea sobre la foto */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(26, 43, 64, 0.92) 0%, rgba(46, 72, 105, 0.78) 45%, rgba(46, 72, 105, 0.35) 100%),
+    linear-gradient(0deg, rgba(26, 43, 64, 0.6), transparent 50%);
+}
+.hero2__inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: end;
+}
+@media (min-width: 1040px) {
+  .hero2__inner {
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    min-height: min(640px, calc(100vh - var(--header-h) - 8rem));
+  }
+}
+.hero2 h1 {
+  color: #fff;
+  font-size: clamp(3.2rem, 1.8rem + 6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  max-width: 9ch;
+}
+.hero2 h1 span {
+  color: var(--yellow);
+}
+.hero2__lead {
+  margin-top: 1.4rem;
+  font-size: var(--lead);
+  line-height: 1.45;
+  max-width: 30rem;
+  color: #e3eaf3;
+}
+.hero2__board {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.hero2__board-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #b9c8da;
+}
+.hero2__flap.split-flap-text {
+  font-family: var(--font);
+  font-weight: 600;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .hero2__flap.split-flap-text {
+    --split-flap-font-size: 22px !important;
+    --split-flap-gap: 3px !important;
+  }
+}
+.hero2__fine {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  color: #c9d6e5;
+  text-align: center;
+}
+
+/* ---------- 2. Confianza ---------- */
+.trust2 {
+  border-bottom: 1px solid var(--line);
+}
+.trust2__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 1.35rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+}
+.trust2__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem 2rem;
+  padding-block: 2rem;
+}
+.trust2__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.trust2__list strong {
+  display: block;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+.trust2__list li span span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- 3. Destinos ---------- */
+.section .accordion-gallery {
+  margin-top: 0.5rem;
+}
+
+/* ---------- 4. Declaración ---------- */
+.statement {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.statement__reveal.scroll-reveal {
+  margin: 0;
+  max-width: 18ch;
+  margin-inline: auto;
+  text-align: center;
+}
+.statement__text.scroll-reveal-text {
+  font-size: clamp(2.2rem, 1.2rem + 4vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* ---------- 5. Mosaico de servicios ---------- */
+.bento {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bento__tile--visas,
+  .bento__tile--transfer {
+    grid-column: span 2;
+  }
+  .bento__fees {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+.bento__tile {
+  border-radius: 28px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.bento__tile h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.bento__tile > p {
+  color: var(--muted);
+  max-width: 40ch;
+}
+.bento__tile .link-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.bento__icon {
+  color: var(--blue);
+}
+.bento__tile--visas {
+  background: var(--blue);
+  color: #dce5f0;
+}
+.bento__tile--visas h3 {
+  color: #fff;
+}
+.bento__tile--visas > p {
+  color: #c9d6e5;
+}
+.bento__tile--visas .bento__icon {
+  color: var(--yellow);
+}
+.bento__fees {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.bento__fees a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 0.25rem;
+  min-height: 52px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.bento__fees a:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+}
+.bento__fees strong {
+  font-size: 1.35rem;
+  color: var(--yellow);
+}
+.bento__tile--visas .cta-row {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.bento__tile--students {
+  background: #fff;
+}
+.bento__tile--insurance {
+  background: #fff;
+}
+.bento__big {
+  font-size: clamp(3rem, 2.4rem + 2.5vw, 4.25rem);
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  display: grid;
+}
+.bento__big small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.bento__tile--transfer {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+@media (min-width: 700px) {
+  .bento__tile--transfer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.route::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 27px;
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--blue) 50%, transparent 0);
+  background-size: 10px 2px;
+}
+.route li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+.route li .ib {
+  border-radius: 50%;
+}
+.route li {
+  text-align: center;
+  font-size: 0.82rem;
+}
+.bento__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bento__pct {
+  font-size: clamp(2.8rem, 2.2rem + 2vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--blue);
+  line-height: 1;
+}
+
+/* Sello 50% */
+.stamp {
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--blue);
+  outline: 1.5px solid var(--blue);
+  outline-offset: -10px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--blue);
+  transform: rotate(-8deg);
+}
+.stamp__top,
+.stamp__bottom {
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.stamp__big {
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- 6. FAQ ---------- */
+.faq2 {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 960px) {
+  .faq2 {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+.faq2__lead {
+  margin-top: 1rem;
+}
+.faq2__facts {
+  margin: 2rem 0 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.faq2__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--line);
+}
+.faq2__facts dt {
+  color: var(--muted);
+}
+.faq2__facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--blue);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.status--pending {
+  background: var(--yellow-100);
+  color: #7a5410;
+  border: 1px solid #ecd39b;
+}
+
+/* ---------- 7. Contacto ---------- */
+.contact2 {
+  background: var(--blue-900);
+  color: #dce5f0;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.contact2 h2 {
+  color: #fff;
+}
+.contact2 .lead {
+  margin-top: 1rem;
+}
+.contact2__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .contact2__grid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+  }
+}
+.contact2__card {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.1rem;
+}
+.contact2__card p {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0.8rem;
+  color: #fff;
+  margin: 0;
+}
+.contact2__card svg {
+  color: var(--yellow);
+  margin-top: 0.2rem;
+}
+.contact2__card small {
+  display: block;
+  color: #b9c8da;
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
+/* ---------- Banda oscura ---------- */
+.night {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--blue-900);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+.night__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.55;
+}
+.night__text.scroll-reveal-text {
+  color: #fff;
+}
+.night__lead {
+  margin: 1.25rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+  color: #c9d6e5;
+  font-size: var(--lead);
+}
+.night__carousel {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  height: clamp(380px, 46vw, 480px);
+  position: relative;
+}
+.night .cta-row {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Traslado animado ---------- */
+.transfer-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.transfer-sub {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.bento__tile--transfer {
+  grid-template-columns: 1fr !important;
+}
+.route2 {
+  position: relative;
+  padding-top: 0.5rem;
+}
+.route2 ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.route2 li {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-align: center;
+}
+.route2 li .ib {
+  border-radius: 50%;
+}
+.route2__line {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: calc(0.5rem + 27px);
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--line-strong) 50%, transparent 0);
+  background-size: 10px 2px;
+}
+.route2__car {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  color: var(--yellow-600);
+  animation: drive 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes drive {
+  0% {
+    left: 0%;
+    transform: scaleX(1);
+  }
+  45% {
+    left: calc(100% - 30px);
+    transform: scaleX(1);
+  }
+  50% {
+    left: calc(100% - 30px);
+    transform: scaleX(-1);
+  }
+  95% {
+    left: 0%;
+    transform: scaleX(-1);
+  }
+  100% {
+    left: 0%;
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Franja de servicios (LogoLoop) ---------- */
+.loop-band {
+  padding-block: 2.5rem;
+  border-block: 1px solid var(--line);
+}
+.loop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 56px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.loop-chip:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.star-cta {
+  font-weight: 600;
+  font-size: 1.02rem;
+  text-decoration: none;
+}
+.star-cta > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding-inline: 1.6rem;
+}
+
+.loop-band .logoloop__node,
+.loop-band .loop-chip {
+  font-size: 1rem;
+}
+.loop-band .loop-chip svg {
+  width: 26px;
+  height: 26px;
+}
+.night .circular-carousel__caption {
+  color: #fff;
+  bottom: 0;
+  gap: 10px;
+}
+.night .circular-carousel__subtitle {
+  color: #c9d6e5;
+  opacity: 1;
+}
+.night .circular-carousel__count {
+  opacity: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  gap: 4px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.night .circular-carousel__digit,
+.night .circular-carousel__reel > span {
+  height: 1.25em;
+}
+.night .circular-carousel__slash {
+  color: var(--yellow);
+  opacity: 1;
+}
+.night .circular-carousel__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.cta-row:has(.star-cta) {
+  overflow: clip;
+  overflow-clip-margin: 24px;
+  padding: 0.5rem;
+}
+@media (max-width: 600px) {
+  .cta-row:has(.star-cta) {
+    overflow: hidden;
+  }
+}

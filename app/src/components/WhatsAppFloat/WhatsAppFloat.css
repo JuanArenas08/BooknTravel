@@ -1,0 +1,35 @@
+.wa-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 58px;
+  min-width: 58px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgba(10, 40, 25, 0.6);
+  transition: transform 0.2s var(--ease), background-color 0.2s;
+}
+.wa-float:hover {
+  background: var(--blue-700);
+  transform: translateY(-2px);
+}
+.wa-float__label {
+  display: none;
+  padding-right: 6px;
+}
+@media (min-width: 900px) {
+  .wa-float__label {
+    display: inline;
+  }
+}
+.wa-float {
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}

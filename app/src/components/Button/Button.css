@@ -1,0 +1,112 @@
+.btn {
+  --btn-bg: var(--yellow);
+  --btn-fg: var(--blue-900);
+  --btn-bd: var(--yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1rem/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--yellow-600);
+  --btn-bd: var(--yellow-600);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--blue);
+  --btn-bd: var(--blue);
+}
+.btn--secondary:hover {
+  --btn-bg: var(--blue);
+  --btn-fg: #fff;
+}
+
+.btn--ghost-light {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-bd: rgba(255, 255, 255, 0.55);
+}
+.btn--ghost-light:hover {
+  --btn-bd: #fff;
+  --btn-bg: rgba(255, 255, 255, 0.08);
+}
+
+.btn--whatsapp {
+  --btn-bg: #fff;
+  --btn-fg: var(--blue);
+  --btn-bd: var(--line-strong);
+}
+.btn--whatsapp svg {
+  color: #1c8a4b;
+}
+.btn--whatsapp:hover {
+  --btn-bd: var(--blue);
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+}
+.btn--block {
+  width: 100%;
+}
+
+/* v3: acciones más claras */
+.btn {
+  min-height: 54px;
+  padding-inline: 1.6rem;
+  font-size: 1.02rem;
+  letter-spacing: -0.005em;
+}
+.btn--primary {
+  box-shadow: 0 10px 22px -14px rgba(160, 110, 20, 0.9);
+}
+.btn svg {
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover > svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+.btn--secondary:hover {
+  box-shadow: 0 10px 22px -14px rgba(26, 43, 64, 0.8);
+}
+.btn--sm {
+  min-height: 46px;
+}

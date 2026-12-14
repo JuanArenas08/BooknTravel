@@ -1,0 +1,80 @@
+.va {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.va * {
+  transform-box: view-box;
+}
+.va-shake {
+  transform-origin: 80px 70px;
+  animation: va-shake 3.2s ease-in-out infinite;
+}
+@keyframes va-shake {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  68% { transform: rotate(-4deg) translateY(-2px); }
+  76% { transform: rotate(3deg) translateY(1px); }
+  84% { transform: rotate(-2deg); }
+}
+.va-spark {
+  transform-origin: 80px 24px;
+  animation: va-spark 2.6s ease-in-out infinite;
+}
+@keyframes va-spark {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.va-scan {
+  animation: va-scan 5s ease-in-out infinite;
+}
+@keyframes va-scan {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, -18px); }
+}
+.va-tag {
+  transform-origin: 124px 40px;
+  animation: va-tag 3.4s ease-in-out infinite;
+}
+@keyframes va-tag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+.va-check {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  animation: va-check 4.5s ease-out infinite;
+}
+.va-check--1 { animation-delay: 0.45s; }
+.va-check--2 { animation-delay: 0.9s; }
+@keyframes va-check {
+  0% { stroke-dashoffset: 22; }
+  15%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 22; }
+}
+.va-beat {
+  transform-origin: 105px 74px;
+  animation: va-beat 1.8s ease-in-out infinite;
+}
+@keyframes va-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+.va-orbit {
+  transform-origin: 80px 62px;
+  animation: va-orbit 6s ease-in-out infinite alternate;
+}
+@keyframes va-orbit {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(40deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .va * {
+    animation: none !important;
+  }
+  .va-check {
+    stroke-dashoffset: 0;
+  }
+}

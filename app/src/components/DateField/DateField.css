@@ -1,0 +1,73 @@
+.datefield__box {
+  position: relative;
+}
+.datefield__input {
+  padding-right: 3.4rem !important;
+  letter-spacing: 0.02em;
+}
+.datefield__btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.datefield__btn:hover,
+.datefield__btn[aria-expanded='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+.datefield__pop {
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -24px rgba(26, 43, 64, 0.45);
+  transform-origin: top left;
+}
+
+.datefield__pop .rdp-root {
+  --rdp-accent-color: var(--blue);
+  --rdp-accent-background-color: var(--blue-100);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  --rdp-selected-border: 2px solid var(--blue);
+  --rdp-today-color: var(--yellow-600);
+  font-family: var(--font);
+  font-size: 0.92rem;
+  margin: 0;
+}
+.datefield__pop .rdp-selected .rdp-day_button {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+.datefield__pop .rdp-caption_label {
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: capitalize;
+}
+.datefield__pop .rdp-weekday {
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.datefield__pop .rdp-chevron {
+  fill: var(--blue);
+}
+.datefield--compact .field__label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}

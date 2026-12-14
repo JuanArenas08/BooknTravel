@@ -1,0 +1,41 @@
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  background: rgba(26, 43, 64, 0.75);
+  border: 1px solid rgba(236, 186, 83, 0.4);
+  color: #fff;
+  text-decoration: none;
+}
+.promo__head {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.promo__head svg {
+  color: var(--yellow);
+  flex: none;
+}
+.promo__head small {
+  display: block;
+  color: #c9d6e5;
+}
+.promo__clock {
+  display: flex;
+  gap: 0.6rem;
+}
+.promo__unit {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+.promo__unit small {
+  font-size: 0.72rem;
+  color: #c9d6e5;
+  margin-top: 0.2rem;
+}

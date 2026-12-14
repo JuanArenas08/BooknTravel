@@ -1,0 +1,22 @@
+.section-nav {
+  position: fixed;
+  left: max(16px, calc((100vw - var(--wrap)) / 2 - 190px));
+  top: 50%;
+  z-index: 20;
+  translate: -12px -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), translate 0.35s var(--ease);
+  font-family: var(--font);
+  font-weight: 500;
+}
+.section-nav.is-on {
+  opacity: 1;
+  translate: 0 -50%;
+  pointer-events: auto;
+}
+@media (max-width: 1499px) {
+  .section-nav {
+    display: none;
+  }
+}

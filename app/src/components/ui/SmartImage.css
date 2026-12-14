@@ -1,0 +1,30 @@
+.smart-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blue-100);
+}
+.smart-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s var(--ease);
+}
+.smart-img--loading img,
+.smart-img--error img {
+  opacity: 0;
+}
+.smart-img__skeleton.MuiSkeleton-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  background-color: rgba(46, 72, 105, 0.14);
+}
+.on-blue .smart-img__skeleton.MuiSkeleton-root,
+.smart-img--dark .smart-img__skeleton.MuiSkeleton-root {
+  background-color: rgba(255, 255, 255, 0.1);
+}

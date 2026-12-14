@@ -1,0 +1,48 @@
+# Book&Travel · sitio web
+
+Sitio de la agencia Book&Travel (Guayaquil) hecho con React 19 + Vite, React Router y CSS propio por componente. Componentes externos (React Bits: Stepper, Counter, LineSidebar, AnimatedList, CircularCarousel, LogoLoop, SoftAurora, SpecularButton, StarBorder, ClickSpark, SquishSwitch, Accordion Gallery, SplitFlapText, ScrollReveal; MUI: Skeleton, Popper, Tooltip). Otros: Material UI (Skeleton), React Bits (Accordion Gallery, SplitFlapText, ScrollReveal; MIT + Commons Clause, copiados en `src/components/reactbits/`), Animate UI (acordeón de FAQ y números animados), motion y GSAP, Phosphor Icons (duotono), react-day-picker (calendario) y Archivo (títulos) + Poppins (texto). Sigue el documento maestro v1.0 y las 12 láminas de wireframes.
+
+## Ejecutar
+
+```bash
+npm install
+npm run dev            # desarrollo en http://localhost:5173
+npm run build          # producción en dist/
+npm run preview        # sirve dist/
+npm run build:preview  # un solo HTML en dist-preview/ (vista previa sin fotos externas)
+```
+
+Para publicar `dist/` en un hosting, configura que todas las rutas respondan con `index.html` (rutas limpias como `/visas/americana`).
+
+## Estructura
+
+```
+src/
+  data/        ← todo el contenido editable (precios, textos, contacto, fotos)
+    site.js        contacto, redes, horarios, CONFIG (formularios y marcadores)
+    visas.js       tarifas y detalle de cada visa (published:false oculta Canadá)
+    paquetes.js    paquetes, inclusiones, itinerario y opcionales
+    content.js     seguros, FAQ de inicio, nosotros, permisos, testimonios, legales
+    images.js      fotos (Unsplash por ahora)
+  components/  ← piezas reutilizables, cada una con su .jsx y .css
+    BoardingPass   tarjeta "pase de abordar" de los paquetes
+    Calculator     calculadora del seguro Schengen (días × viajeros × 5.75)
+    Forms          campos, contenedor con estados y los 3 formularios
+    Faq            acordeón animado (Animate UI)
+    Header, Footer, WhatsAppFloat, Testimonials, ui/…
+  pages/       ← una página por ruta
+  lib/forms.js ← validaciones y envío de formularios
+  styles/global.css ← colores, tipografía y reglas base
+```
+
+## Antes de publicar (documento maestro §18)
+
+1. `src/data/site.js`: poner la URL que recibe las solicitudes en `CONFIG.formEndpoint` (hoy los formularios están en modo demostración) y `CONFIG.showPlaceholders = false`. Poner también `CONFIG.demoTestimonials = false`: los testimonios de ejemplo son ficticios.
+2. Cargar testimonios reales autorizados y fotos en `content.js` (`TESTIMONIOS`, `GALERIA`) y los PDF depurados en `PERMISOS[].pdf`.
+3. Reemplazar las fotos de `images.js` por fotos propias autorizadas cuando existan, y el logo PNG por el SVG oficial.
+4. Verificar tasas consulares, tarifas de Galápagos, pin del mapa y enlaces sociales.
+5. Revisión legal de privacidad y términos. Canadá sigue oculto hasta confirmar la autorización.
+
+## Promoción con cuenta regresiva
+
+En `src/data/site.js` cambia `PROMO = null` por un objeto con `title`, `text`, `endsAt` (fecha ISO con zona horaria) y `to` (ruta). Aparece sobre el cotizador del Inicio y se oculta sola al vencer.

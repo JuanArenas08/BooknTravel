@@ -1,0 +1,212 @@
+.vp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.vp li {
+  min-width: 0;
+}
+.vp__tilt {
+  width: 100%;
+}
+.vp__tilt:focus-visible .tilted-card__body {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+  border-radius: 28px;
+}
+
+/* Frente */
+.vp__front {
+  --emblem-fill: #fff;
+  --emblem-accent: var(--yellow);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  padding: 2rem 1.25rem;
+  background: linear-gradient(170deg, #fff, var(--blue-50));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  color: var(--blue);
+  text-align: center;
+}
+.vp__emblem {
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 16px 34px -20px rgba(26, 43, 64, 0.6);
+}
+.vp__name {
+  font-family: var(--display-font);
+  font-stretch: 108%;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.vp__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Reverso */
+.vp__back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  color: #fff;
+  background: var(--blue-900);
+}
+.vp__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vp__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 43, 64, 0.1) 0%, rgba(26, 43, 64, 0.25) 35%, rgba(26, 43, 64, 0.92) 78%);
+}
+.vp__back-top,
+.vp__back-body {
+  position: relative;
+}
+.vp__back-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.vp__flag {
+  border-radius: 6px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.vp__place {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--blue-900);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.vp__back-body {
+  display: grid;
+  gap: 0.55rem;
+}
+.vp__back-name {
+  font-family: var(--display-font);
+  font-stretch: 108%;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+.vp__fees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  color: #dce5f0;
+}
+.vp__fees b {
+  font-size: 1.25rem;
+  color: #fff;
+}
+.vp__stu b {
+  color: var(--yellow);
+}
+.vp__go-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  margin-top: 0.3rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--blue-900);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.vp__go-link:hover {
+  background: #f3c869;
+}
+.vp__go-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Bandera ondeando */
+.flag--wave {
+  animation: flag-wave 3.2s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes flag-wave {
+  0%, 100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); }
+  50% { transform: perspective(200px) rotateY(-14deg) skewY(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag--wave {
+    animation: none;
+  }
+}
+@media (max-width: 520px) {
+  .vp {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .vp__emblem {
+    width: 84px;
+    height: 84px;
+  }
+  .vp__emblem svg {
+    width: 54px;
+    height: 54px;
+  }
+  .vp__name,
+  .vp__back-name {
+    font-size: 1.02rem;
+  }
+  .vp__front {
+    padding: 1.25rem 0.6rem;
+  }
+  .vp__back {
+    padding: 0.85rem;
+  }
+  .vp__fees b {
+    font-size: 1.05rem;
+  }
+  .vp__flag {
+    width: 46px;
+    height: auto;
+  }
+}
+@media (max-width: 520px) {
+  .vp .tilted-card,
+  .vp .tilted-card__body,
+  .vp .tilted-card__shadow {
+    height: 250px !important;
+  }
+  .vp__front {
+    gap: 0.75rem;
+  }
+}

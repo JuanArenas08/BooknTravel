@@ -1,0 +1,133 @@
+.calc {
+  background: #fff;
+  color: var(--body);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  display: grid;
+  gap: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.calc__title {
+  font-family: var(--display-font);
+  font-stretch: 108%;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--blue);
+}
+.calc__rate p + p {
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+.calc__rate strong {
+  color: var(--blue);
+}
+.calc__rate strong {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.calc__inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 380px) {
+  .calc__inputs {
+    grid-template-columns: 1fr;
+  }
+}
+.stepper {
+  display: grid;
+  gap: 0.45rem;
+}
+.stepper__label {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.stepper__box {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  overflow: hidden;
+}
+.stepper.has-error .stepper__box {
+  border-color: #ffb4ab;
+}
+.stepper__box button {
+  height: 54px;
+  border: 0;
+  background: var(--blue-50);
+  color: var(--blue);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.stepper__box button:disabled {
+  color: var(--line-strong);
+  cursor: not-allowed;
+}
+.stepper__box button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+.stepper__box input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border: 0;
+  text-align: center;
+  font: 600 1.3rem var(--font);
+  color: var(--blue);
+  background: #fff;
+}
+.stepper__box input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+.calc .field__error {
+  color: var(--danger);
+}
+.calc__total {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--blue);
+}
+.calc__total-label {
+  font-size: 0.92rem;
+  color: #dce5f0;
+}
+.calc__amount {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(2.4rem, 2rem + 2vw, 3.2rem);
+  font-weight: 700;
+  color: var(--yellow);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.calc__amount--off {
+  font-size: 1.3rem;
+  color: #ffd6d1;
+}
+.stepper.has-error .stepper__box {
+  border-color: var(--danger);
+}
+.calc__legal {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.calc .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.calc__amount {
+  overflow: hidden;
+  line-height: 1.12;
+}

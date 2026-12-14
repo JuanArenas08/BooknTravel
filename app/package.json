@@ -1,0 +1,42 @@
+{
+  "name": "booktravel-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:preview": "vite build --config vite.preview.config.js"
+  },
+  "dependencies": {
+    "@animate-ui/react": "^2.5.1",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "@mui/material": "^9.6.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "date-fns": "^4.4.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "ogl": "^1.0.11",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.2",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

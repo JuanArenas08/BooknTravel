@@ -1,0 +1,89 @@
+import { Link } from 'react-router-dom'
+import { CheckCircle2, Loader2, RotateCcw, XCircle } from 'lucide-react'
+import Button from '../Button/Button.jsx'
+import { WhatsAppIcon } from '../ui/Icons.jsx'
+import { Checkbox } from './Fields.jsx'
+import { whatsappLink, CONFIG } from '../../data/site.js'
+import './Forms.css'
+
+/**
+ * Contenedor común de formularios: consentimientos (§13), honeypot,
+ * estados enviando / éxito / error (lámina 12) y alternativa por WhatsApp.
+ */
+export default function FormShell({ form, title, intro, submitLabel, whatsappText, children }) {
+  const { status, submit, reset } = form
+
+  if (status === 'success') return <FormDone reset={reset} whatsappText={whatsappText} />
+
+  return (
+    <form className="form-card" onSubmit={submit} noValidate>
+      {title && <h3 className="form-card__title">{title}</h3>}
+      {intro && <p className="form-card__intro">{intro}</p>}
+
+      <div className="form-grid">{children}</div>
+
+
+      <Consents form={form} />
+
+      {status === 'error' && (
+        <p className="form-error" role="alert">
+          <XCircle size={20} aria-hidden="true" />
+          No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos por WhatsApp.
+        </p>
+      )}
+
+      <div className="form-actions">
+        <Button type="submit" variant="primary" disabled={status === 'sending'} aria-disabled={status === 'sending'} icon={status === 'sending' ? <Loader2 className="spin" /> : null}>
+          {status === 'sending' ? 'Enviando…' : submitLabel}
+        </Button>
+        <Button href={whatsappLink(whatsappText)} variant="whatsapp" icon={<WhatsAppIcon />}>
+          Prefiero WhatsApp
+        </Button>
+      </div>
+      <p className="fine form-note">No te pediremos pasaporte, cédula ni documentos por este formulario.</p>
+    </form>
+  )
+}
+
+export function FormDone({ reset, whatsappText }) {
+  return (
+    <div className="form-card form-done" role="status" aria-live="polite">
+      <CheckCircle2 size={40} className="form-done__icon ok" aria-hidden="true" />
+      <h3>Recibimos tu solicitud.</h3>
+      <p>Nuestro equipo se comunicará contigo para ayudarte.</p>
+      {!CONFIG.formEndpoint && <p className="fine">Modo demostración: el formulario todavía no está conectado a un correo o CRM.</p>}
+      <div className="form-done__actions">
+        <Button variant="secondary" size="sm" icon={<RotateCcw />} onClick={reset}>
+          Enviar otra solicitud
+        </Button>
+        <Button href={whatsappLink(whatsappText)} variant="whatsapp" size="sm" icon={<WhatsAppIcon />}>
+          Escribir por WhatsApp
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export function Consents({ form }) {
+  const { field, values, errors } = form
+  return (
+    <div className="form-consents">
+      <div className="hp" aria-hidden="true">
+        <label>
+          No llenar este campo
+          <input tabIndex={-1} autoComplete="off" {...field('website')} />
+        </label>
+      </div>
+      <Checkbox name="privacy" checked={values.privacy} onChange={field('privacy').onChange} error={errors.privacy}>
+        He leído y acepto la{' '}
+        <Link to="/privacidad" target="_blank">
+          Política de Privacidad
+        </Link>{' '}
+        y autorizo el tratamiento de mis datos para gestionar mi solicitud.
+      </Checkbox>
+      <Checkbox name="marketing" checked={values.marketing} onChange={field('marketing').onChange}>
+        Deseo recibir promociones y novedades de Book&Travel. <span className="field__opt">(opcional)</span>
+      </Checkbox>
+    </div>
+  )
+}

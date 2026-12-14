@@ -1,0 +1,256 @@
+.ab-hero {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem);
+  background: linear-gradient(var(--blue-50), #fff 70%);
+}
+.ab-hero__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .ab-hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+.ab-hero h1 {
+  font-size: var(--display);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+.ab-hero__lead {
+  margin-top: 1.25rem;
+  max-width: 38rem;
+}
+.ab-founder {
+  margin: 0;
+  position: relative;
+}
+.ab-founder figcaption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: grid;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.ab-founder figcaption span {
+  font-size: 0.88rem;
+  color: #c9d6e5;
+}
+.ab-time {
+  list-style: none;
+  margin: 0 0 3rem;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  position: relative;
+}
+@media (min-width: 800px) {
+  .ab-time {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ab-time::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    right: 33%;
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--blue) 50%, transparent 0);
+    background-size: 10px 2px;
+  }
+}
+.ab-time li {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+.ab-time__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 4px solid var(--blue);
+  position: relative;
+  z-index: 1;
+}
+.ab-time__when {
+  font-family: var(--display-font);
+  font-stretch: 110%;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  color: var(--blue);
+  margin-top: 0.5rem;
+}
+.ab-time p {
+  color: var(--muted);
+  max-width: 30ch;
+}
+.ab-story {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 900px) {
+  .ab-story {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+.ab-story__text {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.08rem;
+  max-width: 62ch;
+}
+.ab-quote {
+  margin: 0;
+  padding: 2rem;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: var(--shadow);
+}
+.ab-quote svg {
+  color: var(--yellow-600);
+}
+.ab-quote p {
+  font-family: var(--display-font);
+  font-stretch: 106%;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 0.5rem;
+}
+.ab-quote footer {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.ab-mv {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 800px) {
+  .ab-mv {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ab-mv__card {
+  border-radius: 28px;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: var(--blue-50);
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.ab-mv__card h3 {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+}
+.ab-mv__card p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.ab-mv__card--blue {
+  background: var(--blue);
+  color: #dce5f0;
+}
+.ab-mv__card--blue h3 {
+  color: #fff;
+}
+.ab-values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 620px) {
+  .ab-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 980px) {
+  .ab-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ab-values li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem 1rem 1.6rem;
+  border-radius: 28px;
+  background: #fff;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.ab-values li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.ab-values__art {
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--blue-50), #fff);
+  border: 1px solid var(--line);
+  padding: 1.2rem 2.5rem 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.ab-values li:nth-child(even) .ab-values__art {
+  background: linear-gradient(160deg, var(--yellow-100), #fff);
+}
+.ab-values h3 {
+  padding-inline: 0.6rem;
+  font-size: 1.35rem;
+  color: var(--blue);
+  letter-spacing: -0.02em;
+}
+.ab-values p {
+  padding-inline: 0.6rem;
+  color: var(--muted);
+}
+.ab-office {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .ab-office {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+.ab-office .lead {
+  margin-top: 1rem;
+}
+.ab-office__addr {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  margin: 1.5rem 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ab-office__addr small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ab-office__photos {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: 180px 180px;
+  gap: 0.75rem;
+}
+.ab-office__photos > :first-child {
+  grid-row: span 2;
+}
+
+.ab-founder .pending {
+  width: 100%;
+}

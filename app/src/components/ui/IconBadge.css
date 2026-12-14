@@ -1,0 +1,42 @@
+.ib {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 16px;
+}
+.ib--md {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+.ib--lg {
+  width: 56px;
+  height: 56px;
+}
+.ib--xl {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+.ib--soft {
+  background: var(--blue-100);
+  color: var(--blue);
+}
+.ib--solid {
+  background: var(--blue);
+  color: #fff;
+}
+.ib--onDark {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--yellow);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.ib--xxl {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+}
+.ib--yellow {
+  background: var(--yellow);
+  color: var(--blue-900);
+}

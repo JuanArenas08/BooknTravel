@@ -1,0 +1,297 @@
+.form-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  box-shadow: var(--shadow);
+}
+.form-card__title {
+  font-size: var(--step-2);
+}
+.form-card__intro {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.form-grid {
+  display: grid;
+  gap: 1.1rem 1rem;
+  margin-top: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid .span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.field__label {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 0.98rem;
+  padding: 0;
+}
+.field__opt {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.88em;
+}
+.field__control {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font: 400 1rem/1.4 var(--font);
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea.field__control {
+  min-height: 110px;
+  resize: vertical;
+}
+select.field__control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232e4869' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.6rem;
+}
+.field__control::placeholder {
+  color: #74818f;
+}
+.field__control:hover {
+  border-color: var(--blue);
+}
+.field__control:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(46, 72, 105, 0.18);
+}
+.has-error .field__control {
+  border-color: var(--danger);
+}
+.field__hint {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+.field__error svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+.choice__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice__grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.choice__pill,
+.choice__check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: #fff;
+}
+.choice__pill input,
+.choice__check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--blue);
+  flex: none;
+}
+.choice__pill:has(input:checked),
+.choice__check:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-50);
+}
+.choice__pill:has(input:focus-visible),
+.choice__check:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.has-error .choice__pill {
+  border-color: var(--danger);
+}
+
+.form-consents {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.consent__label {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.consent__label input {
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--blue);
+}
+
+.form-error {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-weight: 500;
+}
+.form-error svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.form-actions .btn {
+  flex: 1 1 200px;
+}
+.form-note {
+  margin-top: 1rem;
+}
+
+.form-done {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding-block: 2.5rem;
+}
+.form-done__icon.ok {
+  color: var(--ok);
+}
+.form-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.estimate-note {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  background: var(--blue-50);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Formulario por pasos (Stepper de React Bits) */
+.form-card--stepper .booking-stepper {
+  margin-top: 1.25rem;
+  --stepper-ink: var(--ink);
+}
+.booking-stepper .stepper__button {
+  min-height: 52px;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+}
+.booking-stepper .stepper__button--next {
+  background: var(--yellow) !important;
+  color: var(--blue-900) !important;
+}
+.booking-stepper .form-grid {
+  margin-top: 1rem;
+}
+.city__note {
+  min-height: 1.4em;
+  margin-top: 0.5rem;
+}
+.form-alt {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+.form-alt a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.form-card--stepper {
+  min-width: 0;
+}
+.booking-stepper {
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .form-card--stepper {
+    padding: 1.1rem;
+  }
+  .booking-stepper .stepper__segment {
+    padding: 0 6px;
+  }
+}
