@@ -11,7 +11,7 @@ const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Router>
+    <Router basename={import.meta.env.VITE_PREVIEW ? undefined : import.meta.env.BASE_URL}>
       <App />
     </Router>
   </StrictMode>,
