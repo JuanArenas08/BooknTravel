@@ -1,0 +1,13 @@
+{
+  "name": "Book&Travel",
+  "short_name": "Book&Travel",
+  "lang": "es-EC",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#2e4869",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

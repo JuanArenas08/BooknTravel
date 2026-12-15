@@ -1,11 +1,12 @@
-import { Quotes, HandSwipeRight } from '@phosphor-icons/react'
-import Stack from '../reactbits/Stack/Stack.jsx'
+import { Link } from 'react-router-dom'
+import { Quotes } from '../Icons/index.jsx'
 import { Pending } from '../ui/Blocks.jsx'
+import SmartImage from '../ui/SmartImage.jsx'
+import { smaller } from '../../data/images.js'
 import { GALERIA, TESTIMONIOS, TESTIMONIOS_DEMO } from '../../data/content.js'
 import { CONFIG } from '../../data/site.js'
 import './Testimonials.css'
 
-const TONES = ['light', 'navy', 'gold', 'light']
 const initials = (name) =>
   name
     .split(/\s+/)
@@ -14,10 +15,22 @@ const initials = (name) =>
     .map((w) => w[0])
     .join('')
 
+// Enlace al servicio que usó cada cliente
+const serviceLink = (service = '') => {
+  const s = service.toLowerCase()
+  if (s.includes('americana')) return '/visas/americana'
+  if (s.includes('schengen')) return '/visas/schengen'
+  if (s.includes('alemania')) return '/visas/alemania'
+  if (s.includes('punta cana')) return '/paquetes/punta-cana'
+  if (s.includes('galápagos')) return '/paquetes/galapagos-elemental'
+  if (s.includes('panamá')) return '/paquetes/panama-ciudad-compras'
+  return null
+}
+
 /**
- * Testimonios escritos (§10) en una pila de tarjetas que se arrastra o se toca.
- * Sin autoplay. Si no hay testimonios reales, muestra los de ejemplo
- * (CONFIG.demoTestimonials) con aviso visible, o un marcador.
+ * Opiniones de clientes (§10) en tarjetas con foto del viaje y foto de la persona.
+ * Sin autoplay ni carrusel. Si no hay testimonios reales muestra los de ejemplo
+ * (CONFIG.demoTestimonials) marcados como tales, o un marcador.
  */
 export function Testimonials({ filter }) {
   const real = filter ? TESTIMONIOS.filter(filter) : TESTIMONIOS
@@ -32,42 +45,56 @@ export function Testimonials({ filter }) {
     )
   }
 
-  const cards = list.map((t, i) => (
-    <article key={t.name} className={`tcard tcard--${TONES[i % TONES.length]}`}>
-      <Quotes size={40} weight="fill" className="tcard__q" aria-hidden="true" />
-      <blockquote>
-        <p>{t.text}</p>
-      </blockquote>
-      <footer>
-        {t.photo ? <img src={t.photo} alt="" width="48" height="48" /> : <span className="tcard__avatar" aria-hidden="true">{initials(t.name)}</span>}
-        <span>
-          <strong>{t.name}</strong>
-          <span>{[t.city, t.service].filter(Boolean).join(' · ')}</span>
-        </span>
-      </footer>
-    </article>
-  ))
-
   return (
-    <div className="testi2">
-      <div className="testi2__copy">
-        <p className="lead">Viajeros y solicitantes que confiaron en nosotros.</p>
-        <p className="testi2__hint">
-          <HandSwipeRight size={26} weight="duotone" aria-hidden="true" />
-          Arrastra la tarjeta o tócala para leer la siguiente.
-        </p>
-        <ul className="testi2__people" aria-label="Personas en esta sección">
-          {list.map((t) => (
-            <li key={t.name} title={t.name}>
-              {initials(t.name)}
+    <div className="testi3">
+      <ul className="testi3__grid">
+        {list.map((t) => {
+          const to = serviceLink(t.service)
+          const photo = t.photo ? smaller(t.photo, 700) : null
+          return (
+            <li key={t.name} className="tc">
+              <figure className="tc__photo">
+                {photo ? (
+                  <SmartImage src={photo.src} alt={photo.alt} className="tc__img" loading="lazy" decoding="async" width="700" height="440" />
+                ) : (
+                  <span className="tc__nophoto">Foto del viaje</span>
+                )}
+                {demo && photo && <span className="tc__tag">Foto de ejemplo</span>}
+              </figure>
+              <div className="tc__body">
+                <span className="tc__who">
+                  {t.avatar ? (
+                    <img className="tc__avatar" src={t.avatar} alt="" width="56" height="56" loading="lazy" />
+                  ) : (
+                    <span className="tc__avatar tc__avatar--ini" aria-hidden="true">
+                      {initials(t.name)}
+                    </span>
+                  )}
+                  <span>
+                    <strong>{t.name}</strong>
+                    <span>{t.city}</span>
+                  </span>
+                </span>
+                <blockquote>
+                  <Quotes size={28} className="tc__q" />
+                  <p>{t.text}</p>
+                </blockquote>
+                {t.service &&
+                  (to ? (
+                    <Link to={to} className="tc__service">
+                      {t.service}
+                    </Link>
+                  ) : (
+                    <span className="tc__service">{t.service}</span>
+                  ))}
+              </div>
             </li>
-          ))}
-        </ul>
-        {demo && <p className="testi2__demo">Testimonios de ejemplo para la presentación. Se reemplazan por comentarios reales y autorizados antes de publicar.</p>}
+          )
+        })}
+      </ul>
+      <div className="testi3__notes">
+        {demo && <p className="testi3__demo">Testimonios y fotos de ejemplo para la presentación. Se reemplazan por comentarios y fotos reales, autorizados por cada cliente, antes de publicar.</p>}
         <p className="fine">Cada solicitud se evalúa individualmente. Nuestra asesoría no garantiza la aprobación de una visa.</p>
-      </div>
-      <div className="testi2__stack">
-        <Stack cards={cards} layout="fan" visible={4} spread={0.6} radius={26} sendToBackOnClick tilt={18} ariaLabel="Testimonios: usa Enter o la flecha derecha para ver el siguiente" />
       </div>
     </div>
   )

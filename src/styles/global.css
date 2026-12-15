@@ -364,3 +364,44 @@ select,
 textarea {
   color-scheme: light;
 }
+
+/* ---------- Modo de bajo consumo (equipos modestos, ahorro de datos) ---------- */
+/* Lo activa src/lib/perf.js con <html data-lowpower="true">. */
+[data-lowpower='true'] *,
+[data-lowpower='true'] *::before,
+[data-lowpower='true'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-lowpower='true'] .hr-float,
+[data-lowpower='true'] .va-shake,
+[data-lowpower='true'] .va-spark,
+[data-lowpower='true'] .va-scan,
+[data-lowpower='true'] .va-tag,
+[data-lowpower='true'] [class*='float'],
+[data-lowpower='true'] [class*='pulse'],
+[data-lowpower='true'] .tr__dash,
+[data-lowpower='true'] .tr__plane,
+[data-lowpower='true'] .flag--wave,
+[data-lowpower='true'] .route2__car,
+[data-lowpower='true'] .vd-family__letter,
+[data-lowpower='true'] .fc.is-loading .fc__track {
+  animation: none !important;
+}
+.night__text--static {
+  color: #fff;
+  margin: 0;
+}
+/* Fondo de la banda oscura cuando no se dibuja la aurora WebGL */
+.night__bg {
+  background:
+    radial-gradient(60% 80% at 20% 30%, rgba(91, 127, 168, 0.55), transparent 70%),
+    radial-gradient(50% 70% at 85% 70%, rgba(236, 186, 83, 0.25), transparent 70%);
+}
+/* Pantallas muy angostas (320 px): ningún botón empuja la página hacia los lados */
+@media (max-width: 360px) {
+  .btn {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,28 @@
+.ta {
+  flex: none;
+  display: inline-grid;
+  width: 80px;
+  height: 72px;
+}
+.ta svg {
+  overflow: visible;
+}
+.ta g {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+li:hover > .ta .ta-pop {
+  transform: scale(1.15) rotate(-8deg);
+}
+li:hover > .ta .ta-bob {
+  transform: translateY(-3px);
+}
+li:hover > .ta .ta-sign {
+  transform: translate(-3px, 2px) rotate(-6deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta g {
+    transition: none;
+  }
+}

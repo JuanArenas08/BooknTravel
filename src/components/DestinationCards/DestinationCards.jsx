@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { AirplaneTilt, ArrowRight, CaretLeft, CaretRight, Clock } from '@phosphor-icons/react'
+import { AirplaneTilt, ArrowRight, CaretLeft, CaretRight, Clock } from '../Icons/index.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
 import { smaller } from '../../data/images.js'
 import './DestinationCards.css'

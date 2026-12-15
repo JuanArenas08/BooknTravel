@@ -1,4 +1,4 @@
-import { Clock, Mail, Phone } from 'lucide-react'
+import { Clock, Mail, Phone } from '../Icons/index.jsx'
 import { WhatsAppIcon } from '../ui/Icons.jsx'
 import { SITE, mailLink, telLink, whatsappLink } from '../../data/site.js'
 import './TopBar.css'

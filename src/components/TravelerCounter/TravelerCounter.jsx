@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Minus, Plus } from '@phosphor-icons/react'
+import { Minus, Plus } from '../Icons/index.jsx'
 import './TravelerCounter.css'
 
 /**

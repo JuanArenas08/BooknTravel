@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight } from '../components/Icons/index.jsx'
 import {
   AirplaneTilt,
   ArrowRight,
@@ -28,13 +28,14 @@ import {
   ShieldCheck,
   UserFocus,
   UsersThree,
-} from '@phosphor-icons/react'
+} from '../components/Icons/index.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import Flag, { VISA_FLAG } from '../components/Art/Flags.jsx'
 import { getVisa } from '../data/visas.js'
+import { IMAGES, smaller } from '../data/images.js'
 import { SEGURO } from '../data/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import NotFound from './NotFound.jsx'
@@ -321,6 +322,13 @@ export default function VisaDetail() {
         <div className="wrap">
           <div className="section-head">
             <h2 id="proceso-title">Así trabajamos.</h2>
+          </div>
+          <div className="vd-ready">
+            <SmartImage src={smaller(IMAGES.peoplePasaporte, 800).src} alt={IMAGES.peoplePasaporte.alt} className="vd-ready__img" loading="lazy" />
+            <div className="vd-ready__text">
+              <strong>Llegas a tu cita con todo en orden.</strong>
+              <span>Revisamos tu perfil, llenamos los formularios contigo, agendamos la cita y practicamos la entrevista.</span>
+            </div>
           </div>
           <ol className="vd-steps">
             {STEPS.map(([Icon, t, d], i) => (

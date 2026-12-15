@@ -4,7 +4,7 @@ import Popper from '@mui/material/Popper'
 import Tooltip from '@mui/material/Tooltip'
 import { DayPicker } from 'react-day-picker'
 import { es } from 'react-day-picker/locale/es'
-import { CalendarBlank, WarningCircle } from '@phosphor-icons/react'
+import { CalendarBlank, WarningCircle } from '../Icons/index.jsx'
 import 'react-day-picker/style.css'
 import '../Forms/Forms.css'
 import './DateField.css'
@@ -69,6 +69,23 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
     }
   }, [open])
 
+  // Lleva el foco al día activo sin desplazar la página. (El autoFocus del calendario
+  // enfocaba antes de que el Popper se posicionara y la página saltaba al inicio.)
+  useEffect(() => {
+    if (!open) return
+    let r2
+    const r1 = requestAnimationFrame(() => {
+      r2 = requestAnimationFrame(() => {
+        const btn = pop.current?.querySelector('button[tabindex="0"]') || pop.current?.querySelector('.rdp-day_button:not([disabled])')
+        btn?.focus({ preventScroll: true })
+      })
+    })
+    return () => {
+      cancelAnimationFrame(r1)
+      cancelAnimationFrame(r2)
+    }
+  }, [open])
+
   const minD = fromIso(min)
   const maxD = fromIso(max)
   const selected = fromIso(value) || undefined
@@ -128,7 +145,6 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
                 startMonth={minD}
                 endMonth={maxD}
                 disabled={[...(minD ? [{ before: minD }] : []), ...(maxD ? [{ after: maxD }] : [])]}
-                autoFocus
                 onSelect={(d) => {
                   if (!d) return
                   onChange(toIso(d))

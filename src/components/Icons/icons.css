@@ -1,0 +1,32 @@
+.bt-ic {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+}
+.bt-ic .ic__a {
+  transition: transform 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Sobre fondos azules el acento queda igual de visible */
+.on-blue .bt-ic,
+.night .bt-ic {
+  --ic-accent: #ecba53;
+}
+.bt-ic--solid .ic__a {
+  opacity: 1;
+}
+.bt-ic--loader {
+  animation: bt-ic-spin 0.9s linear infinite;
+}
+@keyframes bt-ic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-ic--loader {
+    animation-duration: 2.4s;
+  }
+}

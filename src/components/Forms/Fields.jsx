@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { AlertCircle } from '../Icons/index.jsx'
 
 // Campos con etiqueta permanente, ayuda y error junto al campo (§2, §16.1).
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { AirplaneTilt, Sparkle, UserCircle } from '@phosphor-icons/react'
+import { AirplaneTilt, Sparkle, UserCircle } from '../Icons/index.jsx'
 import Stepper, { Step } from '../reactbits/Stepper/Stepper.jsx'
-import { FormDone, Consents } from './FormShell.jsx'
+import { FormDone, Consents, SendError } from './FormShell.jsx'
 import { TextField, ChoiceGroup, CheckGroup } from './Fields.jsx'
 import PhoneField from './PhoneField.jsx'
 import DateField from '../DateField/DateField.jsx'
@@ -28,13 +28,14 @@ export default function PackageForm({ paquete }) {
       date: dateProblem(v.date),
       adults: v.adults + v.kids < 1 && 'Agrega al menos un viajero.',
       kidsAges: v.kids > 0 && isBlank(v.kidsAges) && 'Indícanos las edades de los niños.',
+      guardian: v.kids > 0 && !v.guardian && 'Para incluir menores, confirma que eres su madre, padre o representante legal.',
       resort: hasResorts && isBlank(v.resort) && 'Elige un tipo de resort o «Necesito asesoramiento».',
     }),
   })
   const { field, values, set, errors, status } = form
   const toggleExtra = (x) => set('extras', values.extras.includes(x) ? values.extras.filter((e) => e !== x) : [...values.extras, x])
   const wa = `¡Hola, Book&Travel! Quiero cotizar el paquete ${paquete.name}.`
-  const STEP_FIELDS = { 1: ['date', 'city', 'adults', 'kidsAges'], 2: ['resort'], 3: ['name', 'phone', 'privacy'] }
+  const STEP_FIELDS = { 1: ['date', 'city', 'adults', 'kidsAges'], 2: ['resort'], 3: ['name', 'phone', 'privacy', 'guardian'] }
 
   if (status === 'success') return <FormDone reset={() => (form.reset(), setStep(1))} whatsappText={wa} />
 
@@ -118,12 +119,8 @@ export default function PackageForm({ paquete }) {
               <PhoneField value={values.phone} error={errors.phone} onChange={(v) => set('phone', v)} />
             </div>
           </div>
-          <Consents form={form} />
-          {status === 'error' && (
-            <p className="form-error" role="alert">
-              No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos por WhatsApp.
-            </p>
-          )}
+          <Consents form={form} minors={values.kids > 0} />
+          {status === 'error' && <SendError problem={form.problem} />}
         </Step>
       </Stepper>
       <p className="form-alt">

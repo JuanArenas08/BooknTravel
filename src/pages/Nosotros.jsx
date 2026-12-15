@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
-import { Binoculars, Compass, MapPin, Quotes } from '@phosphor-icons/react'
+import { ChevronRight } from '../components/Icons/index.jsx'
+import { Binoculars, Compass, MapPin, Quotes } from '../components/Icons/index.jsx'
 import { motion, useReducedMotion } from 'motion/react'
 import ValueArt from '../components/Art/ValueArt.jsx'
 import Button from '../components/Button/Button.jsx'
 import IconBadge from '../components/ui/IconBadge.jsx'
 import { Pending } from '../components/ui/Blocks.jsx'
-import { Testimonials } from '../components/Testimonials/Testimonials.jsx'
 import { NOSOTROS } from '../data/content.js'
 import { SITE } from '../data/site.js'
+import HistoryRoute from '../components/Art/HistoryRoute.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 import './Nosotros.css'
@@ -23,9 +23,9 @@ const VALUE_LINES = {
 }
 
 const TIMELINE = [
-  { when: '2022', what: 'Génesis Espinoza inicia su trayectoria en el sector turístico.' },
-  { when: 'Octubre 2024', what: 'Nace Book&Travel en Guayaquil.' },
-  { when: 'Hoy', what: 'Oficina en el centro de Guayaquil y atención virtual en todo Ecuador.' },
+  { when: '2022', art: 'inicio', title: 'Primeros pasos en turismo', what: 'Génesis Espinoza inicia su trayectoria en el sector turístico.' },
+  { when: 'Octubre 2024', art: 'apertura', title: 'Nace Book&Travel', what: 'La agencia abre sus puertas en Guayaquil.' },
+  { when: 'Hoy', art: 'hoy', title: 'Presencial y virtual', what: 'Oficina en el centro de Guayaquil y atención virtual en todo Ecuador.' },
 ]
 
 export default function Nosotros() {
@@ -74,15 +74,7 @@ export default function Nosotros() {
             <h2 id="hist-title">Nuestra historia.</h2>
             <p>La pasión detrás de Book&Travel.</p>
           </div>
-          <ol className="ab-time">
-            {TIMELINE.map((t) => (
-              <li key={t.when}>
-                <span className="ab-time__dot" aria-hidden="true" />
-                <strong className="ab-time__when">{t.when}</strong>
-                <p>{t.what}</p>
-              </li>
-            ))}
-          </ol>
+          <HistoryRoute stops={TIMELINE} />
           <div className="ab-story">
             <div className="ab-story__text">
               {NOSOTROS.story.map((p) => (
@@ -167,14 +159,6 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="ntesti-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="ntesti-title">¿Qué opinan nuestros clientes?</h2>
-          </div>
-          <Testimonials />
-        </div>
-      </section>
     </>
   )
 }

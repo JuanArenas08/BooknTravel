@@ -210,3 +210,38 @@
     gap: 0.75rem;
   }
 }
+
+/* Enlace real por encima de la tarjeta girada */
+.vp li {
+  position: relative;
+}
+.vp__go-ghost {
+  visibility: hidden;
+}
+.vp__go-real {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease 0.2s, transform 0.25s ease 0.2s;
+}
+.vp li.is-open .vp__go-real {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+@media (max-width: 520px) {
+  .vp__go-real {
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    font-size: 0.85rem;
+  }
+  .vp__go-real .bt-ic {
+    display: none;
+  }
+}

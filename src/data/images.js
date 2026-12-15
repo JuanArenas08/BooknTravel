@@ -87,6 +87,93 @@ export const IMAGES = {
     alt: 'Vista aérea de Guayaquil',
     credit: 'Foto: Jose Garcia, Unsplash',
   },
+  // Actividades opcionales de los paquetes
+  actBahia: {
+    src: unsplash('JG6SxlRXb7E'),
+    alt: 'Lobo marino nadando bajo el agua en Galápagos',
+    credit: 'Foto: Unsplash',
+  },
+  actMonos: {
+    src: unsplash('3sgqcVjApzg'),
+    alt: 'Mono capuchino de cara blanca sobre una rama',
+    credit: 'Foto: Unsplash',
+  },
+  actSaona: {
+    src: unsplash('0aDTe0v8zfE'),
+    alt: 'Playa de arena blanca con palmeras y agua turquesa en el Caribe',
+    credit: 'Foto: Unsplash',
+  },
+  actCatalina: {
+    src: unsplash('7AmBaTymwJg'),
+    alt: 'Arrecife de coral con peces de colores bajo el agua',
+    credit: 'Foto: Unsplash',
+  },
+  actBuggies: {
+    src: unsplash('5hgAAie4Pd8'),
+    alt: 'Dos personas con casco conduciendo un buggy rojo',
+    credit: 'Foto: Unsplash',
+  },
+  actHacienda: {
+    src: unsplash('mHMAfhfwXFw'),
+    alt: 'Persona con casco en una tirolesa sobre la selva',
+    credit: 'Foto: Unsplash',
+  },
+  actShow: {
+    src: unsplash('9oS1vdjLAZA'),
+    alt: 'Artistas sobre un escenario con luces rojas y azules',
+    credit: 'Foto: Unsplash',
+  },
+  actSantoDomingo: {
+    src: unsplash('8v8-m2HmAKk'),
+    alt: 'Personas caminando por una calle empedrada de una zona colonial',
+    credit: 'Foto: Unsplash',
+  },
+  // Personas reales viajando (Unsplash, fotografías, no ilustraciones ni IA)
+  peopleTraslado: {
+    src: unsplash('V2LrRxmGdJQ'),
+    alt: 'Pareja cargando sus maletas en el auto antes de salir de viaje',
+    credit: 'Foto: Unsplash',
+  },
+  peoplePasaporte: {
+    src: unsplash('X0Osf55s5yk'),
+    alt: 'Persona sosteniendo su pasaporte rojo en la mano',
+    credit: 'Foto: Unsplash',
+  },
+  peopleEstudiantes: {
+    src: unsplash('MUiv880yORo'),
+    alt: 'Estudiantes caminando bajo un arco del campus universitario',
+    credit: 'Foto: Unsplash',
+  },
+  peopleAmigos: {
+    src: unsplash('jCEpN62oWL4'),
+    alt: 'Grupo de jóvenes riendo mientras caminan juntos',
+    credit: 'Foto: Unsplash',
+  },
+  peoplePuntaCana: {
+    src: unsplash('d5sQyDbSe-E'),
+    alt: 'Mujer con sombrero blanco mirando el mar turquesa del Caribe',
+    credit: 'Foto: Unsplash',
+  },
+  peoplePanama: {
+    src: unsplash('jPzHXooEk8U'),
+    alt: 'Mujer sonriente con bolsas de compras en un centro comercial',
+    credit: 'Foto: Unsplash',
+  },
+  peopleGalapagos: {
+    src: unsplash('dKkROrbWBwY'),
+    alt: 'Dos personas nadando en el mar',
+    credit: 'Foto: Unsplash',
+  },
+  peopleFamilia: {
+    src: unsplash('bZg_EjTYMTM'),
+    alt: 'Mujer y niño esperando su vuelo sentados en el aeropuerto',
+    credit: 'Foto: Unsplash',
+  },
+  peopleCabalgata: {
+    src: unsplash('8X9hIsmjnDU'),
+    alt: 'Dos personas montando a caballo por la playa',
+    credit: 'Foto: Unsplash',
+  },
 }
 
 export const smaller = (img, w = 800) => ({

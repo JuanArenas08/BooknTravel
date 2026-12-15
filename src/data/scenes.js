@@ -147,6 +147,41 @@ const SCENES = {
     `<g transform='translate(380 250)' fill='#d8c9a8'><rect x='0' y='120' width='840' height='60'/><rect x='-20' y='100' width='880' height='30' fill='#cbb993'/><path d='M260 100 L420 40 L580 100Z' fill='#cbb993'/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x='${30 + i * 150}' y='180' width='50' height='480'/>`).join('')}<rect x='-20' y='650' width='880' height='40' fill='#cbb993'/><g fill='#3d6b5b' transform='translate(420 40)'><path d='M-80 0 L-60 -60 L60 -60 L80 0Z'/><path d='M-50 -60 C-60 -110 -20 -130 0 -120 C20 -130 60 -110 50 -60Z'/><rect x='-4' y='-170' width='8' height='60'/></g></g>` +
     `<rect y='940' width='${W}' height='130' fill='#b5ab98'/>`,
 
+
+  // Bajo el agua: arrecife, peces y lobo marino (snorkel)
+  underwater: () =>
+    `<defs><linearGradient id='u' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4fb3c8'/><stop offset='1' stop-color='#14506b'/></linearGradient></defs><rect width='${W}' height='${H}' fill='url(#u)'/>` +
+    `<g fill='#fff' opacity='.18'><path d='M300 0 L380 0 L200 700 L120 700Z'/><path d='M800 0 L860 0 L760 640 L700 640Z'/><path d='M1200 0 L1270 0 L1350 680 L1280 680Z'/></g>` +
+    `<path d='M0 880 C200 820 300 900 520 860 S900 820 1100 880 1450 840 1600 870 V1067 H0Z' fill='#e6d3a3'/>` +
+    `<g><path d='M180 880 C170 760 220 700 200 620 M200 760 C240 720 280 700 300 640 M190 800 C150 760 120 720 110 660' stroke='#ef7d6a' stroke-width='26' fill='none' stroke-linecap='round'/><circle cx='1180' cy='840' r='70' fill='#f2b33d'/><circle cx='1260' cy='860' r='50' fill='#e65f7a'/><path d='M1380 880 C1370 780 1400 720 1390 660 M1390 780 C1430 750 1450 720 1460 680' stroke='#7fd1a8' stroke-width='22' fill='none' stroke-linecap='round'/></g>` +
+    [[520, 380, 1], [640, 460, 0.8], [980, 300, 0.9], [1080, 400, 0.7]].map(([x, y, k]) => `<g transform='translate(${x} ${y}) scale(${k})'><ellipse cx='0' cy='0' rx='60' ry='30' fill='#ffc94d'/><path d='M55 0 L100 -30 L100 30Z' fill='#ffc94d'/><circle cx='-30' cy='-6' r='7' fill='#1a2b40'/><path d='M-5 -28 V28' stroke='#1a2b40' stroke-width='8' opacity='.5'/></g>`).join('') +
+    `<g transform='translate(760 620)'><path d='M-260 30 C-180 -60 40 -80 180 -20 C230 0 260 30 240 50 C160 40 60 60 -60 70 C-160 78 -230 70 -260 30Z' fill='#5c4632'/><circle cx='190' cy='0' r='8' fill='#111'/><path d='M-60 60 L-120 140 L-20 80Z M60 52 L40 130 L110 60Z' fill='#4a3826'/></g>`,
+
+  // Selva: capuchino en una rama y tirolesa al fondo
+  jungle: () =>
+    sky('#bfe3c9', '#eef6ec') +
+    `<path d='M0 520 C200 440 360 520 560 460 S940 420 1100 480 1440 440 1600 480 V1067 H0Z' fill='#5c9a6b'/><path d='M0 700 C260 640 420 720 700 660 S1200 640 1600 700 V1067 H0Z' fill='#2f6b4b'/>` +
+    `<path d='M0 180 L1600 360' stroke='#5a4630' stroke-width='5'/><g transform='translate(980 266)'><path d='M0 0 V60' stroke='#5a4630' stroke-width='5'/><circle cx='0' cy='80' r='22' fill='#ecba53'/><rect x='-24' y='100' width='48' height='70' rx='18' fill='#e05a4f'/></g>` +
+    `<path d='M0 820 C300 780 600 800 900 760' stroke='#6b4a2c' stroke-width='46' fill='none' stroke-linecap='round'/>` +
+    `<g transform='translate(520 700)'><ellipse cx='0' cy='40' rx='80' ry='70' fill='#2b2420'/><circle cx='-10' cy='-60' r='58' fill='#2b2420'/><circle cx='-10' cy='-52' r='40' fill='#f1dcc0'/><circle cx='-26' cy='-58' r='6' fill='#111'/><circle cx='6' cy='-58' r='6' fill='#111'/><path d='M-24 -32 Q-10 -24 4 -32' stroke='#111' stroke-width='4' fill='none'/><path d='M70 60 C160 80 200 0 150 -40' stroke='#2b2420' stroke-width='18' fill='none' stroke-linecap='round'/></g>` +
+    `<g fill='#1f5a46'><path d='M1300 1067 C1280 820 1360 700 1420 640 C1400 760 1440 900 1460 1067Z'/><path d='M1460 1067 C1500 860 1560 760 1600 720 V1067Z'/></g>`,
+
+  // Buggies por camino de tierra entre palmeras
+  buggy: () =>
+    sky('#9fd0ec', '#fdf4dc') + sun(1300, 200, 80) +
+    `<path d='M0 620 C300 580 700 640 1000 600 S1400 580 1600 610 V1067 H0Z' fill='#7cb36a'/><path d='M500 1067 C620 900 760 760 820 620 L900 620 C900 780 1000 920 1200 1067Z' fill='#d9a96a'/>` +
+    palm(140, 760, 1) + palm(1380, 760, 0.9) +
+    `<g transform='translate(820 790)'><rect x='-170' y='-20' width='340' height='70' rx='18' fill='#e05a4f'/><path d='M-120 -20 L-80 -120 L100 -120 L140 -20' fill='none' stroke='#1a2b40' stroke-width='14'/><circle cx='-110' cy='60' r='58' fill='#1a2b40'/><circle cx='-110' cy='60' r='24' fill='#9aa7b6'/><circle cx='120' cy='60' r='58' fill='#1a2b40'/><circle cx='120' cy='60' r='24' fill='#9aa7b6'/><circle cx='-20' cy='-80' r='26' fill='#ecba53'/><circle cx='50' cy='-80' r='26' fill='#fff'/></g>` +
+    `<g fill='#c79a5c' opacity='.6'><circle cx='560' cy='900' r='40'/><circle cx='500' cy='860' r='28'/><circle cx='460' cy='920' r='34'/></g>`,
+
+  // Espectáculo: escenario con luces y acróbata
+  stage: () =>
+    `<rect width='${W}' height='${H}' fill='#141c2b'/>` +
+    `<g opacity='.5'><path d='M300 0 L420 0 L760 860 L520 860Z' fill='#5a7dff'/><path d='M1300 0 L1180 0 L840 860 L1080 860Z' fill='#ff5a8a'/><path d='M760 0 L840 0 L920 860 L680 860Z' fill='#ecba53'/></g>` +
+    `<rect y='860' width='${W}' height='207' fill='#2a3346'/><rect y='850' width='${W}' height='20' fill='#ecba53'/>` +
+    `<g transform='translate(800 560)' fill='#0b0f18'><circle cx='0' cy='-200' r='34'/><path d='M-20 -160 L20 -160 L30 20 L-30 20Z'/><path d='M-20 -150 L-160 -260 M20 -150 L160 -260' stroke='#0b0f18' stroke-width='22' stroke-linecap='round'/><path d='M-20 20 L-70 250 M20 20 L70 250' stroke='#0b0f18' stroke-width='26' stroke-linecap='round'/></g>` +
+    [[200, 980], [420, 1000], [640, 990], [980, 995], [1200, 985], [1420, 1000]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='46' fill='#0b0f18'/>`).join(''),
+
   // Montaña y lago genérico
   generic: () => sky('#8fb9de', '#eef3f8') + sun(1250, 240) + `<path d='M0 700 L400 380 L700 600 L1000 300 L1600 700 V1067 H0Z' fill='#5b7fa8'/>` + sea(820, '#2e4869', '#9fb9d4'),
 }
@@ -167,6 +202,23 @@ const BY_ID = {
   txZsxZJNxnw: 'miami',
   FhjNV9wZxz0: 'paris',
   IcmGaPQtlFI: 'berlin',
+  JG6SxlRXb7E: 'underwater',
+  '7AmBaTymwJg': 'underwater',
+  '3sgqcVjApzg': 'jungle',
+  mHMAfhfwXFw: 'jungle',
+  '5hgAAie4Pd8': 'buggy',
+  '0aDTe0v8zfE': 'puntaCana',
+  '9oS1vdjLAZA': 'stage',
+  '8v8-m2HmAKk': 'casco',
+  V2LrRxmGdJQ: 'guayaquil',
+  X0Osf55s5yk: 'quito',
+  MUiv880yORo: 'casco',
+  jCEpN62oWL4: 'guayaquil',
+  'd5sQyDbSe-E': 'puntaCana',
+  jPzHXooEk8U: 'panama',
+  dKkROrbWBwY: 'underwater',
+  bZg_EjTYMTM: 'guayaquil',
+  '8X9hIsmjnDU': 'puntaCana',
 }
 
 const cache = {}

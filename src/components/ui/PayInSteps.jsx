@@ -1,4 +1,4 @@
-import { Car, FileCheck2, Wallet } from 'lucide-react'
+import { Car, FileCheck2, Wallet } from '../Icons/index.jsx'
 
 // «Reserva hoy y paga poco a poco» (§6.4). No publica monto fijo de abono.
 export default function PayInSteps({ withTransfer = true }) {

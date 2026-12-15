@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Plane } from 'lucide-react'
+import { ArrowRight, Plane } from '../Icons/index.jsx'
 import { smaller } from '../../data/images.js'
 import './BoardingPass.css'
 

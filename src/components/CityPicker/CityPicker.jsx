@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { motion } from 'motion/react'
-import { CheckCircle } from '@phosphor-icons/react'
+import { CheckCircle } from '../Icons/index.jsx'
 import Flag from '../Art/Flags.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
 import { IMAGES, smaller } from '../../data/images.js'

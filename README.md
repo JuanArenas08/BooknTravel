@@ -46,3 +46,14 @@ src/
 ## Promoción con cuenta regresiva
 
 En `src/data/site.js` cambia `PROMO = null` por un objeto con `title`, `text`, `endsAt` (fecha ISO con zona horaria) y `to` (ruta). Aparece sobre el cotizador del Inicio y se oculta sola al vencer.
+
+## Antes de publicar (v7)
+
+- `src/data/site.js`: `CONFIG.demoTestimonials = false`, `CONFIG.showPlaceholders = false`, `CONFIG.formEndpoint` con el servicio que recibe los formularios.
+- Analítica: pegar el ID de Google Analytics 4 en `CONFIG.analyticsId` (`G-…`). Solo se carga si el visitante acepta en el aviso de cookies.
+- `CONFIG.siteUrl`: dirección pública. Con dominio propio, cambiarla y actualizar `og:image` y `url` en `index.html`.
+- GitHub Pages: Settings → Pages → marcar «Enforce HTTPS».
+- Las políticas (privacidad, términos, reembolsos, cookies) son borradores: revisarlas con un abogado.
+- `sitemap.xml` y `robots.txt` se generan al compilar. En GitHub Pages de proyecto, Google solo lee el robots.txt de la raíz del dominio: con dominio propio funciona completo.
+- Iconos: `src/components/Icons/index.jsx` (set propio). No hay librerías de iconos genéricos.
+- Rendimiento: `src/lib/perf.js` detecta equipos modestos o datos lentos y apaga WebGL, chispas y animaciones en bucle.

@@ -640,6 +640,15 @@ const CircularCarousel = ({
       }
     });
     io.observe(root);
+    // Respaldo para visores donde IntersectionObserver no avisa: primer dibujo seguro
+    render(settingsRef.current, performance.now());
+    const fallback = setTimeout(() => {
+      const r = root.getBoundingClientRect();
+      if (!visible && r.bottom > 0 && r.top < window.innerHeight) {
+        visible = true;
+        wake();
+      }
+    }, 600);
 
     const onWheel = event => {
       const s = settingsRef.current;
@@ -667,6 +676,7 @@ const CircularCarousel = ({
     wake();
 
     return () => {
+      clearTimeout(fallback);
       cancelAnimationFrame(raf);
       resize.disconnect();
       io.disconnect();

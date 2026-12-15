@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Timer } from '@phosphor-icons/react'
+import { Timer } from '../Icons/index.jsx'
 import Counter from '../reactbits/Counter/Counter.jsx'
 import { PROMO } from '../../data/site.js'
 import './PromoCountdown.css'

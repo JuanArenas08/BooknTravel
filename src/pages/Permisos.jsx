@@ -1,4 +1,4 @@
-import { FileText } from 'lucide-react'
+import { FileText } from '../components/Icons/index.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { PERMISOS } from '../data/content.js'
 import { SITE } from '../data/site.js'

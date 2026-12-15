@@ -1,7 +1,7 @@
 import './IconBadge.css'
 
 /**
- * Sistema de íconos: Phosphor Icons en estilo duotono (un solo juego en toda la web),
+ * Sistema de íconos: set propio de Book&Travel (components/Icons), un solo juego en toda la web,
  * tamaño fijo y contenedor redondeado.
  * tone: soft (azul claro) | solid (azul) | onDark (sobre fondos azules) | yellow.
  * size: md (48px) | lg (56px) | xl (64px) | xxl (80px).

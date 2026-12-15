@@ -40,3 +40,13 @@
   background: var(--yellow);
   color: var(--blue-900);
 }
+/* Acento del icono propio según el fondo de la insignia */
+.ib--yellow {
+  --ic-accent: #fff;
+}
+.ib--onDark {
+  --ic-accent: rgba(236, 186, 83, 0.55);
+}
+.ib--solid {
+  --ic-accent: rgba(236, 186, 83, 0.7);
+}

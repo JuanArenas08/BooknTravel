@@ -1,27 +1,33 @@
+import { lazy } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
 import { useNavigate } from 'react-router-dom'
-import { FileText, MapPin, Receipt, ShieldCheck, UsersThree, Island, Buildings, Umbrella, FlagBanner, Desktop, Star, Bank, Van } from '@phosphor-icons/react'
+import { ShieldCheck, Island, Buildings, Umbrella, FlagBanner, Desktop, Star, Bank, Van } from '../components/Icons/index.jsx'
 import PromoCountdown from '../components/PromoCountdown/PromoCountdown.jsx'
-import SoftAurora from '../components/reactbits/SoftAurora/SoftAurora.jsx'
-import CircularCarousel from '../components/reactbits/CircularCarousel/CircularCarousel.jsx'
 import SpecularButton from '../components/reactbits/SpecularButton/SpecularButton.jsx'
 import StarBorder from '../components/reactbits/StarBorder/StarBorder.jsx'
-import LogoLoop from '../components/reactbits/LogoLoop/LogoLoop.jsx'
 import ServicesBento from '../components/ServicesBento/ServicesBento.jsx'
 import DestinationCards from '../components/DestinationCards/DestinationCards.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import QuickQuote from '../components/QuickQuote/QuickQuote.jsx'
 import SplitFlapText from '../components/reactbits/SplitFlapText/SplitFlapText.jsx'
-import ScrollReveal from '../components/reactbits/ScrollReveal/ScrollReveal.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
-import IconBadge from '../components/ui/IconBadge.jsx'
+import TrustArt from '../components/Art/TrustArt.jsx'
+import { Testimonials } from '../components/Testimonials/Testimonials.jsx'
 import { PAQUETES } from '../data/paquetes.js'
 import { HOME_FAQ } from '../data/content.js'
 import { whatsappLink } from '../data/site.js'
 import { IMAGES, smaller } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
+import Defer from '../components/ui/Defer.jsx'
+import { LOW_POWER } from '../lib/perf.js'
+
+// Piezas pesadas (WebGL, GSAP, carrusel 3D): se descargan aparte y solo al acercarse.
+const SoftAurora = lazy(() => import('../components/reactbits/SoftAurora/SoftAurora.jsx'))
+const CircularCarousel = lazy(() => import('../components/reactbits/CircularCarousel/CircularCarousel.jsx'))
+const LogoLoop = lazy(() => import('../components/reactbits/LogoLoop/LogoLoop.jsx'))
+const ScrollReveal = lazy(() => import('../components/reactbits/ScrollReveal/ScrollReveal.jsx'))
 import './Home.css'
 
 // Inicio: bloques con formato propio (documento maestro §4).
@@ -88,13 +94,13 @@ export default function Home() {
       <section className="trust2" aria-label="Por qué confiar en Book&Travel">
         <ul className="wrap trust2__list">
           {[
-            [FileText, 'Agencia formal', 'Agencia de Viajes Dual con RUC'],
-            [MapPin, 'Oficina física', 'Centro de Guayaquil'],
-            [Receipt, 'Factura y contrato', 'En todos los paquetes'],
-            [UsersThree, 'Atención personal', 'Presencial o virtual'],
-          ].map(([Icon, t, d]) => (
+            ['formal', 'Agencia formal', 'Agencia de Viajes Dual con RUC'],
+            ['oficina', 'Oficina física', 'Centro de Guayaquil'],
+            ['factura', 'Factura y contrato', 'En todos los paquetes'],
+            ['personal', 'Atención personal', 'Presencial o virtual'],
+          ].map(([art, t, d]) => (
             <li key={t}>
-              <IconBadge icon={Icon} size="lg" />
+              <TrustArt name={art} />
               <span>
                 <strong>{t}</strong>
                 <span>{d}</span>
@@ -126,15 +132,22 @@ export default function Home() {
       {/* 4. Banda oscura: promesa + momentos (React Bits: SoftAurora, ScrollReveal, CircularCarousel, SpecularButton) */}
       <section className="night on-blue" aria-labelledby="night-title">
         <div className="night__bg" aria-hidden="true">
+          {!LOW_POWER && (
+          <Defer minHeight={0} margin="200px" fill>
           <SoftAurora color1="#5b7fa8" color2="#ecba53" spectrum={0} speed={0.35} brightness={0.7} bandHeight={0.42} enableMouseInteraction={false} clickPulse={false} />
+          </Defer>
+          )}
         </div>
         <div className="wrap night__inner">
           <h2 id="night-title" className="sr-only">Momentos que te esperan</h2>
+          <Defer minHeight={120} fallback={<p className="statement__text night__text night__text--static">De la visa al regreso a casa, contigo.</p>}>
           <ScrollReveal baseOpacity={0.2} enableBlur={false} baseRotation={0} containerClassName="statement__reveal" textClassName="statement__text night__text">
             De la visa al regreso a casa, contigo.
           </ScrollReveal>
+          </Defer>
           <p className="night__lead">Arrastra para recorrer algunos de los lugares que puedes conocer con nosotros.</p>
           <div className="night__carousel">
+            <Defer minHeight={420} fill>
             <CircularCarousel
               items={MOMENTS}
               preset="cylinder"
@@ -147,6 +160,7 @@ export default function Home() {
               captions
               draggable
             />
+            </Defer>
           </div>
           <div className="cta-row cta-row--center">
             <SpecularButton size="lg" radius={999} baseColor="#5b7fa8" lineColor="#ecba53" textColor="#ffffff" tint="#ecba53" tintOpacity={0.12} onClick={() => navigate('/paquetes')}>
@@ -168,9 +182,10 @@ export default function Home() {
 
       {/* 6. Todo lo que gestionamos (React Bits: LogoLoop) */}
       <section className="loop-band" aria-label="Destinos y servicios que gestionamos">
+        <Defer minHeight={96}>
         <LogoLoop
           logos={LOOP_ITEMS}
-          speed={45}
+          speed={LOW_POWER ? 0 : 45}
           gap={20}
           logoHeight={56}
           pauseOnHover
@@ -183,9 +198,21 @@ export default function Home() {
             </Link>
           )}
         />
+        </Defer>
       </section>
 
-      {/* 6. Preguntas frecuentes y confianza */}
+      {/* 7. Opiniones de clientes */}
+      <section className="section section--tint" aria-labelledby="htesti-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="htesti-title">¿Qué opinan nuestros clientes?</h2>
+            <p>Viajeros y solicitantes que confiaron en nosotros.</p>
+          </div>
+          <Testimonials />
+        </div>
+      </section>
+
+      {/* 8. Preguntas frecuentes y confianza */}
       <section className="section" aria-labelledby="faq-title">
         <div className="wrap faq2">
           <div>

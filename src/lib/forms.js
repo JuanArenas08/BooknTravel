@@ -64,8 +64,58 @@ export const formatDate = (v) => (v ? v.split('-').reverse().join('/') : '')
  * - Sin CONFIG.formEndpoint funciona en modo demostración (simula respuesta).
  * - Evita envíos duplicados mientras está enviando.
  */
+// --- Protección contra abuso y conexiones inestables ---
+const MIN_FILL_MS = 3000 // menos de 3 s llenando el formulario = probable bot
+const LIMIT = { max: 3, windowMs: 10 * 60 * 1000 } // 3 envíos cada 10 minutos por navegador
+const RATE_KEY = 'bt-form-sends'
+
+function recentSends() {
+  try {
+    const list = JSON.parse(sessionStorage.getItem(RATE_KEY) || '[]')
+    return list.filter((t) => Date.now() - t < LIMIT.windowMs)
+  } catch {
+    return []
+  }
+}
+function rememberSend() {
+  try {
+    sessionStorage.setItem(RATE_KEY, JSON.stringify([...recentSends(), Date.now()]))
+  } catch {
+    /* almacenamiento no disponible: se omite el límite local */
+  }
+}
+
+/** fetch con tiempo límite y un reintento si la red falla (no si el servidor responde error). */
+async function postWithRetry(url, body, { timeoutMs = 12000, retries = 1 } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const ctrl = new AbortController()
+    const t = setTimeout(() => ctrl.abort(), timeoutMs)
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body,
+        signal: ctrl.signal,
+      })
+      clearTimeout(t)
+      return res
+    } catch (err) {
+      clearTimeout(t)
+      if (attempt >= retries) throw err
+      await new Promise((r) => setTimeout(r, 1500))
+    }
+  }
+}
+
+/** Solo se envía lo que tiene valor: sin campos vacíos ni datos de control. */
+function minimize(values) {
+  return Object.fromEntries(Object.entries(values).filter(([k, v]) => k !== 'website' && v !== '' && v !== null && v !== undefined && v !== false))
+}
+
 export function useRequestForm({ service, initial, validate }) {
   const { pathname } = useLocation()
+  const [startedAt] = useState(() => Date.now())
+  const [problem, setProblem] = useState(null) // offline | limit | server
   const [values, setValues] = useState({ ...initial, privacy: false, marketing: false, website: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | success | error
@@ -110,15 +160,25 @@ export function useRequestForm({ service, initial, validate }) {
       root?.querySelector(`[name="${Object.keys(clean)[0]}"]`)?.focus()
       return
     }
-    // Honeypot: los bots llenan el campo oculto "website"
-    if (values.website) {
+    // Honeypot y trampa de tiempo: los bots llenan el campo oculto o envían al instante
+    if (values.website || Date.now() - startedAt < MIN_FILL_MS) {
       setStatus('success')
       return
     }
+    if (recentSends().length >= LIMIT.max) {
+      setProblem('limit')
+      setStatus('error')
+      return
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setProblem('offline')
+      setStatus('error')
+      return
+    }
+    setProblem(null)
     setStatus('sending')
     const payload = {
-      ...values,
-      website: undefined,
+      ...minimize(values),
       service,
       origin: pathname,
       privacyVersion: PRIVACY_VERSION,
@@ -126,19 +186,21 @@ export function useRequestForm({ service, initial, validate }) {
     }
     try {
       if (CONFIG.formEndpoint) {
-        const res = await fetch(CONFIG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        })
-        if (!res.ok) throw new Error(String(res.status))
+        const res = await postWithRetry(CONFIG.formEndpoint, JSON.stringify(payload))
+        if (!res.ok) {
+          setProblem(res.status === 429 ? 'limit' : 'server')
+          setStatus('error')
+          return
+        }
       } else {
         // Modo demostración: no se envía nada a ningún servidor.
         await new Promise((r) => setTimeout(r, 900))
         console.info('[Book&Travel] Solicitud (modo demostración):', payload)
       }
+      rememberSend()
       setStatus('success')
     } catch {
+      setProblem(navigator.onLine === false ? 'offline' : 'server')
       setStatus('error')
     }
   }
@@ -151,8 +213,9 @@ export function useRequestForm({ service, initial, validate }) {
   const reset = () => {
     setValues({ ...initial, privacy: false, marketing: false, website: '' })
     setErrors({})
+    setProblem(null)
     setStatus('idle')
   }
 
-  return { values, set, field, errors, status, submit, send, check, reset }
+  return { values, set, field, errors, status, problem, submit, send, check, reset }
 }

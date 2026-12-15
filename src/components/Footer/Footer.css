@@ -4,7 +4,7 @@
   padding-block: clamp(3rem, 6vw, 4.5rem) 1.75rem;
   font-size: 0.98rem;
 }
-.site-footer a {
+.site-footer a:not(.btn) {
   color: #fff;
   text-decoration: none;
 }
@@ -109,9 +109,17 @@
   color: #fff;
   transition: background-color 0.2s, color 0.2s;
 }
+.sf-social a {
+  transition: transform 0.2s ease, background-color 0.2s;
+}
+.sf-social a svg {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
 .sf-social a:hover {
-  background: var(--yellow);
-  color: var(--blue-900);
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
 }
 .sf-links {
   list-style: none;
@@ -212,5 +220,45 @@
   }
   .sf-code {
     width: 40px;
+  }
+}
+.sf-policies ul {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-policies a,
+.sf-policies button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(255, 255, 255, 0.86);
+  font: inherit;
+  font-size: 0.92rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+}
+.sf-policies a:hover,
+.sf-policies button:hover {
+  color: #fff;
+  text-decoration-color: var(--yellow);
+}
+@media (max-width: 420px) {
+  .sf-cta__actions {
+    display: grid;
+  }
+  .sf-cta__actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

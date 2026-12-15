@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ArrowsClockwise } from '@phosphor-icons/react'
+import { ArrowRight, ArrowsClockwise } from '../Icons/index.jsx'
 import TiltedCard from '../reactbits/TiltedCard/TiltedCard.jsx'
 import Flag from '../Art/Flags.jsx'
 import { EMBLEMS } from './Emblems.jsx'
@@ -24,6 +24,7 @@ export default function VisaPicker({ items }) {
         return (
           <motion.li
             key={v.slug}
+            className={flipped ? 'is-open' : undefined}
             initial={reduce ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -64,15 +65,10 @@ export default function VisaPicker({ items }) {
                         <b className="tabular">${v.student}</b> estudiante
                       </span>
                     </span>
-                    <Link
-                      to={v.to}
-                      className="vp__go-link"
-                      tabIndex={flipped ? 0 : -1}
-                      onClick={(e) => e.stopPropagation()}
-                      onPointerDown={(e) => e.stopPropagation()}
-                    >
-                      Ver asesoría <ArrowRight size={18} weight="bold" aria-hidden="true" />
-                    </Link>
+                    {/* Hueco visual: el enlace real va fuera de la tarjeta (un botón no puede contener enlaces) */}
+                    <span className="vp__go-link vp__go-ghost" aria-hidden="true">
+                      Ver asesoría
+                    </span>
                   </div>
                 </div>
               }
@@ -85,6 +81,9 @@ export default function VisaPicker({ items }) {
                 </span>
               </div>
             </TiltedCard>
+            <Link to={v.to} className="vp__go-link vp__go-real" tabIndex={flipped ? 0 : -1} aria-hidden={flipped ? undefined : true}>
+              Ver asesoría<span className="sr-only"> de {v.name}</span> <ArrowRight size={18} weight="bold" aria-hidden="true" />
+            </Link>
           </motion.li>
         )
       })}

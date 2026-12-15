@@ -1,4 +1,4 @@
-import { AirplaneTilt, ArrowRight, Bank, Briefcase, ChatsCircle, Clock, GraduationCap, Info, Prohibit, Receipt, Storefront, Tag, UsersThree, VideoCamera, Wallet } from '@phosphor-icons/react'
+import { AirplaneTilt, ArrowRight, Bank, Briefcase, ChatsCircle, Clock, GraduationCap, Info, Prohibit, Receipt, Storefront, Tag, UsersThree, VideoCamera, Wallet } from '../components/Icons/index.jsx'
 import FeeChart from '../components/FeeChart/FeeChart.jsx'
 import { VISA_FLAG } from '../components/Art/Flags.jsx'
 import { IMAGES, smaller } from '../data/images.js'
@@ -8,6 +8,7 @@ import VisaPicker from '../components/VisaPicker/VisaPicker.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { CONSULTA, publishedVisas } from '../data/visas.js'
+import SmartImage from '../components/ui/SmartImage.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 import './visas.css'
@@ -75,6 +76,12 @@ export default function Visas() {
                 <Bank size={24} weight="duotone" aria-hidden="true" /> Tasas consulares, aparte.
               </li>
             </ul>
+            <figure className="fees2__photo">
+              <SmartImage src={smaller(IMAGES.peopleEstudiantes, 800).src} alt={IMAGES.peopleEstudiantes.alt} className="fees2__img" loading="lazy" />
+              <figcaption>
+                <b>50%</b> para estudiantes con matrícula vigente
+              </figcaption>
+            </figure>
             <p className="fees2__small">El 50% es solo para el estudiante activo, con certificado de matrícula vigente. No aplica a acompañantes, tasas externas, paquetes ni seguros.</p>
           </div>
           <FeeChart rows={[CONSULTA, ...visas]} />

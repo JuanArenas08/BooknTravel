@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Phone as PhoneLine } from 'lucide-react'
-import { Clock, Envelope, MapPin, Phone } from '@phosphor-icons/react'
+import { ChevronRight, Phone as PhoneLine } from '../Icons/index.jsx'
+import { Clock, Envelope, MapPin, Phone } from '../Icons/index.jsx'
 import Logo from '../Logo/Logo.jsx'
 import Button from '../Button/Button.jsx'
 import IconBadge from '../ui/IconBadge.jsx'
@@ -8,6 +8,7 @@ import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '../ui/Ico
 import { SITE, mailLink, telLink, whatsappLink } from '../../data/site.js'
 import { publishedVisas } from '../../data/visas.js'
 import { PAQUETES } from '../../data/paquetes.js'
+import { openConsent } from '../../lib/consent.js'
 import './Footer.css'
 
 // Footer (documento maestro §15, lámina 12), organizado como el de una aerolínea:
@@ -108,8 +109,6 @@ export default function Footer() {
               <li><Link to="/seguros">Seguros de viaje</Link></li>
               <li><Link to="/registros-permisos">Registros y permisos</Link></li>
               <li><Link to="/contacto">Contacto</Link></li>
-              <li><Link to="/privacidad">Política de privacidad</Link></li>
-              <li><Link to="/terminos">Términos y condiciones</Link></li>
             </ul>
           </nav>
 
@@ -142,6 +141,22 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+        <nav className="sf-policies" aria-label="Políticas y legales">
+          <ul>
+            <li><Link to="/privacidad">Privacidad</Link></li>
+            <li><Link to="/terminos">Términos y condiciones</Link></li>
+            <li><Link to="/reembolsos">Reembolsos</Link></li>
+            <li><Link to="/cookies">Cookies</Link></li>
+            <li><Link to="/privacidad#tus-datos">Eliminar mis datos</Link></li>
+            <li><Link to="/licencias">Licencias</Link></li>
+            <li>
+              <button type="button" onClick={openConsent}>
+                Configurar cookies
+              </button>
+            </li>
+          </ul>
+        </nav>
 
         <div className="sf-legal">
           <p>© {year} Book&Travel. Todos los derechos reservados.</p>

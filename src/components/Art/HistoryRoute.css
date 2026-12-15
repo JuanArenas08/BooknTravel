@@ -1,0 +1,150 @@
+.hr {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.hr__route {
+  display: none;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hr__trail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.hr.is-in .hr__trail {
+  stroke-dashoffset: 0;
+}
+/* El avión espera fuera de la ruta hasta que empieza a volar */
+.hr__plane {
+  transform: translate(167px, 92px);
+}
+.hr.is-in .hr__plane {
+  transform: none;
+}
+.hr__stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  position: relative;
+}
+.hr__stop {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(var(--i) * 0.7s + 0.2s);
+}
+.hr.is-in .hr__stop {
+  opacity: 1;
+  transform: none;
+}
+.hr__art svg {
+  width: 96px;
+  height: 80px;
+  overflow: visible;
+}
+.hr__ticket {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.1rem 1.25rem;
+}
+.hr__when {
+  display: inline-block;
+  font-family: var(--display-font);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  color: var(--blue);
+  line-height: 1;
+}
+.hr__ticket h3 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.02rem;
+  color: var(--blue);
+}
+.hr__ticket p {
+  margin: 0;
+  color: var(--muted);
+}
+.hr__stop:last-child .hr__ticket {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.hr__stop:last-child .hr__when {
+  color: var(--yellow);
+}
+.hr__stop:last-child h3,
+.hr__stop:last-child p {
+  color: #fff;
+}
+.hr-float {
+  animation: hr-float 4s ease-in-out infinite;
+  transform-box: fill-box;
+}
+@keyframes hr-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Teléfono: línea vertical punteada que une las paradas */
+@media (max-width: 799px) {
+  .hr__stops::before {
+    content: '';
+    position: absolute;
+    left: 47px;
+    top: 40px;
+    bottom: 40px;
+    border-left: 3px dotted var(--line-strong);
+  }
+  .hr__art {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Escritorio: ruta de vuelo arriba y tres columnas debajo */
+@media (min-width: 800px) {
+  .hr__route {
+    display: block;
+    margin-bottom: -1.5rem;
+  }
+  .hr__stops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .hr__stop {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .hr__art svg {
+    width: 150px;
+    height: 125px;
+  }
+  .hr__ticket {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr__stop,
+  .hr__trail {
+    transition: none;
+  }
+  .hr__plane,
+  .hr.is-in .hr__plane {
+    transform: translate(833px, 92px);
+  }
+  .hr-float {
+    animation: none;
+  }
+}

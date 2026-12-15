@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
-import { Ambulance, AirplaneTilt, Headset, Heartbeat, Pill, Suitcase } from '@phosphor-icons/react'
-import IconBadge from '../components/ui/IconBadge.jsx'
+import { Check } from '../components/Icons/index.jsx'
+import { Ambulance, AirplaneTilt, Headset, Heartbeat, Pill, Suitcase } from '../components/Icons/index.jsx'
+import SmartImage from '../components/ui/SmartImage.jsx'
+import { IMAGES, smaller } from '../data/images.js'
 import Faq from '../components/Faq/Faq.jsx'
 import InsuranceCalculator from '../components/Calculator/InsuranceCalculator.jsx'
 import InsuranceForm from '../components/Forms/InsuranceForm.jsx'
@@ -11,6 +12,15 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
 const ICONS = [Heartbeat, Pill, Ambulance, Suitcase, AirplaneTilt, Headset]
+// Explicación corta de cada cobertura (sin montos: dependen del plan y del proveedor)
+const COVER_LINES = [
+  'Atención si te enfermas o tienes un accidente.',
+  'Medicinas recetadas durante el viaje.',
+  'Ambulancia o traslado al centro médico.',
+  'Apoyo si la aerolínea pierde o retrasa tu maleta.',
+  'Regreso a Ecuador cuando es necesario.',
+  'Una línea de ayuda a cualquier hora.',
+]
 
 export default function Seguros() {
   usePageMeta({
@@ -41,17 +51,30 @@ export default function Seguros() {
             <h2 id="cob-title">Coberturas posibles según el plan</h2>
             <p>Trabajamos con diferentes proveedores. Los límites y exclusiones dependen del plan que elijas, y puedes contratar el seguro aunque no compres un paquete ni una asesoría.</p>
           </div>
-          <ul className="coverage">
-            {SEGURO.coverages.map((c, i) => {
-              const Icon = ICONS[i]
-              return (
-                <li key={c}>
-                  <IconBadge icon={Icon} />
-                  <span>{c}</span>
-                </li>
-              )
-            })}
-          </ul>
+          <div className="cov2">
+            <figure className="cov2__photo">
+              <SmartImage src={smaller(IMAGES.peopleFamilia, 900).src} alt={IMAGES.peopleFamilia.alt} className="cov2__img" loading="lazy" />
+              <figcaption className="cov2__badge">
+                <Headset size={22} /> Asistencia a cualquier hora, según el plan
+              </figcaption>
+            </figure>
+            <ul className="cov2__grid">
+              {SEGURO.coverages.map((c, i) => {
+                const Icon = ICONS[i]
+                return (
+                  <li key={c} className="cov2__item">
+                    <span className="cov2__ic">
+                      <Icon size={30} />
+                    </span>
+                    <span>
+                      <strong>{c}</strong>
+                      <span>{COVER_LINES[i]}</span>
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 

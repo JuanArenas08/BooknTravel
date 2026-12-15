@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, MemoryRouter } from 'react-router-dom'
 import './styles/global.css'
+import './lib/perf.js'
 import App from './App.jsx'
 
 // En producción se usa BrowserRouter (URLs limpias: /visas/americana).

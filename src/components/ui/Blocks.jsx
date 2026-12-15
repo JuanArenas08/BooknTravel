@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, FileText, MapPin, Receipt, Users } from 'lucide-react'
-import { CheckCircle, XCircle } from '@phosphor-icons/react'
+import { ChevronRight, FileText, MapPin, Receipt, Users } from '../Icons/index.jsx'
+import { CheckCircle, XCircle } from '../Icons/index.jsx'
 import Button from '../Button/Button.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { CONFIG, whatsappLink } from '../../data/site.js'

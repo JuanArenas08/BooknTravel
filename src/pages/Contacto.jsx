@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, Navigation, Phone } from '../components/Icons/index.jsx'
 import Button from '../components/Button/Button.jsx'
 import { PageHero, Pending } from '../components/ui/Blocks.jsx'
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '../components/ui/Icons.jsx'

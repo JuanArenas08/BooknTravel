@@ -13,7 +13,8 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: 'Tortugas gigantes, playas de arena blanca y guía naturalista.',
     hero: IMAGES.galapagosTortuga,
-    gallery: [IMAGES.galapagosTortuga, IMAGES.galapagosPlaya],
+    gallery: [IMAGES.galapagosTortuga, IMAGES.peopleGalapagos, IMAGES.galapagosPlaya],
+    people: IMAGES.peopleGalapagos,
     moments: [
       { img: IMAGES.galapagosTortuga, title: 'Tortugas gigantes', text: 'Parte alta de Santa Cruz y túneles de lava.' },
       { img: IMAGES.galapagosPlaya, title: 'Tortuga Bay', text: 'Arena blanca y fauna a pocos pasos.' },
@@ -44,7 +45,7 @@ export const PAQUETES = [
     ],
     itineraryNote: 'El orden puede cambiar por operación o clima.',
     extras: [
-      { name: 'Tour de Bahía', text: 'Snorkel, fauna, Playa de los Perros, Canal del Amor, navegación y fotografías.' },
+      { name: 'Tour de Bahía', img: IMAGES.actBahia, text: 'Snorkel, fauna, Playa de los Perros, Canal del Amor, navegación y fotografías.' },
     ],
     faq: [
       ['¿Por qué se llama Elemental?', 'Porque incluye lo esencial para conocer Santa Cruz. No es un plan todo incluido: hay pagos locales aparte.'],
@@ -63,13 +64,14 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: '¡Descubre, explora y disfruta de las mejores compras!',
     hero: IMAGES.panama,
-    gallery: [IMAGES.panama, IMAGES.panamaPuerto, IMAGES.cascoViejo, IMAGES.sanBlas],
+    gallery: [IMAGES.panama, IMAGES.peoplePanama, IMAGES.panamaPuerto, IMAGES.cascoViejo, IMAGES.sanBlas],
     moments: [
       { img: IMAGES.panama, title: 'City Tour panorámico', text: 'La ciudad moderna frente al Pacífico.' },
       { img: IMAGES.panamaPuerto, title: 'Canal de Panamá', text: 'Visita incluida; la entrada se paga aparte.' },
       { img: IMAGES.cascoViejo, title: 'Casco Viejo', text: 'Calles coloniales, plazas y miradores.' },
       { img: IMAGES.sanBlas, title: 'San Blas (opcional)', text: 'Islas de arena blanca en el Caribe.' },
     ],
+    people: IMAGES.peoplePanama,
     lead: 'Conoce Ciudad de Panamá, el Canal, Albrook Mall y la Zona Libre de Colón.',
     includes: [
       'Vuelos ida y regreso',
@@ -91,8 +93,8 @@ export const PAQUETES = [
       'Servicios no especificados',
     ],
     extras: [
-      { name: 'Full Day San Blas', text: 'Playas caribeñas, arena blanca y aguas cristalinas.' },
-      { name: 'Isla de los Monos', text: 'Navegación por el lago Gatún y observación de fauna.' },
+      { name: 'Full Day San Blas', img: IMAGES.sanBlas, text: 'Playas caribeñas, arena blanca y aguas cristalinas.' },
+      { name: 'Isla de los Monos', img: IMAGES.actMonos, text: 'Navegación por el lago Gatún y observación de fauna.' },
     ],
     faq: [
       ['¿Cuánto equipaje incluye?', 'Artículo personal y equipaje de mano de 10 kg.'],
@@ -110,12 +112,13 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: '¡El Caribe que siempre soñaste te espera!',
     hero: IMAGES.puntaCana,
-    gallery: [IMAGES.puntaCana, IMAGES.puntaCana2, IMAGES.puntaCana3],
+    gallery: [IMAGES.puntaCana, IMAGES.peoplePuntaCana, IMAGES.puntaCana2, IMAGES.puntaCana3],
     moments: [
       { img: IMAGES.puntaCana, title: 'Playas del Caribe', text: 'Agua turquesa y arena blanca.' },
       { img: IMAGES.puntaCana2, title: 'Resort todo incluido', text: 'Comidas, bebidas y piscinas según plan.' },
       { img: IMAGES.puntaCana3, title: 'Excursiones', text: 'Saona, Catalina o buggies como opcionales.' },
     ],
+    people: IMAGES.peoplePuntaCana,
     lead: 'Playas, resorts, gastronomía, entretenimiento y experiencias.',
     includes: [
       'Vuelos ida y retorno',
@@ -142,12 +145,12 @@ export const PAQUETES = [
       { key: 'premium', name: 'Premium', text: 'Confort y exclusividad.' },
     ],
     extras: [
-      { name: 'Isla Saona', text: 'Playas de arena blanca, piscinas naturales y paisajes caribeños.' },
-      { name: 'Isla Catalina', text: 'Aguas cristalinas, arrecifes y snorkel.' },
-      { name: 'Buggies', text: 'Adrenalina por caminos rurales y paisajes tropicales.' },
-      { name: 'La Hacienda Park', text: 'Buggies, cabalgatas, tirolesas, Quick Jump, telesilla y safari cultural, según programa.' },
-      { name: 'Coco Bongo', text: 'Música, espectáculos, acrobacias y entretenimiento en vivo.' },
-      { name: 'Full Day Santo Domingo', text: 'Historia, cultura y arquitectura de la Zona Colonial.' },
+      { name: 'Isla Saona', img: IMAGES.actSaona, text: 'Playas de arena blanca, piscinas naturales y paisajes caribeños.' },
+      { name: 'Isla Catalina', img: IMAGES.actCatalina, text: 'Aguas cristalinas, arrecifes y snorkel.' },
+      { name: 'Buggies', img: IMAGES.actBuggies, text: 'Adrenalina por caminos rurales y paisajes tropicales.' },
+      { name: 'La Hacienda Park', img: IMAGES.peopleCabalgata, text: 'Buggies, cabalgatas, tirolesas, Quick Jump, telesilla y safari cultural, según programa.' },
+      { name: 'Coco Bongo', img: IMAGES.actShow, text: 'Música, espectáculos, acrobacias y entretenimiento en vivo.' },
+      { name: 'Full Day Santo Domingo', img: IMAGES.actSantoDomingo, text: 'Historia, cultura y arquitectura de la Zona Colonial.' },
     ],
     faq: [
       ['¿Necesito visa?', 'Los ecuatorianos en turismo de corta estancia no la necesitan actualmente, sujeto a los requisitos migratorios vigentes. Te lo confirmamos al cotizar.'],

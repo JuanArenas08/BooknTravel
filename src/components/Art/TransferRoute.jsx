@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { LOW_POWER } from '../../lib/perf.js'
 import './TransferRoute.css'
 
 const LOOP = 'M150 70 H530 A50 50 0 0 1 530 170 H150 A50 50 0 0 1 150 70 Z'
@@ -18,7 +19,8 @@ function useReducedMotion() {
 
 /** Recorrido del traslado: casa → aeropuerto (ida) y aeropuerto → casa (regreso). */
 export default function TransferRoute() {
-  const reduce = useReducedMotion()
+  // En equipos modestos queda quieto, como con movimiento reducido
+  const reduce = useReducedMotion() || LOW_POWER
   return (
     <div className="tr" role="img" aria-label="Recorrido del traslado: de tu casa a la salida en el aeropuerto de Guayaquil y, al volver, de la llegada a tu casa">
       <svg viewBox="0 0 680 240" className="tr__svg" aria-hidden="true">

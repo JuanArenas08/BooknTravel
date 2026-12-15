@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { AlertCircle, Minus, Plus } from 'lucide-react'
+import { AlertCircle, Minus, Plus } from '../Icons/index.jsx'
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
 import Button from '../Button/Button.jsx'
 import { SEGURO } from '../../data/content.js'

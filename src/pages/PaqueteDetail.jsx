@@ -1,7 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { CalendarDays, ChevronRight, Car, Clock, MapPin, PlaneTakeoff } from 'lucide-react'
-import { Sparkle } from '@phosphor-icons/react'
-import AnimatedList from '../components/reactbits/AnimatedList/AnimatedList.jsx'
+import { CalendarDays, ChevronRight, Car, Clock, MapPin, PlaneTakeoff } from '../components/Icons/index.jsx'
 import SectionNav from '../components/SectionNav/SectionNav.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
@@ -9,7 +7,7 @@ import PackageForm from '../components/Forms/PackageForm.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
 import { getPaquete } from '../data/paquetes.js'
-import { smaller } from '../data/images.js'
+import { IMAGES, smaller } from '../data/images.js'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import NotFound from './NotFound.jsx'
@@ -158,29 +156,47 @@ export default function PaqueteDetail() {
               <h2 id="extras-title">Actividades opcionales</h2>
               <p>Sujetas a disponibilidad y con costo adicional. Te las cotizamos junto a tu paquete.</p>
             </div>
-            <AnimatedList
-              items={p.extras.map((x) => ({ icon: <Sparkle size={22} weight="duotone" />, title: x.name, description: x.text, meta: 'Cotizar' }))}
-              theme="light"
-              accentColor="#2e4869"
-              width="100%"
-              maxHeight={520}
-              frame={false}
-              showGradients={false}
-              displayScrollbar={false}
-              selectOnHover={false}
-              className="extras-list"
-              onItemSelect={() => document.getElementById('cotizar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            />
+            <ul className={`acts ${p.extras.length === 1 ? 'acts--single' : ''}`}>
+              {p.extras.map((x) => {
+                const img = x.img ? smaller(x.img, 640) : null
+                return (
+                  <li key={x.name} className="act">
+                    <figure className="act__photo">
+                      {img ? <SmartImage src={img.src} alt={img.alt} className="act__img" loading="lazy" decoding="async" width="640" height="420" /> : <span className="act__nophoto" />}
+                      <span className="act__chip">Opcional</span>
+                    </figure>
+                    <div className="act__body">
+                      <h3>{x.name}</h3>
+                      <p>{x.text}</p>
+                      <a
+                        href="#cotizar"
+                        className="act__cta"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          document.getElementById('cotizar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                        }}
+                      >
+                        Cotizar con mi paquete <ChevronRight size={16} />
+                      </a>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         </section>
       )}
 
       <section className="section section--slim" aria-labelledby="traslado-mini">
-        <div className="wrap callout">
-          <Car size={32} aria-hidden="true" />
-          <div>
+        <div className="wrap home-ride">
+          <SmartImage src={smaller(IMAGES.peopleTraslado, 900).src} alt={IMAGES.peopleTraslado.alt} className="home-ride__img" loading="lazy" />
+          <div className="home-ride__text">
+            <span className="home-ride__tag">
+              <Car size={20} /> Incluido en tu paquete
+            </span>
             <h2 id="traslado-mini">¡Tu viaje comienza desde casa!</h2>
-            <p>Incluimos traslado desde tu domicilio al aeropuerto de Guayaquil y de regreso, sin costo adicional, si vives en Guayaquil, Durán o Samborondón y sales y regresas por Guayaquil.</p>
+            <p>Te recogemos en tu domicilio, te llevamos al aeropuerto de Guayaquil y te traemos de vuelta, sin costo adicional.</p>
+            <p className="fine">Aplica si vives en Guayaquil, Durán o Samborondón y sales y regresas por Guayaquil.</p>
           </div>
         </div>
       </section>

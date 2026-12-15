@@ -50,6 +50,12 @@ export const CONFIG = {
   // mientras TESTIMONIOS esté vacío. Solo para presentar la web: poner en
   // false antes de publicar.
   demoTestimonials: true,
+  // Analítica (Google Analytics 4). Se carga SOLO si el visitante acepta en el
+  // aviso de cookies. Pegar aquí el ID de medición (G-XXXXXXX); vacío = sin analítica.
+  // Es un identificador público, no una clave secreta.
+  analyticsId: '',
+  // Dirección pública de la web (sin barra final), para el sitemap y las vistas previas al compartir.
+  siteUrl: 'https://juanarenas08.github.io/BooknTravel',
 }
 
 // Promoción con cuenta regresiva en el Inicio (oculta mientras sea null).

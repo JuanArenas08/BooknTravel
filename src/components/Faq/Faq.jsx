@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus } from '../Icons/index.jsx'
 import {
   Root as Accordion,
   AccordionItem,

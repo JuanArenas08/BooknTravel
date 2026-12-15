@@ -237,3 +237,39 @@
   flex: none;
   color: var(--blue);
 }
+.fees2__facts li:nth-child(2) svg {
+  --ic-accent: #fff;
+}
+.fees2__photo {
+  position: relative;
+  margin: 1.5rem 0 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--blue-50);
+}
+.fees2__img.smart-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.fees2__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fees2__photo figcaption {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  right: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--blue-900);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.fees2__photo figcaption b {
+  font-size: 1.2rem;
+}
