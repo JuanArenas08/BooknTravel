@@ -13,6 +13,7 @@ import Faq from '../components/Faq/Faq.jsx'
 import QuickQuote from '../components/QuickQuote/QuickQuote.jsx'
 import SplitFlapText from '../components/reactbits/SplitFlapText/SplitFlapText.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
+import PeopleMosaic from '../components/PeopleMosaic/PeopleMosaic.jsx'
 import TrustArt from '../components/Art/TrustArt.jsx'
 import { Testimonials } from '../components/Testimonials/Testimonials.jsx'
 import { PAQUETES } from '../data/paquetes.js'
@@ -129,6 +130,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3b. Personas viajando (fotos reales) */}
+      <section className="section section--slim" aria-labelledby="vivir-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="vivir-title">Viajar se siente así.</h2>
+            <p>Playas, ciudades y aventuras para vivir en pareja, con amigos o en familia.</p>
+          </div>
+          <PeopleMosaic />
+        </div>
+      </section>
+
       {/* 4. Banda oscura: promesa + momentos (React Bits: SoftAurora, ScrollReveal, CircularCarousel, SpecularButton) */}
       <section className="night on-blue" aria-labelledby="night-title">
         <div className="night__bg" aria-hidden="true">
@@ -219,14 +231,19 @@ export default function Home() {
             <h2 id="faq-title">Preguntas frecuentes.</h2>
             <p className="lead faq2__lead">Lo que más nos preguntan antes de viajar.</p>
 
-            <div className="cta-row">
-              <Button href={whatsappLink('¡Hola, Book&Travel! Tengo una pregunta.')} variant="secondary" size="sm">
-                Pregúntanos por WhatsApp
-              </Button>
-              <Link to="/registros-permisos" className="link-cta">
-                Nuestros permisos <ChevronRight size={18} aria-hidden="true" />
-              </Link>
+            <div className="faq-help">
+              <SmartImage src={smaller(IMAGES.peopleAsesora, 600).src} alt={IMAGES.peopleAsesora.alt} className="faq-help__img" loading="lazy" />
+              <div>
+                <strong>¿No encuentras tu respuesta?</strong>
+                <span>Un asesor te contesta por WhatsApp en horario de oficina.</span>
+                <Button href={whatsappLink('¡Hola, Book&Travel! Tengo una pregunta.')} variant="primary" size="sm">
+                  Pregúntanos
+                </Button>
+              </div>
             </div>
+            <Link to="/registros-permisos" className="link-cta">
+              Nuestros permisos <ChevronRight size={18} aria-hidden="true" />
+            </Link>
           </div>
           <Faq items={HOME_FAQ.slice(0, 4)} />
         </div>

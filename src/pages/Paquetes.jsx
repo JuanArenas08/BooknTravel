@@ -5,6 +5,8 @@ import { WhatsAppIcon } from '../components/ui/Icons.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
 import { PAQUETES } from '../data/paquetes.js'
 import { whatsappLink } from '../data/site.js'
+import HeroPhotos from '../components/HeroPhotos/HeroPhotos.jsx'
+import { IMAGES } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
@@ -17,6 +19,7 @@ export default function Paquetes() {
     <>
       <PageHero
         crumbs={[{ label: 'Paquetes turísticos' }]}
+        aside={<HeroPhotos main={IMAGES.peopleAmigosPlaya} side={IMAGES.peoplePuntaCana} chip="4 días y 3 noches con vuelos, hotel y traslados" />}
         title="Tu próxima aventura comienza aquí."
         lead="Descubre destinos increíbles con nuestros paquetes turísticos y disfruta de viajar con la tranquilidad de tener todo organizado."
       >

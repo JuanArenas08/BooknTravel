@@ -174,6 +174,31 @@ export const IMAGES = {
     alt: 'Dos personas montando a caballo por la playa',
     credit: 'Foto: Unsplash',
   },
+  peopleAeropuerto: {
+    src: unsplash('rUXh5USKfUQ'),
+    alt: 'Viajeros caminando por una terminal de aeropuerto iluminada por el sol',
+    credit: 'Foto: Unsplash',
+  },
+  peopleAmigosPlaya: {
+    src: unsplash('i60SDxshrzw'),
+    alt: 'Grupo de amigos caminando por una playa tropical',
+    credit: 'Foto: Unsplash',
+  },
+  peopleSelfie: {
+    src: unsplash('6sLKzUzDY9Y'),
+    alt: 'Amigos tomándose una selfie frente al mar',
+    credit: 'Foto: Unsplash',
+  },
+  peopleCelebrando: {
+    src: unsplash('GZ9BpYyoys4'),
+    alt: 'Grupo de personas con los brazos en alto en la playa',
+    credit: 'Foto: Unsplash',
+  },
+  peopleAsesora: {
+    src: unsplash('iw7gOkFLNI0'),
+    alt: 'Asesora sonriente hablando por teléfono en una oficina',
+    credit: 'Foto: Unsplash',
+  },
 }
 
 export const smaller = (img, w = 800) => ({

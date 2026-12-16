@@ -4,6 +4,8 @@ import Button from '../components/Button/Button.jsx'
 import { PageHero, Pending } from '../components/ui/Blocks.jsx'
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '../components/ui/Icons.jsx'
 import { SITE, mailLink, telLink, whatsappLink } from '../data/site.js'
+import HeroPhotos from '../components/HeroPhotos/HeroPhotos.jsx'
+import { IMAGES } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
@@ -22,6 +24,7 @@ export default function Contacto() {
     <>
       <PageHero
         crumbs={[{ label: 'Contacto' }]}
+        aside={<HeroPhotos main={IMAGES.peopleAsesora} side={IMAGES.peopleSelfie} chip="Te respondemos por WhatsApp en horario de oficina" />}
         title="¡Estamos para ayudarte!"
         lead="¿Estás planificando tu próximo viaje o necesitas asesoría para solicitar tu visa? Contáctanos o visítanos en nuestra oficina. Estaremos encantados de atenderte."
       >

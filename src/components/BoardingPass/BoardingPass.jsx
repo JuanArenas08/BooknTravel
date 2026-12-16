@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Plane } from '../Icons/index.jsx'
+import { ArrowRight, Check, Plane } from '../Icons/index.jsx'
 import { smaller } from '../../data/images.js'
 import './BoardingPass.css'
 
@@ -16,6 +16,9 @@ export default function BoardingPass({ paquete, variant = 'card', headingLevel =
       {variant === 'card' && (
         <div className="pass__photo">
           <img src={img.src} alt={img.alt} loading="lazy" width="900" height="600" />
+          {paquete.people && (
+            <img className="pass__people" src={smaller(paquete.people, 300).src} alt={paquete.people.alt} loading="lazy" width="300" height="300" />
+          )}
         </div>
       )}
       <div className="pass__body">
@@ -33,6 +36,15 @@ export default function BoardingPass({ paquete, variant = 'card', headingLevel =
           </div>
         </div>
         <H className="pass__name">{paquete.name}</H>
+        {variant === 'card' && paquete.highlights && (
+          <ul className="pass__hl" aria-label="Incluye">
+            {paquete.highlights.map((h) => (
+              <li key={h}>
+                <Check size={14} /> {h}
+              </li>
+            ))}
+          </ul>
+        )}
         <dl className="pass__meta">
           <div>
             <dt>Duración</dt>

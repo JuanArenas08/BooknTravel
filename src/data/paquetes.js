@@ -14,6 +14,8 @@ export const PAQUETES = [
     tagline: 'Tortugas gigantes, playas de arena blanca y guía naturalista.',
     hero: IMAGES.galapagosTortuga,
     gallery: [IMAGES.galapagosTortuga, IMAGES.peopleGalapagos, IMAGES.galapagosPlaya],
+    // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
+    highlights: ['Vuelos', 'Comidas completas', 'Guía naturalista'],
     people: IMAGES.peopleGalapagos,
     moments: [
       { img: IMAGES.galapagosTortuga, title: 'Tortugas gigantes', text: 'Parte alta de Santa Cruz y túneles de lava.' },
@@ -71,6 +73,8 @@ export const PAQUETES = [
       { img: IMAGES.cascoViejo, title: 'Casco Viejo', text: 'Calles coloniales, plazas y miradores.' },
       { img: IMAGES.sanBlas, title: 'San Blas (opcional)', text: 'Islas de arena blanca en el Caribe.' },
     ],
+    // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
+    highlights: ['Vuelos', 'Desayunos', 'City Tour y compras'],
     people: IMAGES.peoplePanama,
     lead: 'Conoce Ciudad de Panamá, el Canal, Albrook Mall y la Zona Libre de Colón.',
     includes: [
@@ -118,6 +122,8 @@ export const PAQUETES = [
       { img: IMAGES.puntaCana2, title: 'Resort todo incluido', text: 'Comidas, bebidas y piscinas según plan.' },
       { img: IMAGES.puntaCana3, title: 'Excursiones', text: 'Saona, Catalina o buggies como opcionales.' },
     ],
+    // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
+    highlights: ['Vuelos', 'Todo incluido', 'Resort a tu estilo'],
     people: IMAGES.peoplePuntaCana,
     lead: 'Playas, resorts, gastronomía, entretenimiento y experiencias.',
     includes: [

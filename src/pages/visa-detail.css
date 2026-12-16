@@ -458,6 +458,7 @@
 .vd-faq {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 @media (min-width: 900px) {
