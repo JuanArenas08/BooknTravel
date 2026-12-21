@@ -61,7 +61,7 @@ export const formatDate = (v) => (v ? v.split('-').reverse().join('/') : '')
  * Estado y envío de un formulario de solicitud.
  * - Valida en cliente; el servidor debe validar de nuevo.
  * - Solo muestra éxito si el servidor responde OK.
- * - Sin CONFIG.formEndpoint funciona en modo demostración (simula respuesta).
+ * - Sin CONFIG.formEndpoint no permite simular una recepción.
  * - Evita envíos duplicados mientras está enviando.
  */
 // --- Protección contra abuso y conexiones inestables ---
@@ -154,6 +154,11 @@ export function useRequestForm({ service, initial, validate }) {
 
   async function send(root) {
     if (status === 'sending') return
+    if (!CONFIG.formEndpoint) {
+      setProblem('server')
+      setStatus('error')
+      return
+    }
     const clean = collect(values)
     setErrors(clean)
     if (Object.keys(clean).length) {
@@ -185,17 +190,11 @@ export function useRequestForm({ service, initial, validate }) {
       sentAt: new Date().toISOString(),
     }
     try {
-      if (CONFIG.formEndpoint) {
-        const res = await postWithRetry(CONFIG.formEndpoint, JSON.stringify(payload))
-        if (!res.ok) {
-          setProblem(res.status === 429 ? 'limit' : 'server')
-          setStatus('error')
-          return
-        }
-      } else {
-        // Modo demostración: no se envía nada a ningún servidor.
-        await new Promise((r) => setTimeout(r, 900))
-        console.info('[Book&Travel] Solicitud (modo demostración):', payload)
+      const res = await postWithRetry(CONFIG.formEndpoint, JSON.stringify(payload))
+      if (!res.ok) {
+        setProblem(res.status === 429 ? 'limit' : 'server')
+        setStatus('error')
+        return
       }
       rememberSend()
       setStatus('success')

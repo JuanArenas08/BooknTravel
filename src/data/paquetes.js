@@ -64,7 +64,7 @@ export const PAQUETES = [
     airport: 'Tocumen',
     price: 549,
     duration: '4 días / 3 noches',
-    tagline: '¡Descubre, explora y disfruta de las mejores compras!',
+    tagline: 'Ciudad, Canal y compras en cuatro días.',
     hero: IMAGES.panama,
     gallery: [IMAGES.panama, IMAGES.peoplePanama, IMAGES.panamaPuerto, IMAGES.cascoViejo, IMAGES.sanBlas],
     moments: [
@@ -114,7 +114,7 @@ export const PAQUETES = [
     airport: 'Punta Cana',
     price: 899,
     duration: '4 días / 3 noches',
-    tagline: '¡El Caribe que siempre soñaste te espera!',
+    tagline: 'Playa y tres noches en un resort todo incluido.',
     hero: IMAGES.puntaCana,
     gallery: [IMAGES.puntaCana, IMAGES.peoplePuntaCana, IMAGES.puntaCana2, IMAGES.puntaCana3],
     moments: [
@@ -125,7 +125,7 @@ export const PAQUETES = [
     // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
     highlights: ['Vuelos', 'Todo incluido', 'Resort a tu estilo'],
     people: IMAGES.peoplePuntaCana,
-    lead: 'Playas, resorts, gastronomía, entretenimiento y experiencias.',
+    lead: 'Vuelos, traslados y comidas incluidos. El resort se confirma al cotizar.',
     includes: [
       'Vuelos ida y retorno',
       'Equipaje permitido según políticas de la aerolínea',

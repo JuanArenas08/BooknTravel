@@ -8,13 +8,27 @@ import DateField from '../DateField/DateField.jsx'
 import CityPicker from '../CityPicker/CityPicker.jsx'
 import TravelerCounter from '../TravelerCounter/TravelerCounter.jsx'
 import { WhatsAppIcon } from '../ui/Icons.jsx'
-import { whatsappLink } from '../../data/site.js'
+import Button from '../Button/Button.jsx'
+import { whatsappLink, CONFIG } from '../../data/site.js'
 import { useRequestForm, isBlank, phoneProblem, dateProblem, isoToday, isoMax } from '../../lib/forms.js'
 import './Forms.css'
 
 // Cotización de paquete en 3 pasos con el Stepper de React Bits (§6.4, lámina 09).
 // Cada paso se valida antes de avanzar; el último envía la solicitud.
 export default function PackageForm({ paquete }) {
+  if (!CONFIG.formEndpoint) return (
+    <div className="form-card form-card--contact">
+      <h3 className="form-card__title">Cotiza {paquete.name}</h3>
+      <p className="form-card__intro">Consulta fechas, disponibilidad y precio final con un asesor.</p>
+      <Button href={whatsappLink(`¡Hola, Book&Travel! Quiero cotizar el paquete ${paquete.name}.`)} variant="whatsapp" icon={<WhatsAppIcon />}>
+        Cotizar por WhatsApp
+      </Button>
+    </div>
+  )
+  return <ConnectedPackageForm paquete={paquete} />
+}
+
+function ConnectedPackageForm({ paquete }) {
   const hasResorts = Boolean(paquete.resorts)
   const root = useRef(null)
   const [step, setStep] = useState(1)

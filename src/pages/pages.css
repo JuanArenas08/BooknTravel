@@ -517,6 +517,13 @@
   color: var(--blue);
   line-height: 1;
 }
+.pkg-summary__costs {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface, #f7f9fc);
+}
+.pkg-summary__costs p { margin: 0.25rem 0 0; }
 
 .itinerary {
   list-style: none;

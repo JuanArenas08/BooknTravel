@@ -13,6 +13,16 @@ import './Forms.css'
 export default function FormShell({ form, title, intro, submitLabel, whatsappText, minors = false, children }) {
   const { status, submit, reset } = form
 
+  if (!CONFIG.formEndpoint) return (
+    <div className="form-card form-card--contact">
+      {title && <h3 className="form-card__title">{title}</h3>}
+      <p className="form-card__intro">Cuéntanos qué necesitas por WhatsApp. Un asesor te ayudará a preparar tu cotización.</p>
+      <Button href={whatsappLink(whatsappText)} variant="whatsapp" icon={<WhatsAppIcon />}>
+        Consultar por WhatsApp
+      </Button>
+    </div>
+  )
+
   if (status === 'success') return <FormDone reset={reset} whatsappText={whatsappText} />
 
   return (
@@ -46,7 +56,6 @@ export function FormDone({ reset, whatsappText }) {
       <CheckCircle2 size={40} className="form-done__icon ok" aria-hidden="true" />
       <h3>Recibimos tu solicitud.</h3>
       <p>Nuestro equipo se comunicará contigo para ayudarte.</p>
-      {!CONFIG.formEndpoint && <p className="fine">Modo demostración: el formulario todavía no está conectado a un correo o CRM.</p>}
       <div className="form-done__actions">
         <Button variant="secondary" size="sm" icon={<RotateCcw />} onClick={reset}>
           Enviar otra solicitud

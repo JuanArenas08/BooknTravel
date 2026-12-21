@@ -1,6 +1,4 @@
-// Ilustraciones planas de cada destino (SVG propio, sin texto).
-// Se usan en la vista previa publicada, que no puede cargar fotos externas,
-// y como respaldo mientras carga una foto. La web real muestra fotos de Unsplash.
+// Ilustraciones propias para escenas sin fotografía local disponible.
 
 const W = 1600
 const H = 1067
