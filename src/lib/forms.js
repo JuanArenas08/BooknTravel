@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { CONFIG } from '../data/site.js'
+import { openRequestInWhatsApp } from './whatsapp-request.js'
 
 export const PRIVACY_VERSION = 'borrador-2026-12'
 
@@ -61,7 +62,7 @@ export const formatDate = (v) => (v ? v.split('-').reverse().join('/') : '')
  * Estado y envío de un formulario de solicitud.
  * - Valida en cliente; el servidor debe validar de nuevo.
  * - Solo muestra éxito si el servidor responde OK.
- * - Sin CONFIG.formEndpoint no permite simular una recepción.
+ * - Sin CONFIG.formEndpoint se usa WhatsApp con mensaje precargado.
  * - Evita envíos duplicados mientras está enviando.
  */
 // --- Protección contra abuso y conexiones inestables ---
@@ -152,6 +153,17 @@ export function useRequestForm({ service, initial, validate }) {
     return !first
   }
 
+  function openWhatsApp(intro, root) {
+    const clean = collect(values)
+    setErrors(clean)
+    if (Object.keys(clean).length) {
+      root?.querySelector(`[name="${Object.keys(clean)[0]}"]`)?.focus()
+      return false
+    }
+    openRequestInWhatsApp(intro, values)
+    return true
+  }
+
   async function send(root) {
     if (status === 'sending') return
     if (!CONFIG.formEndpoint) {
@@ -216,5 +228,5 @@ export function useRequestForm({ service, initial, validate }) {
     setStatus('idle')
   }
 
-  return { values, set, field, errors, status, problem, submit, send, check, reset }
+  return { values, set, field, errors, status, problem, submit, send, check, openWhatsApp, reset }
 }

@@ -37,7 +37,7 @@ src/
 
 ## Antes de publicar (documento maestro §18)
 
-1. `src/data/site.js`: poner la URL que recibe las solicitudes en `CONFIG.formEndpoint` (hoy los formularios están en modo demostración) y `CONFIG.showPlaceholders = false`. Poner también `CONFIG.demoTestimonials = false`: los testimonios de ejemplo son ficticios.
+1. `src/data/site.js`: poner la URL que recibe las solicitudes en `CONFIG.formEndpoint` cuando exista un servicio verificado y `CONFIG.showPlaceholders = false`. Poner también `CONFIG.demoTestimonials = false`: los testimonios de ejemplo son ficticios. Sin ese servicio, los formularios preparan un mensaje de WhatsApp con los datos ingresados; el visitante confirma el envío allí. La página no envía una copia automática por correo.
 2. Cargar testimonios reales autorizados y fotos en `content.js` (`TESTIMONIOS`, `GALERIA`) y los PDF depurados en `PERMISOS[].pdf`.
 3. Reemplazar las fotos de `images.js` por fotos propias autorizadas cuando existan, y el logo PNG por el SVG oficial.
 4. Verificar tasas consulares, tarifas de Galápagos, pin del mapa y enlaces sociales.

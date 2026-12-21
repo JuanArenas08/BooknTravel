@@ -13,20 +13,10 @@ import './Forms.css'
 export default function FormShell({ form, title, intro, submitLabel, whatsappText, minors = false, children }) {
   const { status, submit, reset } = form
 
-  if (!CONFIG.formEndpoint) return (
-    <div className="form-card form-card--contact">
-      {title && <h3 className="form-card__title">{title}</h3>}
-      <p className="form-card__intro">Cuéntanos qué necesitas por WhatsApp. Un asesor te ayudará a preparar tu cotización.</p>
-      <Button href={whatsappLink(whatsappText)} variant="whatsapp" icon={<WhatsAppIcon />}>
-        Consultar por WhatsApp
-      </Button>
-    </div>
-  )
-
   if (status === 'success') return <FormDone reset={reset} whatsappText={whatsappText} />
 
   return (
-    <form className="form-card" onSubmit={submit} noValidate>
+    <form className="form-card" onSubmit={CONFIG.formEndpoint ? submit : (e) => { e.preventDefault(); form.openWhatsApp(whatsappText, e.currentTarget) }} noValidate>
       {title && <h3 className="form-card__title">{title}</h3>}
       {intro && <p className="form-card__intro">{intro}</p>}
 
@@ -39,12 +29,11 @@ export default function FormShell({ form, title, intro, submitLabel, whatsappTex
 
       <div className="form-actions">
         <Button type="submit" variant="primary" disabled={status === 'sending'} aria-disabled={status === 'sending'} icon={status === 'sending' ? <Loader2 className="spin" /> : null}>
-          {status === 'sending' ? 'Enviando…' : submitLabel}
+          {status === 'sending' ? 'Enviando…' : CONFIG.formEndpoint ? submitLabel : 'Continuar en WhatsApp'}
         </Button>
-        <Button href={whatsappLink(whatsappText)} variant="whatsapp" icon={<WhatsAppIcon />}>
-          Prefiero WhatsApp
-        </Button>
+        {CONFIG.formEndpoint && <Button href={whatsappLink(whatsappText)} variant="whatsapp" icon={<WhatsAppIcon />}>Prefiero WhatsApp</Button>}
       </div>
+      {!CONFIG.formEndpoint && <p className="fine form-note">Se abrirá WhatsApp con estos datos escritos. Revisa el mensaje y pulsa Enviar allí.</p>}
       <p className="fine form-note">No te pediremos pasaporte, cédula ni documentos por este formulario.</p>
     </form>
   )

@@ -40,7 +40,8 @@ export const mailLink = `mailto:${SITE.email}`
 
 // Configuración técnica.
 // formEndpoint: URL que recibe las solicitudes (correo/CRM por definir, §16.1).
-// Mientras esté vacío, los formularios funcionan en "modo demostración".
+// Mientras esté vacío, los formularios preparan un mensaje de WhatsApp con
+// los datos ingresados. El visitante confirma el envío dentro de WhatsApp.
 export const CONFIG = {
   formEndpoint: '',
   // Muestra recuadros "pendiente" donde faltan fotos reales, testimonios o PDFs.
