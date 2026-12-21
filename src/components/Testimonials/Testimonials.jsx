@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Quotes } from '../Icons/index.jsx'
 import { Pending } from '../ui/Blocks.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
-import { smaller } from '../../data/images.js'
+import { smaller, useImageFallback } from '../../data/images.js'
 import { GALERIA, TESTIMONIOS, TESTIMONIOS_DEMO } from '../../data/content.js'
 import { CONFIG } from '../../data/site.js'
 import './Testimonials.css'
@@ -116,7 +116,7 @@ export function Gallery() {
     <ul className="gallery">
       {GALERIA.map((g) => (
         <li key={g.src}>
-          <img src={g.src} alt={g.alt} loading="lazy" />
+          <img src={g.src} alt={g.alt} loading="lazy" onError={useImageFallback} />
         </li>
       ))}
     </ul>

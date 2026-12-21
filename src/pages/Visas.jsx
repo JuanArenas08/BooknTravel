@@ -26,7 +26,7 @@ export default function Visas() {
     <>
       <PageHero
         crumbs={[{ label: 'Visas' }]}
-        aside={<HeroPhotos main={IMAGES.peopleAeropuerto} side={IMAGES.peoplePasaporte} chip="Estudiantes: 50% en asesoría de visas" />}
+        aside={<HeroPhotos main={IMAGES.peoplePasaporte} chip="Estudiantes: 50% en asesoría de visas" />}
         title="Tu próximo destino comienza con una visa."
         lead="Te brindamos asesoría personalizada durante el proceso de solicitud de tu visa, orientándote con los requisitos, documentación y preparación necesaria para cada destino."
       >

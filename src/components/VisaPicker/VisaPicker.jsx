@@ -5,6 +5,7 @@ import { ArrowRight, ArrowsClockwise } from '../Icons/index.jsx'
 import TiltedCard from '../reactbits/TiltedCard/TiltedCard.jsx'
 import Flag from '../Art/Flags.jsx'
 import { EMBLEMS } from './Emblems.jsx'
+import { useImageFallback } from '../../data/images.js'
 import './VisaPicker.css'
 
 /**
@@ -49,7 +50,7 @@ export default function VisaPicker({ items }) {
               className="vp__tilt"
               backContent={
                 <div className="vp__back">
-                  {v.image && <img src={v.image.src} alt="" className="vp__photo" draggable={false} />}
+                  {v.image && <img src={v.image.src} alt="" className="vp__photo" draggable={false} onError={useImageFallback} />}
                   <span className="vp__shade" aria-hidden="true" />
                   <div className="vp__back-top">
                     {v.flag && <Flag code={v.flag} width={64} wave className="vp__flag" />}

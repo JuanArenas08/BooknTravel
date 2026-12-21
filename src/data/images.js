@@ -1,5 +1,7 @@
-// Fotografías optimizadas alojadas con el sitio; ilustraciones propias donde la foto original no estuvo disponible.
+// Se intenta la foto original; cada enlace tiene un respaldo alojado con el sitio.
 import { sceneFor } from './scenes.js'
+
+const baseUrl = import.meta.env?.BASE_URL || '/'
 
 const localPhotos = new Set([
   'actBahia',
@@ -29,8 +31,27 @@ const localPhotos = new Set([
   'sanBlas',
 ])
 
-const photo = (name, originalId) =>
-  localPhotos.has(name) ? `${import.meta.env.BASE_URL}photos/${name}.webp` : sceneFor(originalId)
+const photoNames = new Map()
+const photo = (name, originalId) => {
+  photoNames.set(originalId, name)
+  return `https://unsplash.com/photos/${originalId}/download?force=true&w=1400`
+}
+
+export function fallbackFor(src) {
+  const id = String(src).match(/^https:\/\/unsplash\.com\/photos\/([^/]+)\/download\?/)?.[1]
+  if (!id) return null
+  const name = photoNames.get(id)
+  if (!name) return null
+  return localPhotos.has(name) ? `${baseUrl}photos/${name}.webp` : sceneFor(id)
+}
+
+export function useImageFallback(event) {
+  const backup = fallbackFor(event.currentTarget.src)
+  if (backup) {
+    event.currentTarget.onerror = null
+    event.currentTarget.src = backup
+  }
+}
 
 export const IMAGES = {
   galapagosTortuga: {
@@ -222,7 +243,7 @@ export const IMAGES = {
   },
 }
 
-export const smaller = (img) => ({
+export const smaller = (img, w = 800) => ({
   ...img,
-  src: img.src,
+  src: img.src.replace(/w=\d+/, `w=${w}`),
 })
