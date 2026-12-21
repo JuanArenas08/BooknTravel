@@ -8,7 +8,6 @@ import DateField from '../DateField/DateField.jsx'
 import CityPicker from '../CityPicker/CityPicker.jsx'
 import TravelerCounter from '../TravelerCounter/TravelerCounter.jsx'
 import { WhatsAppIcon } from '../ui/Icons.jsx'
-import Button from '../Button/Button.jsx'
 import { whatsappLink, CONFIG } from '../../data/site.js'
 import { useRequestForm, isBlank, phoneProblem, dateProblem, isoToday, isoMax } from '../../lib/forms.js'
 import './Forms.css'
@@ -16,19 +15,6 @@ import './Forms.css'
 // Cotización de paquete en 3 pasos con el Stepper de React Bits (§6.4, lámina 09).
 // Cada paso se valida antes de avanzar; el último envía la solicitud.
 export default function PackageForm({ paquete }) {
-  if (!CONFIG.formEndpoint) return (
-    <div className="form-card form-card--contact">
-      <h3 className="form-card__title">Cotiza {paquete.name}</h3>
-      <p className="form-card__intro">Consulta fechas, disponibilidad y precio final con un asesor.</p>
-      <Button href={whatsappLink(`¡Hola, Book&Travel! Quiero cotizar el paquete ${paquete.name}.`)} variant="whatsapp" icon={<WhatsAppIcon />}>
-        Cotizar por WhatsApp
-      </Button>
-    </div>
-  )
-  return <ConnectedPackageForm paquete={paquete} />
-}
-
-function ConnectedPackageForm({ paquete }) {
   const hasResorts = Boolean(paquete.resorts)
   const root = useRef(null)
   const [step, setStep] = useState(1)
@@ -67,7 +53,7 @@ function ConnectedPackageForm({ paquete }) {
         linear
         backButtonText="Atrás"
         nextButtonText="Continuar"
-        completeButtonText={status === 'sending' ? 'Enviando…' : 'Solicitar cotización'}
+        completeButtonText={status === 'sending' ? 'Enviando…' : CONFIG.formEndpoint ? 'Solicitar cotización' : 'Continuar en WhatsApp'}
         nextButtonProps={{
           disabled: status === 'sending',
           onClick: (e) => {
@@ -77,7 +63,8 @@ function ConnectedPackageForm({ paquete }) {
             }
             if (step === 3) {
               e.preventDefault()
-              form.send(root.current)
+              if (CONFIG.formEndpoint) form.send(root.current)
+              else form.openWhatsApp(wa, root.current)
             }
           },
         }}
@@ -137,6 +124,7 @@ function ConnectedPackageForm({ paquete }) {
           {status === 'error' && <SendError problem={form.problem} />}
         </Step>
       </Stepper>
+      {!CONFIG.formEndpoint && <p className="fine form-note">Se abrirá WhatsApp con los datos del viaje. Revisa el mensaje y pulsa Enviar allí.</p>}
       <p className="form-alt">
         ¿Prefieres hablar con alguien?{' '}
         <a href={whatsappLink(wa)} target="_blank" rel="noopener noreferrer">
