@@ -60,6 +60,12 @@ export default function PaqueteDetail() {
                 <span>por persona</span>
               </div>
               <p className="fine">Precio referencial sujeto a fechas, base de ocupación y disponibilidad. El asesor confirma la tarifa final.</p>
+              {p.excludesNote || p.slug === 'panama-ciudad-compras' ? (
+                <div className="pkg-summary__costs">
+                  <strong>Pagos aparte</strong>
+                  <p>{p.excludesNote || 'Las entradas al Canal y a la Zona Libre, así como almuerzos y cenas, no están incluidas.'}</p>
+                </div>
+              ) : null}
               <Button href="#cotizar" variant="primary" className="btn--block">
                 Cotiza tu viaje
               </Button>

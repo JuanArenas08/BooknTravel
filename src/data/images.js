@@ -1,207 +1,228 @@
-// Fotografías de destino con licencia Unsplash (uso libre). Reemplazar por fotos
-// propias autorizadas cuando la agencia las entregue (documento maestro §2).
-// Formato: https://unsplash.com/photos/<id> → descarga directa con ancho.
+// Fotografías optimizadas alojadas con el sitio; ilustraciones propias donde la foto original no estuvo disponible.
 import { sceneFor } from './scenes.js'
 
-const unsplashUrl = (id, w = 1600) =>
-  `https://unsplash.com/photos/${id}/download?force=true&w=${w}`
+const localPhotos = new Set([
+  'actBahia',
+  'actBuggies',
+  'actCatalina',
+  'actMonos',
+  'actShow',
+  'berlin',
+  'cascoViejo',
+  'galapagosPlaya',
+  'galapagosTortuga',
+  'guayaquil',
+  'miami',
+  'nuevaYork',
+  'panama',
+  'panamaPuerto',
+  'paris',
+  'peopleAeropuerto',
+  'peopleAsesora',
+  'peopleCabalgata',
+  'peopleCelebrando',
+  'peoplePasaporte',
+  'puntaCana',
+  'puntaCana2',
+  'puntaCana3',
+  'quito',
+  'sanBlas',
+])
 
-// La vista previa publicada no puede cargar imágenes externas: muestra una
-// ilustración propia de cada destino. La web real usa las fotos de Unsplash.
-const PREVIEW = Boolean(import.meta.env.VITE_PREVIEW || import.meta.env.VITE_SCENES)
-const unsplash = (id, w) => (PREVIEW ? sceneFor(id) : unsplashUrl(id, w))
+const photo = (name, originalId) =>
+  localPhotos.has(name) ? `${import.meta.env.BASE_URL}photos/${name}.webp` : sceneFor(originalId)
 
 export const IMAGES = {
   galapagosTortuga: {
-    src: unsplash('v2zzn6tyOOc'),
+    src: photo('galapagosTortuga', 'v2zzn6tyOOc'),
     alt: 'Tortuga gigante de Galápagos caminando sobre tierra volcánica',
     credit: 'Foto: Unsplash',
   },
   galapagosPlaya: {
-    src: unsplash('m_jJUYBIiiM'),
-    alt: 'Aves sobre la arena blanca de Tortuga Bay, Santa Cruz, Galápagos',
+    src: photo('galapagosPlaya', 'm_jJUYBIiiM'),
+    alt: 'Aves sobre una playa de arena blanca en Galápagos',
     credit: 'Foto: Vincent Croos, Unsplash',
   },
   panama: {
-    src: unsplash('rhHIEtBPD5A'),
+    src: photo('panama', 'rhHIEtBPD5A'),
     alt: 'Edificios de Ciudad de Panamá junto al mar bajo cielo azul',
     credit: 'Foto: Jacqueline Brandwayn, Unsplash',
   },
   puntaCana: {
-    src: unsplash('m4i5Wyn4E8o'),
+    src: photo('puntaCana', 'm4i5Wyn4E8o'),
     alt: 'Playa Juanillo en Punta Cana con palmeras y agua turquesa',
     credit: 'Foto: Meg von Haartman, Unsplash',
   },
   puntaCana2: {
-    src: unsplash('hh8PbW3Sizg'),
+    src: photo('puntaCana2', 'hh8PbW3Sizg'),
     alt: 'Arena blanca y palmeras frente al mar Caribe en Punta Cana',
     credit: 'Foto: Éclat Caché, Unsplash',
   },
   nuevaYork: {
-    src: unsplash('ViE8XOyiqaM'),
+    src: photo('nuevaYork', 'ViE8XOyiqaM'),
     alt: 'Rascacielos de Nueva York desde Top of the Rock',
     credit: 'Foto: Dan Freeman, Unsplash',
   },
   miami: {
-    src: unsplash('txZsxZJNxnw'),
-    alt: 'Casa de colores frente al mar en South Beach, Miami',
+    src: photo('miami', 'txZsxZJNxnw'),
+    alt: 'Puesto de playa de colores frente al mar turquesa',
     credit: 'Foto: Guzmán Barquín, Unsplash',
   },
   paris: {
-    src: unsplash('FhjNV9wZxz0'),
+    src: photo('paris', 'FhjNV9wZxz0'),
     alt: 'Torre Eiffel sobre la ciudad de París al atardecer',
     credit: 'Foto: Josh Withers, Unsplash',
   },
   berlin: {
-    src: unsplash('IcmGaPQtlFI'),
+    src: photo('berlin', 'IcmGaPQtlFI'),
     alt: 'Puerta de Brandeburgo en Berlín',
     credit: 'Foto: Christopher Sakel, Unsplash',
   },
   quito: {
-    src: unsplash('IUwpdJVM4Fc'),
+    src: photo('quito', 'IUwpdJVM4Fc'),
     alt: 'Vista del centro histórico de Quito desde El Panecillo',
     credit: 'Foto: Unsplash',
   },
   sanBlas: {
-    src: unsplash('NbIVfb70JjI'),
+    src: photo('sanBlas', 'NbIVfb70JjI'),
     alt: 'Pequeña isla de San Blas rodeada de mar turquesa, Panamá',
     credit: 'Foto: Max Herrmann, Unsplash',
   },
   panamaPuerto: {
-    src: unsplash('fQDV4mceYXw'),
-    alt: 'Puerto de Balboa a la entrada del Canal de Panamá',
+    src: photo('panamaPuerto', 'fQDV4mceYXw'),
+    alt: 'Vista costera de Ciudad de Panamá',
     credit: 'Foto: Unsplash',
   },
   cascoViejo: {
-    src: unsplash('J6a-Q_uGv2A'),
+    src: photo('cascoViejo', 'J6a-Q_uGv2A'),
     alt: 'Banderas en el Casco Viejo de Ciudad de Panamá',
     credit: 'Foto: Luis Gonzalez, Unsplash',
   },
   puntaCana3: {
-    src: unsplash('a4008DUFff4'),
-    alt: 'Playa de Punta Cana con palmeras y botes en un día soleado',
+    src: photo('puntaCana3', 'a4008DUFff4'),
+    alt: 'Palmera junto al mar turquesa y cielo despejado',
     credit: 'Foto: arquidis molina, Unsplash',
   },
   guayaquil: {
-    src: unsplash('lZ79PV2ydUs'),
-    alt: 'Vista aérea de Guayaquil',
+    src: photo('guayaquil', 'lZ79PV2ydUs'),
+    alt: 'Guayaquil iluminada de noche junto al río Guayas',
     credit: 'Foto: Jose Garcia, Unsplash',
   },
   // Actividades opcionales de los paquetes
   actBahia: {
-    src: unsplash('JG6SxlRXb7E'),
+    src: photo('actBahia', 'JG6SxlRXb7E'),
     alt: 'Lobo marino nadando bajo el agua en Galápagos',
     credit: 'Foto: Unsplash',
   },
   actMonos: {
-    src: unsplash('3sgqcVjApzg'),
+    src: photo('actMonos', '3sgqcVjApzg'),
     alt: 'Mono capuchino de cara blanca sobre una rama',
     credit: 'Foto: Unsplash',
   },
   actSaona: {
-    src: unsplash('0aDTe0v8zfE'),
-    alt: 'Playa de arena blanca con palmeras y agua turquesa en el Caribe',
-    credit: 'Foto: Unsplash',
+    src: photo('actSaona', '0aDTe0v8zfE'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   actCatalina: {
-    src: unsplash('7AmBaTymwJg'),
+    src: photo('actCatalina', '7AmBaTymwJg'),
     alt: 'Arrecife de coral con peces de colores bajo el agua',
     credit: 'Foto: Unsplash',
   },
   actBuggies: {
-    src: unsplash('5hgAAie4Pd8'),
+    src: photo('actBuggies', '5hgAAie4Pd8'),
     alt: 'Dos personas con casco conduciendo un buggy rojo',
     credit: 'Foto: Unsplash',
   },
   actHacienda: {
-    src: unsplash('mHMAfhfwXFw'),
-    alt: 'Persona con casco en una tirolesa sobre la selva',
-    credit: 'Foto: Unsplash',
+    src: photo('actHacienda', 'mHMAfhfwXFw'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   actShow: {
-    src: unsplash('9oS1vdjLAZA'),
+    src: photo('actShow', '9oS1vdjLAZA'),
     alt: 'Artistas sobre un escenario con luces rojas y azules',
     credit: 'Foto: Unsplash',
   },
   actSantoDomingo: {
-    src: unsplash('8v8-m2HmAKk'),
-    alt: 'Personas caminando por una calle empedrada de una zona colonial',
-    credit: 'Foto: Unsplash',
+    src: photo('actSantoDomingo', '8v8-m2HmAKk'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   // Personas reales viajando (Unsplash, fotografías, no ilustraciones ni IA)
   peopleTraslado: {
-    src: unsplash('V2LrRxmGdJQ'),
-    alt: 'Pareja cargando sus maletas en el auto antes de salir de viaje',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleTraslado', 'V2LrRxmGdJQ'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peoplePasaporte: {
-    src: unsplash('X0Osf55s5yk'),
+    src: photo('peoplePasaporte', 'X0Osf55s5yk'),
     alt: 'Persona sosteniendo su pasaporte rojo en la mano',
     credit: 'Foto: Unsplash',
   },
   peopleEstudiantes: {
-    src: unsplash('MUiv880yORo'),
-    alt: 'Estudiantes caminando bajo un arco del campus universitario',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleEstudiantes', 'MUiv880yORo'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleAmigos: {
-    src: unsplash('jCEpN62oWL4'),
-    alt: 'Grupo de jóvenes riendo mientras caminan juntos',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleAmigos', 'jCEpN62oWL4'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peoplePuntaCana: {
-    src: unsplash('d5sQyDbSe-E'),
-    alt: 'Mujer con sombrero blanco mirando el mar turquesa del Caribe',
-    credit: 'Foto: Unsplash',
+    src: photo('peoplePuntaCana', 'd5sQyDbSe-E'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peoplePanama: {
-    src: unsplash('jPzHXooEk8U'),
-    alt: 'Mujer sonriente con bolsas de compras en un centro comercial',
-    credit: 'Foto: Unsplash',
+    src: photo('peoplePanama', 'jPzHXooEk8U'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleGalapagos: {
-    src: unsplash('dKkROrbWBwY'),
-    alt: 'Dos personas nadando en el mar',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleGalapagos', 'dKkROrbWBwY'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleFamilia: {
-    src: unsplash('bZg_EjTYMTM'),
-    alt: 'Mujer y niño esperando su vuelo sentados en el aeropuerto',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleFamilia', 'bZg_EjTYMTM'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleCabalgata: {
-    src: unsplash('8X9hIsmjnDU'),
-    alt: 'Dos personas montando a caballo por la playa',
+    src: photo('peopleCabalgata', '8X9hIsmjnDU'),
+    alt: 'Playa tropical con palmeras junto al mar',
     credit: 'Foto: Unsplash',
   },
   peopleAeropuerto: {
-    src: unsplash('rUXh5USKfUQ'),
+    src: photo('peopleAeropuerto', 'rUXh5USKfUQ'),
     alt: 'Viajeros caminando por una terminal de aeropuerto iluminada por el sol',
     credit: 'Foto: Unsplash',
   },
   peopleAmigosPlaya: {
-    src: unsplash('i60SDxshrzw'),
-    alt: 'Grupo de amigos caminando por una playa tropical',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleAmigosPlaya', 'i60SDxshrzw'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleSelfie: {
-    src: unsplash('6sLKzUzDY9Y'),
-    alt: 'Amigos tomándose una selfie frente al mar',
-    credit: 'Foto: Unsplash',
+    src: photo('peopleSelfie', '6sLKzUzDY9Y'),
+    alt: 'Ilustración del viaje y el destino',
+    credit: 'Ilustración: Book&Travel',
   },
   peopleCelebrando: {
-    src: unsplash('GZ9BpYyoys4'),
+    src: photo('peopleCelebrando', 'GZ9BpYyoys4'),
     alt: 'Grupo de personas con los brazos en alto en la playa',
     credit: 'Foto: Unsplash',
   },
   peopleAsesora: {
-    src: unsplash('iw7gOkFLNI0'),
+    src: photo('peopleAsesora', 'iw7gOkFLNI0'),
     alt: 'Asesora sonriente hablando por teléfono en una oficina',
     credit: 'Foto: Unsplash',
   },
 }
 
-export const smaller = (img, w = 800) => ({
+export const smaller = (img) => ({
   ...img,
-  src: img.src.startsWith('data:') ? img.src : img.src.replace(/w=\d+/, `w=${w}`),
+  src: img.src,
 })
