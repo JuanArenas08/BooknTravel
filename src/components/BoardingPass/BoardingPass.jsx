@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Plane } from '../Icons/index.jsx'
-import { smaller } from '../../data/images.js'
+import { smaller, useImageFallback } from '../../data/images.js'
 import './BoardingPass.css'
 
 /**
@@ -15,9 +15,9 @@ export default function BoardingPass({ paquete, variant = 'card', headingLevel =
     <article className={`pass pass--${variant}`}>
       {variant === 'card' && (
         <div className="pass__photo">
-          <img src={img.src} alt={img.alt} loading="lazy" width="900" height="600" />
+          <img src={img.src} alt={img.alt} loading="lazy" width="900" height="600" onError={useImageFallback} />
           {paquete.people && (
-            <img className="pass__people" src={smaller(paquete.people, 300).src} alt={paquete.people.alt} loading="lazy" width="300" height="300" />
+            <img className="pass__people" src={smaller(paquete.people, 300).src} alt={paquete.people.alt} loading="lazy" width="300" height="300" onError={useImageFallback} />
           )}
         </div>
       )}

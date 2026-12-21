@@ -24,7 +24,7 @@ export default function Contacto() {
     <>
       <PageHero
         crumbs={[{ label: 'Contacto' }]}
-        aside={<HeroPhotos main={IMAGES.peopleAsesora} side={IMAGES.peopleSelfie} chip="Te respondemos por WhatsApp en horario de oficina" />}
+        aside={<HeroPhotos main={IMAGES.peopleAeropuerto} chip="Te respondemos por WhatsApp en horario de oficina" />}
         title="¡Estamos para ayudarte!"
         lead="¿Estás planificando tu próximo viaje o necesitas asesoría para solicitar tu visa? Contáctanos o visítanos en nuestra oficina. Estaremos encantados de atenderte."
       >

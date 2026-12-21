@@ -19,7 +19,7 @@ export default function Paquetes() {
     <>
       <PageHero
         crumbs={[{ label: 'Paquetes turísticos' }]}
-        aside={<HeroPhotos main={IMAGES.peopleAmigosPlaya} side={IMAGES.peoplePuntaCana} chip="4 días y 3 noches con vuelos, hotel y traslados" />}
+        aside={<HeroPhotos main={IMAGES.peopleCelebrando} chip="4 días y 3 noches con vuelos, hotel y traslados" />}
         title="Galápagos, Panamá y Punta Cana en 4 días"
         lead="Compara qué incluye cada viaje y consulta la tarifa final para tus fechas. Salidas desde Guayaquil o Quito."
       >

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useImageFallback } from '../../../data/images.js';
 
 import './CircularCarousel.css';
 
@@ -876,6 +877,7 @@ const CircularCarousel = ({
           <img
             className="circular-carousel__photo"
             src={item.src}
+            onError={useImageFallback}
             alt=""
             draggable={false}
             decoding="async"
@@ -886,6 +888,7 @@ const CircularCarousel = ({
               key={`leaving-${leaving.id}`}
               className="circular-carousel__photo circular-carousel__photo--leaving"
               src={gone.src}
+              onError={useImageFallback}
               alt=""
               draggable={false}
               decoding="async"

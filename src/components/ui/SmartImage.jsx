@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Skeleton from '@mui/material/Skeleton'
+import { fallbackFor } from '../../data/images.js'
 import './SmartImage.css'
 
 /**
@@ -9,8 +10,10 @@ import './SmartImage.css'
 export default function SmartImage({ src, alt = '', className = '', imgClassName = '', style, ...rest }) {
   const ref = useRef(null)
   const [state, setState] = useState('loading')
+  const [source, setSource] = useState(src)
 
   useEffect(() => {
+    setSource(src)
     setState('loading')
     const img = ref.current
     if (img?.complete && img.naturalWidth > 0) setState('loaded')
@@ -28,11 +31,17 @@ export default function SmartImage({ src, alt = '', className = '', imgClassName
       )}
       <img
         ref={ref}
-        src={src}
+        src={source}
         alt={alt}
         className={imgClassName}
         onLoad={() => setState('loaded')}
-        onError={() => setState('error')}
+        onError={() => {
+          const backup = fallbackFor(source)
+          if (backup) {
+            setSource(backup)
+            setState('loading')
+          } else setState('error')
+        }}
         {...rest}
       />
     </span>
