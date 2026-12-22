@@ -114,16 +114,20 @@ export default function PaqueteDetail() {
             <h2 id="inc-title">Qué incluye</h2>
             <p>Revisa los servicios incluidos y los gastos que se pagan aparte.</p>
           </div>
-          <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} />
+          <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} packageName={p.name} />
         </div>
       </section>
 
       {p.itinerary && (
         <section className="section itinerary-section" aria-labelledby="itin-title">
           <div className="wrap itinerary-section__layout">
-            <div className="section-head">
+            <div className="itinerary-section__intro">
+              <SmartImage src={smaller(p.gallery[p.gallery.length - 1], 900).src} alt="" className="itinerary-section__photo" loading="lazy" />
+              <div className="itinerary-section__copy">
+              <span className="itinerary-section__label">{p.place} · {p.duration}</span>
               <h2 id="itin-title">Itinerario base</h2>
               <p>{p.itineraryNote}</p>
+              </div>
             </div>
             <ol className="itinerary">
               {p.itinerary.map(([day, text]) => (

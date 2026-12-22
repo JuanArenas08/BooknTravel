@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight, FileText, MapPin, Receipt, Users } from '../Icons/index.jsx'
-import { CheckCircle, XCircle } from '../Icons/index.jsx'
 import Button from '../Button/Button.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { CONFIG, whatsappLink } from '../../data/site.js'
@@ -65,18 +64,18 @@ export function TrustStrip() {
 }
 
 /** Dos columnas Incluye / No incluye. */
-export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye', note }) {
+export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye', note, packageName }) {
   return (
     <div className="inc-exc">
-      <div className="inc-exc__col">
+      <div className="inc-exc__col inc-exc__col--in">
         <div className="inc-exc__header">
-          <CheckCircle size={28} weight="duotone" aria-hidden="true" />
-          <div><h3>Incluye</h3><p>Servicios incluidos en tu paquete</p></div>
+          <p className="inc-exc__eyebrow">{packageName}</p>
+          <h3>Incluido en tu viaje</h3>
+          <p>Todo lo que forma parte de este paquete.</p>
         </div>
-        <ul className="checks">
+        <ul className="inc-exc__list">
           {includes.map((x) => (
             <li key={x}>
-              <CheckCircle size={22} weight="duotone" aria-hidden="true" />
               <span>{x}</span>
             </li>
           ))}
@@ -84,13 +83,13 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
       </div>
       <div className="inc-exc__col inc-exc__col--out">
         <div className="inc-exc__header">
-          <XCircle size={28} weight="duotone" aria-hidden="true" />
-          <div><h3>{excludesTitle}</h3><p>Ten en cuenta estos gastos y servicios</p></div>
+          <p className="inc-exc__eyebrow">Para tener en cuenta</p>
+          <h3>{excludesTitle}</h3>
+          <p>Estos conceptos no forman parte de la tarifa.</p>
         </div>
-        <ul className="crosses">
+        <ul className="inc-exc__list">
           {excludes.map((x) => (
             <li key={x}>
-              <XCircle size={22} weight="duotone" aria-hidden="true" />
               <span>{x}</span>
             </li>
           ))}
