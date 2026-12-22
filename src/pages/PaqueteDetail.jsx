@@ -112,6 +112,7 @@ export default function PaqueteDetail() {
         <div className="wrap">
           <div className="section-head">
             <h2 id="inc-title">Qué incluye</h2>
+            <p>Revisa los servicios incluidos y los gastos que se pagan aparte.</p>
           </div>
           <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} />
         </div>

@@ -69,7 +69,10 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
   return (
     <div className="inc-exc">
       <div className="inc-exc__col">
-        <h3>Incluye</h3>
+        <div className="inc-exc__header">
+          <CheckCircle size={28} weight="duotone" aria-hidden="true" />
+          <div><h3>Incluye</h3><p>Servicios incluidos en tu paquete</p></div>
+        </div>
         <ul className="checks">
           {includes.map((x) => (
             <li key={x}>
@@ -80,7 +83,10 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
         </ul>
       </div>
       <div className="inc-exc__col inc-exc__col--out">
-        <h3>{excludesTitle}</h3>
+        <div className="inc-exc__header">
+          <XCircle size={28} weight="duotone" aria-hidden="true" />
+          <div><h3>{excludesTitle}</h3><p>Ten en cuenta estos gastos y servicios</p></div>
+        </div>
         <ul className="crosses">
           {excludes.map((x) => (
             <li key={x}>
