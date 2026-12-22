@@ -1,4 +1,4 @@
-import { lazy, useState } from 'react'
+import { lazy } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
 import { useNavigate } from 'react-router-dom'
@@ -49,7 +49,6 @@ const LOOP_ITEMS = [
 ]
 export default function Home() {
   const navigate = useNavigate()
-  const [loopPaused, setLoopPaused] = useState(false)
   usePageMeta({
     title: 'Book&Travel | Agencia de viajes en Guayaquil: visas, paquetes y seguros',
     description: 'Cotiza paquetes a Galápagos, Panamá y Punta Cana, asesoría de visas y seguros de viaje. Oficina en el centro de Guayaquil. Reserva, viaja, vive.',
@@ -94,20 +93,17 @@ export default function Home() {
       </section>
 
       {/* Accesos rápidos a destinos y servicios */}
-      <section className="loop-band" aria-label="Destinos y servicios que gestionamos" data-paused={loopPaused}>
+      <section className="loop-band" aria-label="Destinos y servicios que gestionamos">
         <div className="wrap loop-band__heading">
           <h2>Explora nuestros destinos y servicios</h2>
-          <button type="button" className="loop-band__toggle" onClick={() => setLoopPaused((paused) => !paused)}>
-            {loopPaused ? 'Reanudar movimiento' : 'Pausar movimiento'}
-          </button>
         </div>
         <LogoLoop
           logos={LOOP_ITEMS}
-          speed={loopPaused ? 0 : 45}
+          speed={80}
           gap={20}
           logoHeight={56}
           pauseOnHover
-          fadeOut={!loopPaused}
+          fadeOut
           ariaLabel="Destinos y servicios"
           renderItem={(item, key, isPrimary) => (
             <Link to={item.to} className="loop-chip" tabIndex={isPrimary ? undefined : -1}>
