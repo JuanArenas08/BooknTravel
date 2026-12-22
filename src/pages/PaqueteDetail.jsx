@@ -6,6 +6,7 @@ import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
+import TripFareSummary from '../components/ui/TripFareSummary.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
 import { getPaquete } from '../data/paquetes.js'
@@ -117,6 +118,7 @@ export default function PaqueteDetail() {
           <h2 className="wrap" id="inc-title">Tu viaje en detalle</h2>
         )}
         <div className="wrap trip-details__body">
+          <TripFareSummary trip={p} />
           <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} packageName={p.name} />
         </div>
       </section>

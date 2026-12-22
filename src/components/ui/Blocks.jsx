@@ -4,6 +4,7 @@ import Button from '../Button/Button.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { CONFIG, whatsappLink } from '../../data/site.js'
 import SmartImage from './SmartImage.jsx'
+import IncludedServices from './IncludedServices.jsx'
 import './Blocks.css'
 
 /** Encabezado azul de páginas internas, con migas de pan. */
@@ -73,17 +74,11 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
           <h3>Qué cubre tu tarifa</h3>
           <p>Servicios incluidos en el precio por persona.</p>
         </div>
-        <ul className="inc-exc__list">
-          {includes.map((x) => (
-            <li key={x}>
-              <span>{x}</span>
-            </li>
-          ))}
-        </ul>
+        <IncludedServices includes={includes} />
       </div>
       <div className="inc-exc__col inc-exc__col--out">
         <div className="inc-exc__header">
-          <p className="inc-exc__eyebrow">Para tener en cuenta</p>
+          <p className="inc-exc__eyebrow">Planifica tu presupuesto</p>
           <h3>{excludesTitle}</h3>
           <p>Estos conceptos no forman parte de la tarifa.</p>
         </div>
@@ -95,6 +90,7 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
           ))}
         </ul>
         {note && <p className="fine inc-exc__note">{note}</p>}
+        <a href="#cotizar" className="inc-exc__consult">Consulta la tarifa final <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
       </div>
     </div>
   )
