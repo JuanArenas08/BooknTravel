@@ -256,3 +256,23 @@
     gap: 0.9rem;
   }
 }
+
+.services-explorer { min-width: 0; }
+.inc-exc__col--in { min-width: 0; }
+.services-tabs.MuiTabs-root {
+  margin-bottom: 1.5rem; min-height: 52px; border-bottom: 1px solid var(--line);
+}
+.services-tabs .MuiTabs-indicator { height: 3px; background: var(--yellow); border-radius: 3px; }
+.services-tabs .MuiTab-root {
+  font: 500 .875rem var(--font); color: var(--muted); text-transform: none;
+  min-width: auto; min-height: 52px; padding: .75rem;
+}
+.services-tabs .MuiTab-root.Mui-selected { color: var(--blue-900); }
+.services-tabs .MuiTab-root.Mui-focusVisible { outline: 3px solid var(--blue); outline-offset: -4px; border-radius: var(--r-sm); }
+.services-tabs__label { display: flex; align-items: center; gap: .5rem; }
+.services-tabs .MuiChip-root { height: 23px; background: var(--blue-50); color: var(--muted); font: 500 .7rem var(--font); }
+.services-tabs .MuiChip-label { padding-inline: .5rem; }
+.services-tabs .Mui-selected .MuiChip-root { background: var(--yellow); color: var(--blue-900); }
+.services-tabs .MuiTabs-scrollButtons { width: 24px; color: var(--blue); }
+.services-tabs .MuiTabs-scrollButtons.Mui-disabled { width: 0; }
+@media (prefers-reduced-motion: reduce) { .services-tabs .MuiTabs-indicator { transition: none; } }
