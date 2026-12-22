@@ -80,14 +80,14 @@ export const PAQUETES = [
     includes: [
       'Vuelos ida y regreso',
       'Artículo personal y equipaje de mano de 10 kg',
-      'Traslados aeropuerto, hotel, aeropuerto',
+      'Traslados entre el aeropuerto y el hotel, ida y vuelta',
       'Alojamiento en el hotel seleccionado',
       'Desayunos diarios',
-      'City Tour panorámico',
-      'Visita al Canal de Panamá (sin entrada)',
+      'Recorrido panorámico por Ciudad de Panamá',
+      'Visita al Canal de Panamá (entrada no incluida)',
       'Compras en Albrook Mall',
-      'Full Day Zona Libre de Colón (sin entrada)',
-      'Check-in y entrega de pases de abordar',
+      'Día de compras en la Zona Libre de Colón (entrada no incluida)',
+      'Asistencia con el check-in y entrega de pases de abordar',
     ],
     excludes: [
       'Entrada al Canal y a la Zona Libre',
@@ -129,7 +129,7 @@ export const PAQUETES = [
     includes: [
       'Vuelos ida y retorno',
       'Equipaje permitido según políticas de la aerolínea',
-      'Traslados aeropuerto, hotel, aeropuerto',
+      'Traslados entre el aeropuerto y el hotel, ida y vuelta',
       'Tres noches en el resort seleccionado',
       'Desayunos, almuerzos, cenas y snacks',
       'Bebidas alcohólicas y no alcohólicas',
