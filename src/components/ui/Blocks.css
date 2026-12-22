@@ -146,24 +146,19 @@
 }
 
 /* ---------- Incluye / No incluye ---------- */
- .inc-exc {
-  display: grid;
-  gap: 2rem;
-}
-@media (min-width: 900px) {
-  .inc-exc { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-}
+ .inc-exc { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+@media (min-width: 900px) { .inc-exc { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: start; } }
 .inc-exc__col--in { padding-block: 0.5rem; }
-.inc-exc__col--out { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--blue-900); color: #fff; border-radius: var(--r-lg); }
-.inc-exc__header { margin-bottom: 1.5rem; }
-.inc-exc__header h3 { font-family: var(--display-font); font-size: clamp(1.8rem, 2.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+.inc-exc__col--out { padding: clamp(1.5rem, 3vw, 2.75rem); background: var(--blue-900); color: #fff; border-radius: var(--r); }
+.inc-exc__header { margin-bottom: 1.65rem; }
+.inc-exc__header h3 { font-family: var(--display-font); font-size: clamp(1.8rem, 2.6vw, 2.65rem); line-height: 1.08; letter-spacing: -0.035em; }
 .inc-exc__col--out h3 { color: #fff; }
-.inc-exc__header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
+.inc-exc__header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
 .inc-exc__col--out .inc-exc__header p { color: #dce5f0; }
-.inc-exc__header .inc-exc__eyebrow { color: var(--blue); font-size: 0.85rem; font-weight: 600; margin: 0 0 0.7rem; }
+.inc-exc__header .inc-exc__eyebrow { color: var(--blue); font-size: 0.85rem; font-weight: 600; margin: 0 0 0.8rem; }
 .inc-exc__col--out .inc-exc__header .inc-exc__eyebrow { color: var(--yellow); }
 .inc-exc__list { list-style: none; margin: 0; padding: 0; }
-.inc-exc__list li { padding: 0.85rem 0; line-height: 1.5; border-top: 1px solid var(--line); }
+.inc-exc__list li { padding: 0.9rem 0; line-height: 1.5; border-top: 1px solid var(--line); }
 .inc-exc__col--out .inc-exc__list li { border-color: rgba(255,255,255,0.22); }
 .inc-exc__col .inc-exc__note { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.22); color: #dce5f0; font-size: 0.9rem; line-height: 1.55; }
 

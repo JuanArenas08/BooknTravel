@@ -70,8 +70,8 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
       <div className="inc-exc__col inc-exc__col--in">
         <div className="inc-exc__header">
           <p className="inc-exc__eyebrow">{packageName}</p>
-          <h3>Incluido en tu viaje</h3>
-          <p>Todo lo que forma parte de este paquete.</p>
+          <h3>Todo lo incluido.</h3>
+          <p>Lo esencial para que disfrutes tu viaje.</p>
         </div>
         <ul className="inc-exc__list">
           {includes.map((x) => (

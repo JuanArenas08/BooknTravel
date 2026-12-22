@@ -525,22 +525,32 @@
 }
 .pkg-summary__costs p { margin: 0.25rem 0 0; }
 
- .itinerary-section { background: var(--blue-50); }
+ .trip-details { background: #fff; }
+.trip-details__intro { position: relative; isolation: isolate; min-height: clamp(22rem, 42vw, 34rem); display: flex; align-items: end; overflow: hidden; background: var(--blue-900); color: #fff; }
+.trip-details__photo.smart-img { position: absolute; z-index: -2; inset: 0; }
+.trip-details__intro::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10,29,48,.94) 0%, rgba(10,29,48,.72) 42%, rgba(10,29,48,.12) 100%); }
+.trip-details__intro-inner { padding-block: clamp(3rem, 6vw, 6rem); }
+.trip-details__kicker { font-size: 0.9rem; font-weight: 600; color: #fff; margin-bottom: 1rem; }
+.trip-details__kicker span { color: var(--yellow); padding-inline: 0.4rem; }
+.trip-details__intro h2 { color: #fff; font-size: clamp(3rem, 6vw, 5.75rem); line-height: 0.98; letter-spacing: -0.04em; }
+.trip-details__intro h2 + p { color: #fff; max-width: 34rem; margin-top: 1.25rem; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.trip-details__body { padding-block: clamp(3rem, 7vw, 6rem); }
+.itinerary-section { background: var(--blue-50); }
 .itinerary-section__layout { display: grid; gap: clamp(2rem, 5vw, 4rem); }
-@media (min-width: 900px) {
-  .itinerary-section__layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
-}
-.itinerary-section__intro { display: grid; gap: 1.5rem; }
-.itinerary-section__photo.smart-img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-lg); }
-.itinerary-section__label { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; }
-.itinerary-section__copy h2 { margin: 0; }
-.itinerary-section__copy p { color: var(--muted); margin-top: 0.65rem; }
+@media (min-width: 900px) { .itinerary-section__layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; } }
+.itinerary-section__intro { display: grid; align-content: start; }
+.itinerary-section__photo.smart-img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--r); margin-top: 2rem; }
+.itinerary-section__label { color: var(--muted); font-size: .9rem; font-weight: 600; margin-bottom: 1rem; }
+.itinerary-section__intro h2 { font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.02; letter-spacing: -.035em; }
+.itinerary-section__note { color: var(--muted); margin-top: 1rem; max-width: 30rem; }
 .itinerary { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
-.itinerary li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--line-strong); }
-.itinerary__day { color: var(--blue); font-family: var(--display-font); font-weight: 600; font-size: 1.3rem; line-height: 1.4; }
-.itinerary p { margin: 0; color: var(--body); line-height: 1.65; }
-@media (max-width: 480px) {
-  .itinerary li { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+.itinerary li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.5rem; align-items: start; padding: 1.75rem 0; border-bottom: 1px solid var(--line-strong); }
+.itinerary__number { color: var(--blue); font-family: var(--display-font); font-weight: 600; font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.04em; }
+.itinerary__day { font-size: 1rem; line-height: 1.4; margin: 0 0 .4rem; }
+.itinerary p { margin: 0; color: var(--body); line-height: 1.6; }
+@media (max-width: 600px) {
+  .trip-details__intro::after { background: rgba(10,29,48,.75); }
+  .itinerary li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
 }
 
 .resorts {

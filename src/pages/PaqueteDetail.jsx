@@ -108,12 +108,16 @@ export default function PaqueteDetail() {
         </section>
       )}
 
-      <section className="section" id="inc" aria-labelledby="inc-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="inc-title">Qué incluye</h2>
-            <p>Revisa los servicios incluidos y los gastos que se pagan aparte.</p>
+      <section className="trip-details" id="inc" aria-labelledby="inc-title">
+        <div className="trip-details__intro">
+          <SmartImage src={p.hero.src} alt="" className="trip-details__photo" loading="lazy" />
+          <div className="wrap trip-details__intro-inner">
+            <p className="trip-details__kicker">{p.place} <span aria-hidden="true">/</span> {p.duration}</p>
+            <h2 id="inc-title">Tu viaje,<br />en detalle.</h2>
+            <p>Qué incluye tu paquete y qué debes considerar al planificar.</p>
           </div>
+        </div>
+        <div className="wrap trip-details__body">
           <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} packageName={p.name} />
         </div>
       </section>
@@ -122,18 +126,16 @@ export default function PaqueteDetail() {
         <section className="section itinerary-section" aria-labelledby="itin-title">
           <div className="wrap itinerary-section__layout">
             <div className="itinerary-section__intro">
+              <p className="itinerary-section__label">{p.place} · {p.duration}</p>
+              <h2 id="itin-title">Un viaje,<br />día a día.</h2>
+              <p className="itinerary-section__note">Itinerario base. {p.itineraryNote}</p>
               <SmartImage src={smaller(p.gallery[p.gallery.length - 1], 900).src} alt="" className="itinerary-section__photo" loading="lazy" />
-              <div className="itinerary-section__copy">
-              <span className="itinerary-section__label">{p.place} · {p.duration}</span>
-              <h2 id="itin-title">Itinerario base</h2>
-              <p>{p.itineraryNote}</p>
-              </div>
             </div>
             <ol className="itinerary">
-              {p.itinerary.map(([day, text]) => (
+              {p.itinerary.map(([day, text], index) => (
                 <li key={day}>
-                  <span className="itinerary__day">{day}</span>
-                  <p>{text}</p>
+                  <span className="itinerary__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div><h3 className="itinerary__day">{day}</h3><p>{text}</p></div>
                 </li>
               ))}
             </ol>
