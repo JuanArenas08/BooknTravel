@@ -4,12 +4,14 @@ import { CheckCircle, XCircle } from '../Icons/index.jsx'
 import Button from '../Button/Button.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { CONFIG, whatsappLink } from '../../data/site.js'
+import SmartImage from './SmartImage.jsx'
 import './Blocks.css'
 
 /** Encabezado azul de páginas internas, con migas de pan. */
-export function PageHero({ crumbs = [], title, lead, children, aside }) {
+export function PageHero({ crumbs = [], title, lead, children, aside, background }) {
   return (
     <section className="page-hero on-blue">
+      {background && <SmartImage className="page-hero__background smart-img--dark" src={background.src} alt="" fetchPriority="high" />}
       <div className="wrap page-hero__grid">
         <div>
           {crumbs.length > 0 && (
