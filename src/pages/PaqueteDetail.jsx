@@ -119,8 +119,8 @@ export default function PaqueteDetail() {
       </section>
 
       {p.itinerary && (
-        <section className="section section--tint" aria-labelledby="itin-title">
-          <div className="wrap">
+        <section className="section itinerary-section" aria-labelledby="itin-title">
+          <div className="wrap itinerary-section__layout">
             <div className="section-head">
               <h2 id="itin-title">Itinerario base</h2>
               <p>{p.itineraryNote}</p>

@@ -525,35 +525,40 @@
 }
 .pkg-summary__costs p { margin: 0.25rem 0 0; }
 
+.itinerary-section { background: var(--blue-900); color: #dce5f0; }
+.itinerary-section h2 { color: #fff; }
+.itinerary-section .section-head p { color: #dce5f0; }
+.itinerary-section__layout { display: grid; gap: 1.75rem; }
+@media (min-width: 900px) {
+  .itinerary-section__layout { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 4rem; align-items: start; }
+}
 .itinerary {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 0;
-  max-width: 56rem;
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 .itinerary li {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--line-strong);
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
 }
 .itinerary__day {
   display: inline-flex;
   justify-content: center;
   width: fit-content;
   font-weight: 600;
-  color: var(--blue);
-  background: var(--yellow-100);
-  border-radius: 999px;
-  padding: 0.2rem 0.8rem;
-  font-size: 0.9rem;
+  color: var(--yellow);
+  font-family: var(--display-font);
+  font-size: 1.15rem;
+  line-height: 1.4;
 }
-.itinerary p { margin: 0; color: var(--body); line-height: 1.65; }
+.itinerary p { margin: 0; color: #fff; line-height: 1.65; }
 @media (max-width: 480px) {
   .itinerary li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 }

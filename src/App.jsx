@@ -60,7 +60,7 @@ export default function App() {
       <Sparks>
       <main id="main" tabIndex={-1}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={location.pathname} {...fade}>
+          <motion.div key={location.pathname} data-route={location.pathname} {...fade}>
             <Suspense fallback={<PageSkeleton />}>
               <Routes location={location}>
                 <Route path="/" element={<Home />} />

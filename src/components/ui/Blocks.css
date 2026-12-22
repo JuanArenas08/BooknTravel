@@ -148,7 +148,7 @@
 /* ---------- Incluye / No incluye ---------- */
 .inc-exc {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 @media (min-width: 760px) {
   .inc-exc {
@@ -156,14 +156,12 @@
   }
 }
 .inc-exc__col {
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: clamp(1.35rem, 3vw, 2rem);
-  background: #fff;
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 3.3vw, 3rem);
+  background: var(--blue-50);
 }
 .inc-exc__col--out {
-  background: var(--blue-50);
-  border-color: var(--line);
+  background: #f8f6f1;
 }
 .section--tint .inc-exc__col--out {
   background: transparent;
@@ -173,28 +171,26 @@
   display: flex;
   gap: 0.8rem;
   align-items: flex-start;
-  padding-bottom: 1.2rem;
-  margin-bottom: 0.4rem;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.4rem;
 }
-.inc-exc__header > svg { flex: none; color: var(--blue); margin-top: 0.15rem; }
-.inc-exc__header h3 { font-size: 1.25rem; line-height: 1.3; }
-.inc-exc__header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+.inc-exc__header > svg { flex: none; color: var(--blue); margin-top: 0.25rem; }
+.inc-exc__header h3 { font-family: var(--display-font); font-size: clamp(1.6rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -0.025em; }
+.inc-exc__header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
 .inc-exc .checks, .inc-exc .crosses { gap: 0; }
 .inc-exc .checks li, .inc-exc .crosses li {
   align-items: flex-start;
-  padding: 0.7rem 0;
+  padding: 0.8rem 0;
   line-height: 1.5;
 }
-.inc-exc .checks li + li, .inc-exc .crosses li + li {
-  border-top: 1px solid var(--line);
-}
+.inc-exc .checks li + li, .inc-exc .crosses li + li { border-top: 1px solid rgba(46, 72, 105, 0.1); }
 .inc-exc .checks svg, .inc-exc .crosses svg { flex: none; margin-top: 0.15rem; }
 .inc-exc .crosses svg { color: var(--muted); }
 .inc-exc__col--out .inc-exc__header > svg { color: var(--muted); }
 .inc-exc__col .inc-exc__note {
-  border-left: 3px solid var(--yellow-600);
-  padding-left: 0.85rem;
+  margin-top: 1.2rem;
+  border-radius: var(--r-sm);
+  background: var(--white);
+  padding: 1rem 1.1rem;
   color: var(--body);
   font-size: 0.9rem;
   line-height: 1.5;
