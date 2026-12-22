@@ -5,7 +5,6 @@ import { WhatsAppIcon } from '../components/ui/Icons.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
 import { PAQUETES } from '../data/paquetes.js'
 import { whatsappLink } from '../data/site.js'
-import HeroPhotos from '../components/HeroPhotos/HeroPhotos.jsx'
 import { IMAGES } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
@@ -19,7 +18,7 @@ export default function Paquetes() {
     <>
       <PageHero
         crumbs={[{ label: 'Paquetes turísticos' }]}
-        aside={<HeroPhotos main={IMAGES.peopleCelebrando} chip="4 días y 3 noches con vuelos, hotel y traslados" />}
+        background={IMAGES.peopleCelebrando}
         title="Galápagos, Panamá y Punta Cana en 4 días"
         lead="Compara qué incluye cada viaje y consulta la tarifa final para tus fechas. Salidas desde Guayaquil o Quito."
       >
