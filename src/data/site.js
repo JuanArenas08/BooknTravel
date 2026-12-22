@@ -46,11 +46,11 @@ export const CONFIG = {
   formEndpoint: '',
   // Muestra recuadros "pendiente" donde faltan fotos reales, testimonios o PDFs.
   // Poner en false antes de publicar.
-  showPlaceholders: true,
+  showPlaceholders: false,
   // Muestra testimonios FICTICIOS de ejemplo (content.js → TESTIMONIOS_DEMO)
   // mientras TESTIMONIOS esté vacío. Solo para presentar la web: poner en
   // false antes de publicar.
-  demoTestimonials: true,
+  demoTestimonials: false,
   // Analítica (Google Analytics 4). Se carga SOLO si el visitante acepta en el
   // aviso de cookies. Pegar aquí el ID de medición (G-XXXXXXX); vacío = sin analítica.
   // Es un identificador público, no una clave secreta.

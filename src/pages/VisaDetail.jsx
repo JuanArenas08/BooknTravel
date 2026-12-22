@@ -349,7 +349,7 @@ export default function VisaDetail() {
         <div className="wrap form-layout">
           <div>
             <h2>Solicita tu asesoría de {visa.name}</h2>
-            <p className="split__text">Te confirmamos la recepción y un asesor te contacta. No te pediremos documentos por este formulario.</p>
+            <p className="split__text">Completa tus datos y continúa en WhatsApp para revisar y enviar tu consulta. No te pediremos documentos por este formulario.</p>
             <p className="fine">Tasas externas separadas. Sin garantía de aprobación.</p>
             <p className="vd-air">
               <AirplaneTilt size={22} weight="duotone" aria-hidden="true" /> ¿Prefieres hablar? <Link to="/contacto">Visítanos o escríbenos</Link>.

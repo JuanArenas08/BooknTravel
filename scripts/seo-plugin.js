@@ -1,6 +1,7 @@
 // Plugin de Vite: genera sitemap.xml y robots.txt al compilar.
 // La dirección pública sale de SITE_URL (o de CONFIG.siteUrl en src/data/site.js).
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdirSync, copyFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 function readSiteUrl() {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
@@ -19,9 +20,13 @@ function routes() {
 }
 
 export default function seo() {
+  let outputDir
   return {
     name: 'booktravel-seo',
     apply: 'build',
+    configResolved(config) {
+      outputDir = config.build.outDir
+    },
     generateBundle() {
       const base = readSiteUrl()
       const today = new Date().toISOString().slice(0, 10)
@@ -38,6 +43,14 @@ export default function seo() {
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`,
       })
+    },
+    closeBundle() {
+      const index = join(outputDir, 'index.html')
+      for (const route of routes().filter((route) => route !== '/')) {
+        const folder = join(outputDir, route.slice(1))
+        mkdirSync(folder, { recursive: true })
+        copyFileSync(index, join(folder, 'index.html'))
+      }
     },
   }
 }

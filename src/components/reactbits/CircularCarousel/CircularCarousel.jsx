@@ -913,8 +913,8 @@ const CircularCarousel = ({
         '--cc-inner': (1 - clamp(innerShade, 0, 1)).toFixed(3)
       }}
       role="region"
-      aria-roledescription="carousel"
-      aria-label="Image carousel"
+      aria-roledescription="carrusel"
+      aria-label="Carrusel de destinos"
       tabIndex={0}
       data-axis={axis}
       data-shape={shape}
@@ -943,8 +943,8 @@ const CircularCarousel = ({
                   className="circular-carousel__card"
                   data-cc-index={index}
                   role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${item.title || item.alt || `Image ${index + 1}`}, ${index + 1} of ${count}`}
+                  aria-roledescription="imagen"
+                  aria-label={`${item.title || item.alt || `Imagen ${index + 1}`}, ${index + 1} de ${count}`}
                 >
                   {tiles.map(tile => renderTile(item, tile, false, index))}
                   {layout.backfaces && tiles.map(tile => renderTile(item, tile, true, index))}
