@@ -104,14 +104,15 @@ export default function Seguros() {
           <div>
             <h2>Cotiza tu seguro</h2>
             <p className="split__text">Usa la calculadora para una estimación y envíanos tus datos. Un asesor confirma el plan y el precio contigo. No emitimos pólizas ni cobramos en línea.</p>
-            <div style={{ marginTop: '2rem' }}>
-              <h3>Preguntas frecuentes</h3>
-              <div style={{ marginTop: '1rem' }}>
-                <Faq items={SEGURO.faq} />
-              </div>
-            </div>
           </div>
           <InsuranceForm estimate={estimate} />
+        </div>
+      </section>
+
+      <section className="section section--tint" aria-labelledby="seguro-faq-title">
+        <div className="wrap faq-layout-narrow">
+          <h2 id="seguro-faq-title">Preguntas frecuentes</h2>
+          <Faq items={SEGURO.faq} />
         </div>
       </section>
     </>

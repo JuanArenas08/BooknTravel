@@ -210,15 +210,6 @@ export default function PaqueteDetail() {
 
       <PayInSteps withTransfer={false} />
 
-      {p.faq?.length > 0 && (
-        <section className="section section--tint" aria-labelledby="pfaq-title">
-          <div className="wrap faq-layout-narrow">
-            <h2 id="pfaq-title">Preguntas frecuentes</h2>
-            <Faq items={p.faq} />
-          </div>
-        </section>
-      )}
-
       <section className="section" id="cotizar" aria-label="Cotizar paquete">
         <div className="wrap form-layout">
           <div>
@@ -229,6 +220,15 @@ export default function PaqueteDetail() {
           <PackageForm paquete={p} key={p.slug} />
         </div>
       </section>
+
+      {p.faq?.length > 0 && (
+        <section className="section section--tint" aria-labelledby="pfaq-title">
+          <div className="wrap faq-layout-narrow">
+            <h2 id="pfaq-title">Preguntas frecuentes</h2>
+            <Faq items={p.faq} />
+          </div>
+        </section>
+      )}
     </>
   )
 }

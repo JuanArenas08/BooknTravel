@@ -18,6 +18,35 @@
   background-size: 14px 2px;
   pointer-events: none;
 }
+.page-hero__background.smart-img {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+}
+.page-hero__background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 28, 49, 0.94), rgba(9, 28, 49, 0.77) 46%, rgba(9, 28, 49, 0.08) 95%);
+}
+.page-hero__background + .page-hero__grid {
+  position: relative;
+  color: #fff;
+}
+.page-hero__background + .page-hero__grid .page-hero__lead {
+  max-width: 36rem;
+}
+.page-hero:has(.page-hero__background)::after {
+  display: none;
+}
+@media (max-width: 960px) {
+  .page-hero__background::after {
+    background: rgba(9, 28, 49, 0.72);
+  }
+  .page-hero__background img {
+    object-position: 72% center;
+  }
+}
 .page-hero h1 {
   color: #fff;
   font-size: var(--display);
