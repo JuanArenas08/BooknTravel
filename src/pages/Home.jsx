@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
 import { useNavigate } from 'react-router-dom'
@@ -28,7 +28,7 @@ import { LOW_POWER } from '../lib/perf.js'
 // Piezas pesadas (WebGL, GSAP, carrusel 3D): se descargan aparte y solo al acercarse.
 const SoftAurora = lazy(() => import('../components/reactbits/SoftAurora/SoftAurora.jsx'))
 const CircularCarousel = lazy(() => import('../components/reactbits/CircularCarousel/CircularCarousel.jsx'))
-const LogoLoop = lazy(() => import('../components/reactbits/LogoLoop/LogoLoop.jsx'))
+import LogoLoop from '../components/reactbits/LogoLoop/LogoLoop.jsx'
 const ScrollReveal = lazy(() => import('../components/reactbits/ScrollReveal/ScrollReveal.jsx'))
 import './Home.css'
 
@@ -49,6 +49,7 @@ const LOOP_ITEMS = [
 ]
 export default function Home() {
   const navigate = useNavigate()
+  const [loopPaused, setLoopPaused] = useState(false)
   usePageMeta({
     title: 'Book&Travel | Agencia de viajes en Guayaquil: visas, paquetes y seguros',
     description: 'Cotiza paquetes a Galápagos, Panamá y Punta Cana, asesoría de visas y seguros de viaje. Oficina en el centro de Guayaquil. Reserva, viaja, vive.',
@@ -90,6 +91,31 @@ export default function Home() {
             <p className="hero2__fine">Cotizar no tiene costo. Un asesor confirma disponibilidad y precio final.</p>
           </div>
         </div>
+      </section>
+
+      {/* Accesos rápidos a destinos y servicios */}
+      <section className="loop-band" aria-label="Destinos y servicios que gestionamos" data-paused={loopPaused}>
+        <div className="wrap loop-band__heading">
+          <h2>Explora nuestros destinos y servicios</h2>
+          <button type="button" className="loop-band__toggle" onClick={() => setLoopPaused((paused) => !paused)}>
+            {loopPaused ? 'Reanudar movimiento' : 'Pausar movimiento'}
+          </button>
+        </div>
+        <LogoLoop
+          logos={LOOP_ITEMS}
+          speed={loopPaused ? 0 : 45}
+          gap={20}
+          logoHeight={56}
+          pauseOnHover
+          fadeOut={!loopPaused}
+          ariaLabel="Destinos y servicios"
+          renderItem={(item, key, isPrimary) => (
+            <Link to={item.to} className="loop-chip" tabIndex={isPrimary ? undefined : -1}>
+              <item.icon size={26} weight="duotone" aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          )}
+        />
       </section>
 
       {/* 2. Confianza */}
@@ -191,27 +217,6 @@ export default function Home() {
           </div>
           <ServicesBento />
         </div>
-      </section>
-
-      {/* 6. Todo lo que gestionamos (React Bits: LogoLoop) */}
-      <section className="loop-band" aria-label="Destinos y servicios que gestionamos">
-        <Defer minHeight={96}>
-        <LogoLoop
-          logos={LOOP_ITEMS}
-          speed={LOW_POWER ? 0 : 45}
-          gap={20}
-          logoHeight={56}
-          pauseOnHover
-          fadeOut
-          ariaLabel="Destinos y servicios"
-          renderItem={(item) => (
-            <Link to={item.to} className="loop-chip">
-              <item.icon size={26} weight="duotone" aria-hidden="true" />
-              <span>{item.label}</span>
-            </Link>
-          )}
-        />
-        </Defer>
       </section>
 
       {/* 7. Opiniones de clientes */}
