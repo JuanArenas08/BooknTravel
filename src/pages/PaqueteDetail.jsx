@@ -6,6 +6,8 @@ import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
+import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
+import { postcards } from '../data/postcards.js'
 import { getPaquete } from '../data/paquetes.js'
 import { IMAGES, smaller } from '../data/images.js'
 import SmartImage from '../components/ui/SmartImage.jsx'
@@ -108,15 +110,12 @@ export default function PaqueteDetail() {
         </section>
       )}
 
-      <section className="trip-details" id="inc" aria-labelledby="inc-title">
-        <div className="trip-details__intro">
-          <SmartImage src={p.hero.src} alt="" className="trip-details__photo" loading="lazy" />
-          <div className="wrap trip-details__intro-inner">
-            <p className="trip-details__kicker">{p.place} <span aria-hidden="true">/</span> {p.duration}</p>
-            <h2 id="inc-title">Tu viaje,<br />en detalle.</h2>
-            <p>Qué incluye tu paquete y qué debes considerar al planificar.</p>
-          </div>
-        </div>
+      <section id="inc" aria-labelledby="inc-title">
+        {postcards[p.slug] ? (
+          <TripPostcard key={p.slug} photo={postcards[p.slug]} place={p.place} code={p.code} duration={p.duration} />
+        ) : (
+          <h2 className="wrap" id="inc-title">Tu viaje en detalle</h2>
+        )}
         <div className="wrap trip-details__body">
           <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} packageName={p.name} />
         </div>
