@@ -317,7 +317,7 @@ export default function VisaDetail() {
         </section>
       )}
 
-      {/* Proceso y preguntas */}
+      {/* Proceso */}
       <section className="section" id="proceso" aria-labelledby="proceso-title">
         <div className="wrap">
           <div className="section-head">
@@ -341,15 +341,6 @@ export default function VisaDetail() {
               </motion.li>
             ))}
           </ol>
-          {visa.faq.length > 0 && (
-            <div className="vd-faq">
-              <div>
-                <h2>Preguntas frecuentes</h2>
-                <p className="fine">No garantizamos la aprobación: la decisión es exclusiva de la autoridad consular.</p>
-              </div>
-              <Faq items={visa.faq} />
-            </div>
-          )}
         </div>
       </section>
 
@@ -366,6 +357,20 @@ export default function VisaDetail() {
           <VisaForm defaultService={visa.slug} key={visa.slug} />
         </div>
       </section>
+
+      {visa.faq.length > 0 && (
+        <section className="section" aria-labelledby="vfaq-title">
+          <div className="wrap">
+            <div className="vd-faq">
+              <div>
+                <h2 id="vfaq-title">Preguntas frecuentes</h2>
+                <p className="fine">No garantizamos la aprobación: la decisión es exclusiva de la autoridad consular.</p>
+              </div>
+              <Faq items={visa.faq} />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

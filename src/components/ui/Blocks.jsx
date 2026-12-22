@@ -7,9 +7,10 @@ import { CONFIG, whatsappLink } from '../../data/site.js'
 import './Blocks.css'
 
 /** Encabezado azul de páginas internas, con migas de pan. */
-export function PageHero({ crumbs = [], title, lead, children, aside }) {
+export function PageHero({ crumbs = [], title, lead, children, aside, background, note }) {
   return (
-    <section className="page-hero on-blue">
+    <section className={background ? 'page-hero page-hero--with-background on-blue' : 'page-hero on-blue'}>
+      {background && <div className="page-hero__background" aria-hidden="true">{background}</div>}
       <div className="wrap page-hero__grid">
         <div>
           {crumbs.length > 0 && (
@@ -30,6 +31,7 @@ export function PageHero({ crumbs = [], title, lead, children, aside }) {
           <h1>{title}</h1>
           {lead && <p className="page-hero__lead">{lead}</p>}
           {children && <div className="page-hero__actions">{children}</div>}
+          {note && <p className="page-hero__note">{note}</p>}
         </div>
         {aside && <div className="page-hero__aside">{aside}</div>}
       </div>
