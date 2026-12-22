@@ -16,9 +16,6 @@ export default function BoardingPass({ paquete, variant = 'card', headingLevel =
       {variant === 'card' && (
         <div className="pass__photo">
           <img src={img.src} alt={img.alt} loading="lazy" width="900" height="600" onError={useImageFallback} />
-          {paquete.people && (
-            <img className="pass__people" src={smaller(paquete.people, 300).src} alt={paquete.people.alt} loading="lazy" width="300" height="300" onError={useImageFallback} />
-          )}
         </div>
       )}
       <div className="pass__body">

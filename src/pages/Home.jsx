@@ -16,6 +16,7 @@ import SmartImage from '../components/ui/SmartImage.jsx'
 import PeopleMosaic from '../components/PeopleMosaic/PeopleMosaic.jsx'
 import TrustArt from '../components/Art/TrustArt.jsx'
 import { Testimonials } from '../components/Testimonials/Testimonials.jsx'
+import { TESTIMONIOS } from '../data/content.js'
 import { PAQUETES } from '../data/paquetes.js'
 import { HOME_FAQ } from '../data/content.js'
 import { whatsappLink } from '../data/site.js'
@@ -214,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* 7. Opiniones de clientes */}
-      <section className="section section--tint" aria-labelledby="htesti-title">
+      {TESTIMONIOS.length > 0 && <section className="section section--tint" aria-labelledby="htesti-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="htesti-title">¿Qué opinan nuestros clientes?</h2>
@@ -222,7 +223,7 @@ export default function Home() {
           </div>
           <Testimonials />
         </div>
-      </section>
+      </section>}
 
       {/* 8. Preguntas frecuentes y confianza */}
       <section className="section" aria-labelledby="faq-title">

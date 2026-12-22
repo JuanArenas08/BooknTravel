@@ -28,7 +28,7 @@ export default function VisaForm({ defaultService = '' }) {
     <FormShell
       form={form}
       title="Solicita tu asesoría"
-      intro="Déjanos tus datos y un asesor te contactará. Responder no tiene costo."
+      intro="Completa tus datos para preparar tu consulta por WhatsApp."
       submitLabel="Enviar solicitud"
       whatsappText={`¡Hola, Book&Travel! Me interesa la asesoría de ${selected?.label ?? 'visas'}.`}
     >
