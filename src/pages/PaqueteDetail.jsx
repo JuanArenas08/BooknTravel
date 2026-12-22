@@ -175,7 +175,6 @@ export default function PaqueteDetail() {
                   <li key={x.name} className="act">
                     <figure className="act__photo">
                       {img ? <SmartImage src={img.src} alt={img.alt} className="act__img" loading="lazy" decoding="async" width="640" height="420" /> : <span className="act__nophoto" />}
-                      <span className="act__chip">Opcional</span>
                     </figure>
                     <div className="act__body">
                       <h3>{x.name}</h3>
