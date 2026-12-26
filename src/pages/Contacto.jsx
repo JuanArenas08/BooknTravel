@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Clock, Mail, MapPin, Navigation, Phone } from '../components/Icons/index.jsx'
+import { Clock, Mail, MapPin, Phone } from '../components/Icons/index.jsx'
+import OfficeMap from '../components/OfficeMap/OfficeMap.jsx'
 import Button from '../components/Button/Button.jsx'
 import { PageHero, Pending } from '../components/ui/Blocks.jsx'
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '../components/ui/Icons.jsx'
@@ -8,17 +8,11 @@ import { IMAGES } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
-// Mapa con carga diferida (§11): no se conecta a Google hasta que la persona lo pide.
-// Verificar que el pin coincida con el enlace oficial antes de publicar.
-const MAP_EMBED =
-  'https://www.google.com/maps?q=' + encodeURIComponent('Edificio Bolívar, Víctor Manuel Rendón y Escobedo, Guayaquil, Ecuador') + '&output=embed'
-
 export default function Contacto() {
   usePageMeta({
     title: 'Contacto | Book&Travel, centro de Guayaquil',
     description: 'Visítanos en Víctor Manuel Rendón y Escobedo, Edificio Bolívar, piso 2, oficina 203, Guayaquil. WhatsApp 095 883 1667.',
   })
-  const [showMap, setShowMap] = useState(false)
   return (
     <>
       <PageHero
@@ -96,23 +90,7 @@ export default function Contacto() {
           </div>
 
           <div className="contact-map">
-            <div className="map-box">
-              {showMap ? (
-                <iframe title="Mapa de la oficina de Book&Travel" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              ) : (
-                <div className="map-box__cover">
-                  <MapPin size={40} aria-hidden="true" />
-                  <p>Edificio Bolívar, piso 2, oficina 203</p>
-                  <button type="button" className="btn btn--secondary btn--sm" onClick={() => setShowMap(true)}>
-                    Mostrar mapa
-                  </button>
-                  <p className="fine">El mapa se carga desde Google Maps.</p>
-                </div>
-              )}
-            </div>
-            <Button href={SITE.maps} variant="primary" icon={<Navigation />} className="btn--block">
-              Cómo llegar
-            </Button>
+            <OfficeMap />
             <Pending title="Foto de la fachada pendiente" style={{ minHeight: 200 }}>
               Fachada del Edificio Bolívar, junto al local esquinero Singer.
             </Pending>

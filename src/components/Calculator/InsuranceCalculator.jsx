@@ -67,8 +67,8 @@ function Stepper({ label, unit, value, onChange, error }) {
  * Calculadora referencial del seguro Schengen (lámina 04 y 10).
  * No emite pólizas ni confirma precio final.
  */
-export default function InsuranceCalculator({ onQuote }) {
-  const [days, setDays] = useState('15')
+export default function InsuranceCalculator({ onQuote, initialDays = 15 }) {
+  const [days, setDays] = useState(String(initialDays))
   const [travelers, setTravelers] = useState('1')
   const dErr = check(days, 'días')
   const tErr = check(travelers, 'viajeros')

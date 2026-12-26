@@ -1,16 +1,13 @@
 /* ==========================================================================
    Book&Travel · tokens y base
-   Marca (documento maestro §2): azul #2E4869, amarillo #ECBA53, blanco, Poppins.
+   Marca (documento maestro §2): azul #2E4869, amarillo #ECBA53, blanco. Inter para lectura y Manrope para titulares.
    ========================================================================== */
-@import '@fontsource/poppins/latin-400.css';
-@import '@fontsource/poppins/latin-500.css';
-@import '@fontsource/poppins/latin-600.css';
-@import '@fontsource/poppins/latin-700.css';
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 
 :root {
   color-scheme: light;
-  --display-font: 'Archivo Variable', 'Poppins', system-ui, sans-serif;
+  --display-font: 'Manrope Variable', system-ui, sans-serif;
   --blue: #2e4869;
   --blue-700: #243a55;
   --blue-900: #1a2b40;
@@ -30,7 +27,7 @@
   --ok: #1f6b45;
   --ok-bg: #e7f4ec;
 
-  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --step--1: 0.875rem;
   --step-0: 1.0625rem; /* 17px base */
   --step-1: 1.25rem;
@@ -345,7 +342,7 @@ h2 {
   justify-content: center;
 }
 
-/* Títulos con fuente de display (Archivo ancho); textos, botones y formularios en Poppins */
+/* Manrope para titulares e Inter para textos, botones y formularios */
 h1,
 h2,
 .display {

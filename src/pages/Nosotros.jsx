@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from '../components/Icons/index.jsx'
-import { Binoculars, Compass, Quotes } from '../components/Icons/index.jsx'
+import { Quotes } from '../components/Icons/index.jsx'
 import { motion, useReducedMotion } from 'motion/react'
 import ValueArt from '../components/Art/ValueArt.jsx'
 import OfficeMap from '../components/OfficeMap/OfficeMap.jsx'
 import Button from '../components/Button/Button.jsx'
-import IconBadge from '../components/ui/IconBadge.jsx'
+import AgencyPurpose from '../components/AgencyPurpose/AgencyPurpose.jsx'
 import { Pending } from '../components/ui/Blocks.jsx'
 import { NOSOTROS } from '../data/content.js'
 import { SITE } from '../data/site.js'
@@ -91,23 +91,7 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="mv-title">
-        <div className="wrap">
-          <h2 id="mv-title" className="sr-only">Misión y visión</h2>
-          <div className="ab-mv">
-            <article className="ab-mv__card ab-mv__card--blue on-blue">
-              <IconBadge icon={Compass} tone="onDark" size="xxl" />
-              <h3>Misión</h3>
-              <p>{NOSOTROS.mission}</p>
-            </article>
-            <article className="ab-mv__card">
-              <IconBadge icon={Binoculars} size="xxl" />
-              <h3>Visión</h3>
-              <p>{NOSOTROS.vision}</p>
-            </article>
-          </div>
-        </div>
-      </section>
+      <AgencyPurpose />
 
       <section className="section section--tint" aria-labelledby="val-title">
         <div className="wrap">

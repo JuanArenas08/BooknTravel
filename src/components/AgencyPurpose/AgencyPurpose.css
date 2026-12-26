@@ -1,0 +1,13 @@
+.agency-purpose { background: #fff; }
+.agency-purpose h2 { font: 650 clamp(2.5rem,5vw,4rem)/1.1 var(--display-font); letter-spacing: -.045em; color: var(--blue-900); margin-bottom: 2.5rem; }
+.agency-purpose__layout { display: grid; gap: 2rem; align-items: center; }
+.agency-purpose__city { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; min-width: 0; }
+.agency-purpose__city > .smart-img { height: auto; aspect-ratio: 1.25; }
+.agency-purpose__city::after { content: ''; position: absolute; inset: 55% 0 0; pointer-events: none; background: linear-gradient(transparent,#102437de); }
+.agency-purpose__city figcaption { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 1; color: #fff; font-size: .85rem; }
+.agency-purpose__statements { display: grid; gap: 2rem; }
+.agency-purpose__statements article { padding-bottom: 2rem; }
+.agency-purpose__statements article:first-child { border-bottom: 1px solid var(--line-strong); }
+.agency-purpose h3 { font: 600 1rem var(--font); color: var(--muted); margin-bottom: 1rem; }
+.agency-purpose__statements p { font: 500 clamp(1.15rem,2vw,1.6rem)/1.65 var(--display-font); color: var(--blue-900); text-wrap: pretty; }
+@media (min-width: 900px) { .agency-purpose__layout { grid-template-columns: minmax(0,.95fr) minmax(0,1fr); gap: 4rem; } .agency-purpose__city > .smart-img { aspect-ratio: .92; } }

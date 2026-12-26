@@ -132,37 +132,6 @@
   font-size: 0.95rem;
   color: var(--muted);
 }
-.ab-mv {
-  display: grid;
-  gap: 1.25rem;
-}
-@media (min-width: 800px) {
-  .ab-mv {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.ab-mv__card {
-  border-radius: 28px;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  background: var(--blue-50);
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-.ab-mv__card h3 {
-  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
-}
-.ab-mv__card p {
-  font-size: 1.08rem;
-  line-height: 1.6;
-}
-.ab-mv__card--blue {
-  background: var(--blue);
-  color: #dce5f0;
-}
-.ab-mv__card--blue h3 {
-  color: #fff;
-}
 .ab-values {
   list-style: none;
   margin: 0;

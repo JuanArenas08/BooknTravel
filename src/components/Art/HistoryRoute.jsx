@@ -36,7 +36,7 @@ const ART = {
       <path d="M25 24h12l-3 16H22zM48 24h12l-1 16H47zM71 24h12l1 16H72z" fill={Y} />
       <rect x="30" y="50" width="24" height="18" rx="2" fill={L} stroke={N} strokeWidth="2.5" />
       <rect x="64" y="50" width="24" height="42" rx="2" fill={Y} stroke={N} strokeWidth="2.5" />
-      <text x="35" y="62" fontSize="9" fontWeight="800" fill={N} fontFamily="Poppins, sans-serif">B&amp;T</text>
+      <text x="35" y="62" fontSize="9" fontWeight="800" fill={N} fontFamily="Inter Variable, sans-serif">B&amp;T</text>
       <g className="hr-ribbon">
         <path d="M14 70 C40 64 80 64 106 70" fill="none" stroke="#e05a4f" strokeWidth="5" strokeLinecap="round" />
         <path d="M60 66 l-9 -8 v16z M60 66 l9 -8 v16z" fill="#e05a4f" />
