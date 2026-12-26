@@ -12,7 +12,7 @@
 .visa-fee-card__terms { font-size: .8rem; line-height: 1.7; color: var(--muted); padding-block: 1.25rem; }
 .visa-facts-section { padding-block: 3rem; background: #fff; }
 .visa-facts-row { display: grid; gap: 2rem; margin: 0; }
-.visa-facts-row > div { border-left: 2px solid var(--yellow); padding-left: 1.5rem; }
+.visa-facts-row > div { padding: 0; }
 .visa-facts-row dt { font-size: .85rem; color: var(--muted); margin-bottom: .75rem; }
 .visa-facts-row dd { margin: 0; font: 500 clamp(1.15rem,2vw,1.5rem)/1.4 var(--display-font); color: var(--blue-900); max-width: 24ch; }
 .visa-facts-section__note { color: var(--muted); font-size: .75rem; margin-top: 2rem; }
@@ -20,12 +20,12 @@
 .visa-services__layout { display: grid; gap: 2rem; align-items: start; }
 .document-studio { position: relative; margin: 0; overflow: hidden; background: #dfe6eb; border-radius: var(--r-lg); }
 .document-studio > img { width: 100%; height: auto; aspect-ratio: 14/11; object-fit: cover; }
-.document-studio__activate { position: absolute; bottom: 4.5rem; left: 1.5rem; border: 1px solid #ffffffc0; background: #ffffffd9; backdrop-filter: blur(12px); font: 500 .875rem var(--font); color: var(--blue-900); padding: .75rem 1.25rem; border-radius: 2rem; cursor: pointer; min-height: 44px; }
+.document-studio__activate { position: absolute; bottom: 1.5rem; left: 1.5rem; border: 1px solid #ffffffc0; background: #ffffffd9; backdrop-filter: blur(12px); font: 500 .875rem var(--font); color: var(--blue-900); padding: .75rem 1.25rem; border-radius: 2rem; cursor: pointer; min-height: 44px; }
 .document-studio__activate:hover { background: #fff; }
 .document-studio figcaption { background: #e6ebef; font-size: .8rem; padding: 1rem 1.5rem; color: var(--body); }
 .visa-services__scope { margin-top: 1.5rem; }
 .visa-services__scope > p:first-child { color: var(--muted); font-size: .8rem; margin-bottom: .5rem; }
-.visa-services__scope > p:last-child { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; font-size: .8rem; }
+.visa-services__prices { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; font-size: .8rem; }
 .visa-services__scope strong { font: 600 2.25rem var(--display-font); letter-spacing: -.035em; color: var(--blue-900); }
 .visa-services__student { margin-left: auto; color: var(--blue); }
 .visa-service-list { list-style: none; padding: 0; margin: 0; }
@@ -70,3 +70,7 @@
 .visa-fee-card__prices strong { font-size: clamp(1.9rem,4vw,3.4rem); }
 .visa-facts-row dd { overflow-wrap: anywhere; }
 @media (min-width: 700px) { .visa-facts-row { grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); } }
+
+.visa-services__scope .btn { margin-top: 1.25rem; }
+.visa-services__price-note { margin-top: .75rem; font: 400 .75rem/1.65 var(--font); color: var(--muted); }
+.visa-section-heading { max-width: 58rem; }

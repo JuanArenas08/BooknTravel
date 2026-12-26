@@ -15,7 +15,7 @@ const ART = {
       <rect x="25" y="28" width="22" height="4" rx="2" fill={N} />
       <rect x="25" y="36" width="30" height="3" rx="1.5" fill={L} />
       <rect x="25" y="42" width="24" height="3" rx="1.5" fill={L} />
-      <text x="25" y="54" fontSize="6.5" fontWeight="800" fill={N} fontFamily="Poppins, sans-serif">RUC</text>
+      <text x="25" y="54" fontSize="6.5" fontWeight="800" fill={N} fontFamily="Inter Variable, sans-serif">RUC</text>
       <g className="ta-pop">
         <path d="M52 58 l-3 10 4-2 3 3 1-9z M60 58 l3 10 -4-2 -3 3 -1-9z" fill={Y} />
         <circle cx="56" cy="54" r="9" fill={Y} stroke={N} strokeWidth="2.2" />

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Check } from '../components/Icons/index.jsx'
 import { Ambulance, AirplaneTilt, Headset, Heartbeat, Pill, Suitcase } from '../components/Icons/index.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
@@ -28,6 +29,9 @@ export default function Seguros() {
     description: 'Seguro de viaje Schengen con cobertura mínima de EUR 30.000 y certificado para tu visa. Calcula tu estimación y cotiza gratis.',
   })
   const [estimate, setEstimate] = useState(null)
+  const [params] = useSearchParams()
+  const requestedDays = Number(params.get('dias'))
+  const initialDays = Number.isInteger(requestedDays) && requestedDays >= 1 && requestedDays <= 365 ? requestedDays : 15
 
   const quote = (est) => {
     setEstimate(est)
@@ -40,9 +44,10 @@ export default function Seguros() {
     <>
       <PageHero
         crumbs={[{ label: 'Seguros de viaje' }]}
+        background={IMAGES.paris}
         title="¡Tu tranquilidad también viaja contigo!"
         lead="Disfruta de tu próximo destino con un seguro de viaje adaptado a tus necesidades. Te ayudamos a elegir la cobertura adecuada para que viajes con mayor tranquilidad y protección."
-        aside={<InsuranceCalculator onQuote={quote} />}
+        aside={<InsuranceCalculator key={initialDays} initialDays={initialDays} onQuote={quote} />}
       />
 
       <section className="section" aria-labelledby="cob-title">

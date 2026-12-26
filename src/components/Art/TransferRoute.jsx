@@ -64,7 +64,7 @@ export default function TransferRoute() {
             <rect key={x} x={x} y="78" width="12" height="16" rx="2" fill="#bcd3ea" />
           ))}
           <rect x="34" y="100" width="20" height="20" fill="#2e4869" />
-          <text x="44" y="70" textAnchor="middle" fontSize="12" fontWeight="700" fill="#2e4869" fontFamily="Poppins, sans-serif">GYE</text>
+          <text x="44" y="70" textAnchor="middle" fontSize="12" fontWeight="700" fill="#2e4869" fontFamily="Inter Variable, sans-serif">GYE</text>
         </g>
 
         {/* avión: despega cuando el auto llega a la salida y aterriza para el regreso */}

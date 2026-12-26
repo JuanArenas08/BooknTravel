@@ -14,10 +14,10 @@ function LostPlane() {
       </g>
       <g className="nf__q">
         <circle cx="282" cy="58" r="24" fill="#ecba53" />
-        <text x="282" y="68" textAnchor="middle" fontSize="28" fontWeight="800" fill="#1a2b40" fontFamily="Poppins, sans-serif">?</text>
+        <text x="282" y="68" textAnchor="middle" fontSize="28" fontWeight="800" fill="#1a2b40" fontFamily="Inter Variable, sans-serif">?</text>
       </g>
       <rect x="40" y="186" width="112" height="22" rx="6" fill="#2e4869" />
-      <text x="96" y="201" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ecba53" fontFamily="Poppins, sans-serif" letterSpacing="1">VUELO 404</text>
+      <text x="96" y="201" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ecba53" fontFamily="Inter Variable, sans-serif" letterSpacing="1">VUELO 404</text>
     </svg>
   )
 }

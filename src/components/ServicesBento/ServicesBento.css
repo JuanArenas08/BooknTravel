@@ -1,356 +1,58 @@
-.sb {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: minmax(0, 1fr);
-}
+.sb { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+.offer { min-width: 0; border-radius: var(--r-lg); padding: clamp(1.5rem,3vw,2.5rem); display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid var(--line); }
+.offer h3 { font: 650 clamp(1.8rem,3vw,2.6rem)/1.12 var(--display-font); letter-spacing: -.04em; color: var(--blue-900); text-wrap: balance; }
+.offer > p:not([class]) { margin-top: 1rem; line-height: 1.65; max-width: 42ch; color: var(--muted); }
+.offer .offer__fine { color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: 1rem; }
+.offer .btn { margin-top: 1.5rem; }
+.offer--visa { background: var(--blue-900); border-color: transparent; color: #fff; }
+.offer--visa h3 { color: #fff; }
+.offer--visa > p:not([class]), .offer--visa .offer__fine { color: #cbd6e2; }
+.offer-destinations { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; width: 100%; }
+.offer-destinations li { border-top: 1px solid #ffffff30; }
+.offer-destinations li:last-child { border-bottom: 1px solid #ffffff30; }
+.offer-destinations a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; text-decoration: none; color: #fff; font-size: 1rem; }
+.offer-destinations a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.offer-destinations a:focus-visible { outline-color: var(--yellow); }
+.offer-destinations strong { font: 600 1.35rem var(--display-font); color: var(--yellow); }
+.offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: auto; padding-top: .5rem; }
+.offer__actions > a:last-child { margin-top: 1.5rem; font-size: .85rem; color: #e1e9f2; }
+.offer--student { background: var(--yellow-100); border-color: #e7d5af; }
+.offer-saving { font: 650 clamp(5rem,9vw,7rem)/1 var(--display-font); letter-spacing: -.065em; margin-bottom: 1.5rem; color: var(--blue-900); }
+.offer-saving > span { font-size: .55em; vertical-align: top; line-height: 1.7; }
+.offer--student > p:not([class]) { color: var(--body); }
+.offer-student-example { margin: 1.5rem 0 0; padding-block: 1.25rem; border-block: 1px solid #d9c69e; width: 100%; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.offer-student-example dt { font-size: .9rem; }
+.offer-student-example dd { margin: 0; display: flex; gap: .75rem; align-items: baseline; }
+.offer-student-example del { color: var(--muted); font-size: .9rem; }
+.offer-student-example strong { font: 600 1.75rem var(--display-font); color: var(--blue-900); }
+.offer--student .btn { margin-top: auto; margin-bottom: 0; align-self: stretch; }
+.offer--student .offer__fine { margin-bottom: 1.5rem; }
+.offer-daily-price { margin-block: 1.5rem 1rem; }
+.offer-daily-price > strong { display: block; font: 650 clamp(2.8rem,5vw,4rem)/1 var(--display-font); letter-spacing: -.055em; color: var(--blue-900); }
+.offer-daily-price > span { display: block; margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.offer-duration, .offer-cities { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.offer-duration button, .offer-cities button { min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line-strong); background: #fff; border-radius: 2rem; color: var(--blue); font: 500 .85rem var(--font); cursor: pointer; }
+.offer-duration button[aria-pressed="true"], .offer-cities button[aria-pressed="true"] { background: var(--blue-900); color: white; border-color: var(--blue-900); }
+.offer-estimate { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; width: 100%; }
+.offer-estimate span { font-size: .8rem; color: var(--muted); }
+.offer-estimate strong { font: 600 1.6rem var(--display-font); color: var(--blue-900); }
+.offer--insurance .btn { margin-top: auto; }
+.offer--insurance .offer__fine { margin-bottom: 1.5rem; }
+.offer--transfer { padding: 0; overflow: hidden; }
+.offer-transfer-photo.smart-img { height: auto; aspect-ratio: 2.9; flex-shrink: 0; }
+.offer-transfer-body { padding: clamp(1.5rem,3vw,2.5rem); width: 100%; }
+.offer-transfer-body > p:not([class]) { margin-top: 1rem; line-height: 1.65; color: var(--muted); }
+.offer-transfer-route { display: flex; align-items: center; gap: 1rem; margin-block: 1.5rem; }
+.offer-transfer-route > div { display: grid; gap: .25rem; }
+.offer-transfer-route > div:last-child { text-align: end; }
+.offer-transfer-route strong { font: 600 1.2rem var(--display-font); color: var(--blue-900); }
+.offer-transfer-route span { font-size: .8rem; color: var(--muted); }
+.offer-transfer-route__line { height: 1px; flex: 1; min-width: 16px; background: var(--line-strong); position: relative; }
+.offer-transfer-route__line::before, .offer-transfer-route__line::after { content: ''; width: 6px; height: 6px; border: 1px solid var(--blue); border-radius: 50%; background: white; position: absolute; top: -3px; }
+.offer-transfer-route__line::before { left: 0; }
+.offer-transfer-route__line::after { right: 0; }
+.offer-transfer-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; font-weight: 500; margin-top: .75rem; }
 @media (min-width: 960px) {
-  .sb {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .sb__cell--visas {
-    grid-column: span 7;
-  }
-  .sb__cell--promo {
-    grid-column: span 5;
-  }
-  .sb__cell--insurance {
-    grid-column: span 5;
-  }
-  .sb__cell--transfer {
-    grid-column: span 7;
-  }
-}
-.sb__cell {
-  display: flex;
-  min-width: 0;
-}
-.sb__cell > * {
-  flex: 1;
-  min-width: 0;
-}
-.sb .sb__tile {
-  border-radius: 28px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-.sb__tile h3,
-.sb__coupon h3 {
-  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.05rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-.sb__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.4rem;
-}
-.sb__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: var(--blue-50);
-  color: var(--blue);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-.sb__tag--dark {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-.sb__tag--navy {
-  background: var(--blue-900);
-  color: var(--yellow);
-}
-.sb__lead {
-  color: #c9d6e5;
-}
-
-/* Visas */
-.sb__tile--visas h3 {
-  color: #fff;
-}
-.sb__fees {
-  list-style: none;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-}
-@media (min-width: 560px) {
-  .sb__fees {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.sb__fees a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 60px;
-  padding: 0.7rem 0.9rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.25s, transform 0.25s, border-color 0.25s;
-}
-.sb__fees a:hover,
-.sb__fees a:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(236, 186, 83, 0.6);
-  transform: translateY(-2px);
-}
-.sb__flag {
-  flex: none;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-.sb__fee-name {
-  flex: 1;
-  min-width: 0;
-}
-.sb__fee-price {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--yellow);
-}
-.sb__cta {
-  margin-top: auto;
-  padding-top: 0.8rem;
-}
-.link-cta--light {
-  color: var(--yellow) !important;
-}
-
-/* Cupón de estudiantes */
-.sb__glare {
-  display: flex;
-  min-width: 0;
-}
-.sb__coupon {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 0 62%, var(--blue-50) 0 16px, transparent 17px),
-    radial-gradient(circle at 100% 62%, var(--blue-50) 0 16px, transparent 17px),
-    linear-gradient(150deg, #f3c869, #ecba53 55%, #dea53a);
-  color: var(--blue-900);
-  box-shadow: 0 30px 60px -36px rgba(166, 122, 30, 0.8);
-}
-.sb__pct {
-  display: flex;
-  align-items: flex-start;
-  line-height: 0.85;
-  font-family: var(--display-font);
-  font-stretch: 112%;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  font-size: clamp(5.5rem, 4rem + 6vw, 8.5rem);
-  color: var(--blue-900);
-  margin: 0.2rem 0 0.1rem;
-}
-.sb__pct-sign {
-  display: grid;
-  font-size: 0.48em;
-  line-height: 0.9;
-  margin-left: 0.06em;
-}
-.sb__pct-sign small {
-  font-family: Poppins, sans-serif;
-  font-stretch: 100%;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  margin-top: 0.35rem;
-}
-.sb__coupon-text {
-  color: #3a3220;
-  font-weight: 500;
-}
-.sb__perf {
-  border-top: 2px dashed rgba(26, 43, 64, 0.35);
-  margin: 0.3rem -0.25rem;
-}
-.sb__example {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-weight: 500;
-}
-.sb__example > span:first-child {
-  flex: 1;
-}
-.sb__was {
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-  opacity: 0.6;
-}
-.sb__example strong {
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-.sb__coupon-cta {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-height: 52px;
-  padding: 0 1.4rem;
-  border-radius: 999px;
-  background: var(--blue-900);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.25s, background 0.25s;
-}
-.sb__coupon-cta:hover {
-  background: var(--blue);
-  transform: translateY(-2px);
-}
-.sb__coupon-cta svg {
-  transition: transform 0.25s;
-}
-.sb__coupon-cta:hover svg {
-  transform: translateX(3px);
-}
-
-/* Seguro */
-.sb__big {
-  font-size: clamp(3.2rem, 2.4rem + 3vw, 4.6rem);
-  font-weight: 700;
-  font-family: var(--display-font);
-  font-stretch: 110%;
-  color: var(--blue);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  display: grid;
-}
-.sb__big small {
-  font-family: Poppins, sans-serif;
-  font-stretch: 100%;
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--muted);
-  margin-top: 0.5rem;
-}
-.sb__mini {
-  list-style: none;
-  margin: 0.3rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-.sb__mini li {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: 16px;
-  background: var(--blue-50);
-}
-.sb__mini strong {
-  color: var(--blue);
-  font-size: 1.02rem;
-}
-.sb__mini span {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.sb__push {
-  margin-top: auto;
-  align-self: flex-start;
-  padding-top: 0.6rem;
-}
-
-/* Traslado */
-.sb__note {
-  color: var(--muted);
-  font-size: 0.92rem;
-  text-align: center;
-}
-
-/* Pasos de visa */
-.sb__steps {
-  list-style: none;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  position: relative;
-}
-.sb__steps::before {
-  content: '';
-  position: absolute;
-  left: 12.5%;
-  right: 12.5%;
-  top: 22px;
-  border-top: 2px dashed rgba(236, 186, 83, 0.5);
-}
-.sb__steps li {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #dce5f0;
-  text-align: center;
-}
-.sb__step-ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--blue-900);
-  border: 2px solid rgba(236, 186, 83, 0.7);
-  color: var(--yellow);
-}
-
-/* Barras del seguro */
-.sb__bars {
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.4rem;
-}
-.sb__bar {
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) 4.6rem;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.88rem;
-}
-.sb__bar-d {
-  color: var(--muted);
-}
-.sb__bar-track {
-  height: 10px;
-  border-radius: 999px;
-  background: var(--blue-50);
-  overflow: hidden;
-}
-.sb__bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #5b7fa8, var(--blue));
-  transform-origin: left;
-}
-.sb__bar strong {
-  text-align: right;
-  color: var(--blue);
+ .sb { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+ .offer--insurance { order: 3; } .offer--transfer { order: 4; }
 }

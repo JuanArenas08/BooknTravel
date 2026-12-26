@@ -17,7 +17,7 @@ export function DocumentStudio() {
           <button type="button" className="document-studio__activate" onClick={() => setInteractive(true)}>Explorar en 3D</button>
         </>
       )}
-      <figcaption>Tu documentación, preparada con cuidado.</figcaption>
+      <figcaption className="sr-only">Modelo original de documentos de viaje.</figcaption>
     </figure>
   )
 }
@@ -50,21 +50,31 @@ export function VisaFacts({ visa }) {
   )
 }
 
+const SERVICE_PRESENTATIONS = {
+  americana: ['Tu visa americana empieza por tu perfil.', 'Evaluación de tu caso, formulario DS-160, documentación y preparación para la entrevista. Revisa el alcance de la asesoría.'],
+  esta: ['¿Puedes viajar con ESTA?', 'Antes de llenar la solicitud, revisamos si tu pasaporte es elegible. El pasaporte ecuatoriano por sí solo no permite solicitar ESTA.'],
+  schengen: ['Organiza tu solicitud Schengen.', 'Formularios, reservas y carpeta documental, con orientación sobre los requisitos del país que corresponde.'],
+  alemania: ['Prepara tu visita a Alemania.', 'Te orientamos en la solicitud Schengen y, si visitas a familiares, en los documentos de tu anfitrión.'],
+}
+
 export function VisaServices({ visa }) {
+  const [title, lead] = SERVICE_PRESENTATIONS[visa.slug] || [visa.name, visa.intro]
   return (
     <section className="section visa-services" id="incluye" aria-labelledby="incluye-title">
       <div className="wrap">
         <div className="visa-section-heading">
           <p className="visa-eyebrow">Asesoría de {visa.name}</p>
-          <h2 id="incluye-title">Prepara tu solicitud.<br />Con acompañamiento.</h2>
-          <p>Revisamos tu caso y te orientamos en cada etapa del trámite. Esto incluye nuestra asesoría.</p>
+          <h2 id="incluye-title">{title}</h2>
+          <p>{lead}</p>
         </div>
         <div className="visa-services__layout">
           <div className="visa-services__visual">
             <DocumentStudio />
             <div className="visa-services__scope">
               <p>Honorarios por solicitante</p>
-              <p><strong>${visa.general}</strong><span>general</span><span className="visa-services__student">${visa.student} para estudiantes</span></p>
+              <p className="visa-services__prices"><strong>${visa.general}</strong><span>general</span><span className="visa-services__student">${visa.student} para estudiantes</span></p>
+              <Button href="#solicitud" variant="primary">Solicitar asesoría por ${visa.general}</Button>
+              <p className="visa-services__price-note">Tasas externas aparte. Tarifa de estudiante con matrícula vigente.</p>
             </div>
           </div>
           <ol className="visa-service-list">
@@ -72,7 +82,7 @@ export function VisaServices({ visa }) {
           </ol>
         </div>
         <aside className="visa-exclusions" aria-label="Costos no incluidos">
-          <div><p className="visa-eyebrow">Pagos aparte</p><h3>Una tarifa clara.<br />Sin confundir los costos.</h3></div>
+          <div><p className="visa-eyebrow">Pagos aparte</p><h3>Estos costos no están incluidos.</h3></div>
           <div><ul>{visa.excludes.map(text => <li key={text}>{text}</li>)}</ul>{visa.note && <p className="visa-exclusions__note">{visa.note}</p>}</div>
         </aside>
         <p className="visa-services__decision">La aprobación y los plazos dependen de la autoridad. La asesoría no garantiza el resultado.</p>
