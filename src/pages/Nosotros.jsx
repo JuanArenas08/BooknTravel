@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from '../components/Icons/index.jsx'
-import { Binoculars, Compass, MapPin, Quotes } from '../components/Icons/index.jsx'
+import { Binoculars, Compass, Quotes } from '../components/Icons/index.jsx'
 import { motion, useReducedMotion } from 'motion/react'
 import ValueArt from '../components/Art/ValueArt.jsx'
+import OfficeMap from '../components/OfficeMap/OfficeMap.jsx'
 import Button from '../components/Button/Button.jsx'
 import IconBadge from '../components/ui/IconBadge.jsx'
 import { Pending } from '../components/ui/Blocks.jsx'
@@ -139,23 +140,16 @@ export default function Nosotros() {
             <h2 id="ofi-title">Visítanos en el centro de Guayaquil.</h2>
             <p className="lead">Te atendemos en persona o de forma virtual, con factura, contrato y acompañamiento en cada etapa.</p>
             <p className="ab-office__addr">
-              <IconBadge icon={MapPin} />
               <span>
                 {SITE.address}
                 <small>{SITE.reference}</small>
               </span>
             </p>
-            <Button to="/contacto" variant="secondary">
+            <Button href={SITE.maps} variant="secondary">
               Cómo llegar
             </Button>
           </div>
-          <div className="ab-office__photos">
-            {['Fachada del Edificio Bolívar', 'Nuestra oficina', 'Atención a clientes'].map((t) => (
-              <Pending key={t} title="Foto real pendiente" style={{ minHeight: 0, height: '100%', borderRadius: 22 }}>
-                {t}
-              </Pending>
-            ))}
-          </div>
+          <OfficeMap />
         </div>
       </section>
 

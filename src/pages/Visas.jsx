@@ -1,178 +1,79 @@
-import { AirplaneTilt, ArrowRight, Bank, Briefcase, ChatsCircle, Clock, GraduationCap, Info, Prohibit, Receipt, Storefront, Tag, UsersThree, VideoCamera, Wallet } from '../components/Icons/index.jsx'
-import FeeChart from '../components/FeeChart/FeeChart.jsx'
-import { VISA_FLAG } from '../components/Art/Flags.jsx'
-import { IMAGES, smaller } from '../data/images.js'
-import { whatsappLink } from '../data/site.js'
+import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
-import VisaPicker from '../components/VisaPicker/VisaPicker.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
-import { PageHero } from '../components/ui/Blocks.jsx'
-import { CONSULTA, publishedVisas } from '../data/visas.js'
 import SmartImage from '../components/ui/SmartImage.jsx'
-import HeroPhotos from '../components/HeroPhotos/HeroPhotos.jsx'
+import { DocumentStudio, VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
+import { CONSULTA, publishedVisas } from '../data/visas.js'
+import { whatsappLink } from '../data/site.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
-import './visas.css'
-
-const PLACES = { americana: 'Estados Unidos', esta: 'Estados Unidos', schengen: 'Espacio Schengen', alemania: 'Alemania' }
+import './visa-hub.css'
 
 export default function Visas() {
+  const visas = publishedVisas()
   usePageMeta({
     title: 'Asesoría de visas | Book&Travel Guayaquil',
     description: 'Asesoría para visa americana B1/B2, ESTA, Schengen y Alemania. Consulta personalizada desde $20 y 50% de descuento para estudiantes.',
   })
-  const visas = publishedVisas()
   return (
     <>
-      <PageHero
-        crumbs={[{ label: 'Visas' }]}
-        aside={<HeroPhotos main={IMAGES.peoplePasaporte} chip="Estudiantes: 50% en asesoría de visas" />}
-        title="Tu próximo destino comienza con una visa."
-        lead="Te brindamos asesoría personalizada durante el proceso de solicitud de tu visa, orientándote con los requisitos, documentación y preparación necesaria para cada destino."
-      >
-        <Button href="#solicitud" variant="primary">
-          Solicitar asesoría
-        </Button>
-        <Button href="#consulta" variant="ghost-light">
-          Consulta personalizada
-        </Button>
-      </PageHero>
-
-      <section className="section" aria-labelledby="servicios-visa">
-        <div className="wrap">
-          <div className="section-head section-head--center">
-            <h2 id="servicios-visa">Elige tu asesoría.</h2>
-            <p>Toca una tarjeta para darle la vuelta.</p>
-          </div>
-          <VisaPicker
-            items={[
-              ...visas.map((v) => ({
-                slug: v.slug,
-                name: v.code === 'USA' ? 'Visa americana' : v.name,
-                to: `/visas/${v.slug}`,
-                flag: VISA_FLAG[v.slug],
-                image: v.image && smaller(v.image, 700),
-                place: PLACES[v.slug],
-                general: v.general,
-                student: v.student,
-              })),
-              { slug: 'consulta', name: 'Consulta personalizada', to: '/visas#consulta', flag: 'GYE', image: smaller(IMAGES.guayaquil, 700), place: 'Oficina o virtual', general: CONSULTA.general, student: CONSULTA.student },
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* Tarifas (§5.1) como gráfico de barras */}
-      <section className="section section--tint" id="estudiantes" aria-labelledby="tarifas-title">
-        <div className="wrap fees2">
-          <div className="fees2__copy">
-            <h2 id="tarifas-title">Tarifas de asesoría.</h2>
-            <ul className="fees2__facts">
-              <li>
-                <Receipt size={24} weight="duotone" aria-hidden="true" /> Precio por solicitante, en dólares.
-              </li>
-              <li>
-                <GraduationCap size={24} weight="duotone" aria-hidden="true" /> Estudiantes pagan la mitad.
-              </li>
-              <li>
-                <Bank size={24} weight="duotone" aria-hidden="true" /> Tasas consulares, aparte.
-              </li>
-            </ul>
-            <figure className="fees2__photo">
-              <SmartImage src={smaller(IMAGES.peopleEstudiantes, 800).src} alt={IMAGES.peopleEstudiantes.alt} className="fees2__img" loading="lazy" />
-              <figcaption>
-                <b>50%</b> para estudiantes con matrícula vigente
-              </figcaption>
-            </figure>
-            <p className="fees2__small">El 50% es solo para el estudiante activo, con certificado de matrícula vigente. No aplica a acompañantes, tasas externas, paquetes ni seguros.</p>
-          </div>
-          <FeeChart rows={[CONSULTA, ...visas]} />
-        </div>
-      </section>
-
-      {/* Consulta personalizada (§5.2) */}
-      <section className="section" id="consulta" aria-labelledby="consulta-title">
-        <div className="wrap cons">
-          <div className="cons__ticket on-blue">
-            <span className="cons__tag">
-              <ChatsCircle size={18} weight="fill" aria-hidden="true" /> Antes de decidir
-            </span>
-            <h2 id="consulta-title">{CONSULTA.name}</h2>
-            <p className="cons__lead">Revisamos tu caso y te decimos qué te conviene.</p>
-            <div className="cons__prices">
-              <p>
-                <span className="tabular">${CONSULTA.general}</span>
-                <small>general</small>
-              </p>
-              <p className="cons__stu">
-                <span className="tabular">${CONSULTA.student}</span>
-                <small>estudiante</small>
-              </p>
-            </div>
-            <div className="cons__modes">
-              <span>
-                <Storefront size={20} weight="duotone" aria-hidden="true" /> En oficina
-              </span>
-              <span>
-                <VideoCamera size={20} weight="duotone" aria-hidden="true" /> Virtual
-              </span>
-            </div>
-            <Button href={whatsappLink('¡Hola, Book&Travel! Quiero agendar una consulta personalizada.')} variant="primary">
-              Agendar por WhatsApp
-            </Button>
-          </div>
-
-          <div className="cons__body">
-            <h3>Analizamos tu perfil</h3>
-            <ul className="cons__profile">
-              {[
-                [Briefcase, 'Laboral'],
-                [Wallet, 'Económico'],
-                [UsersThree, 'Familiar'],
-                [AirplaneTilt, 'Migratorio'],
-              ].map(([Icon, t]) => (
-                <li key={t}>
-                  <Icon size={30} weight="duotone" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="cons__result">
-              <ArrowRight size={20} weight="bold" aria-hidden="true" /> Recibes un análisis orientativo de viabilidad, requisitos, costos y recomendaciones.
-            </p>
-            <h3>Condiciones</h3>
-            <ul className="cons__terms">
-              {[
-                [Receipt, 'Pago previo con factura.'],
-                [Clock, 'Sin tiempo límite: resolvemos tus dudas.'],
-                [Tag, 'Si contratas la asesoría completa en el mismo mes calendario, para el mismo solicitante, te descontamos la consulta.'],
-                [Prohibit, 'No reembolsable una vez realizada, sin perjuicio de tus derechos legales.'],
-                [Info, 'La información general sobre visas no tiene costo.'],
-              ].map(([Icon, t]) => (
-                <li key={t}>
-                  <Icon size={22} weight="duotone" aria-hidden="true" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--tint" id="solicitud" aria-label="Formulario de asesoría">
-        <div className="wrap form-layout">
+      <section className="section visa-hub-hero">
+        <div className="wrap visa-hub-hero__grid">
           <div>
-            <h2>¿Cómo funciona?</h2>
-            <ol className="steps">
-              <li>Elige tu servicio y envíanos tus datos o escríbenos por WhatsApp.</li>
-              <li>Un asesor revisa tu perfil y te explica condiciones y honorarios.</li>
-              <li>Realizas el pago y empezamos la gestión según el servicio.</li>
-              <li>Te acompañamos con seguimiento hasta el resultado oficial.</li>
-            </ol>
-            <p className="fine">No garantizamos la aprobación: la decisión es exclusiva de la autoridad consular.</p>
+            <nav className="crumbs" aria-label="Ruta de navegación"><ol><li><Link to="/">Inicio</Link></li><li><span aria-hidden="true">/</span> <span aria-current="page">Visas</span></li></ol></nav>
+            <p className="visa-eyebrow">Visas y autorizaciones de viaje</p>
+            <h1>Tu próximo viaje.<br />Una solicitud bien preparada.</h1>
+            <p>Elige tu destino. Revisamos tu perfil, te explicamos los requisitos y te acompañamos durante el trámite.</p>
+            <div className="visa-hub-actions"><Button href="#servicios">Encontrar mi asesoría</Button><a href="#consulta">Evaluar mi caso</a></div>
           </div>
-          <VisaForm />
+          <DocumentStudio />
         </div>
+      </section>
+
+      <section className="section" id="servicios" aria-labelledby="servicios-visa">
+        <div className="wrap">
+          <div className="visa-section-heading"><p className="visa-eyebrow">Elige tu destino</p><h2 id="servicios-visa">La asesoría que tu viaje necesita.</h2><p>Compara el alcance y los honorarios antes de comenzar.</p></div>
+          <div className="visa-offerings">
+            {visas.map(v => (
+              <article className="visa-offering" key={v.slug}>
+                <SmartImage src={v.image.src} alt={v.image.alt} className="visa-offering__photo" loading="lazy" />
+                <div className="visa-offering__body">
+                  <h3>{v.name}</h3><p>{v.short}</p>
+                  <div className="visa-offering__fees"><span>General <strong>${v.general}</strong></span><span>Estudiantes <strong>${v.student}</strong></span></div>
+                  <Link to={'/visas/' + v.slug}>Conocer la asesoría<span className="sr-only"> de {v.name}</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="visa-hub-fine">Honorarios en USD por solicitante. Las tasas externas se pagan aparte.</p>
+        </div>
+      </section>
+
+      <section className="section visa-rates" id="estudiantes" aria-labelledby="tarifas-title">
+        <div className="wrap visa-rates__layout">
+          <div><p className="visa-eyebrow">Para estudiantes activos</p><p className="visa-rates__saving">50<span>%</span></p><h2 id="tarifas-title">La misma asesoría.<br />La mitad de honorarios.</h2><p>Presenta tu certificado de matrícula vigente. El descuento aplica al estudiante, sin extenderse a acompañantes, tasas externas, paquetes ni seguros.</p></div>
+          <div className="visa-rates__table">
+            <table><caption>Honorarios por solicitante, en USD</caption><thead><tr><th scope="col">Asesoría</th><th scope="col">General</th><th scope="col">Estudiante</th></tr></thead><tbody>
+              {[CONSULTA,...visas].map(v => <tr key={v.slug}><th scope="row"><a href={v.slug === 'consulta' ? '#consulta' : import.meta.env.BASE_URL + 'visas/' + v.slug + '/'}>{v.name}</a></th><td>${v.general}</td><td>${v.student}</td></tr>)}
+            </tbody></table>
+            <p>Las tasas consulares y gubernamentales no están incluidas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="consulta" aria-labelledby="consulta-title">
+        <div className="wrap visa-consultation">
+          <div><p className="visa-eyebrow">Antes de empezar</p><h2 id="consulta-title">¿No sabes qué trámite necesitas?</h2><p>Una consulta personalizada para analizar tu perfil laboral, económico, familiar y migratorio, y orientarte sobre requisitos, costos y opciones.</p>
+            <div className="visa-consultation__price"><p><strong>${CONSULTA.general}</strong> general</p><p><strong>${CONSULTA.student}</strong> estudiante</p></div>
+            <p className="visa-hub-fine">Atención en oficina o virtual.</p><Button href={whatsappLink('¡Hola, Book&Travel! Quiero agendar una consulta personalizada.')}>Agendar mi consulta</Button>
+          </div>
+          <div className="visa-consultation__conditions"><h3>Qué debes saber</h3><ul>{CONSULTA.points.map(point => <li key={point}>{point}</li>)}</ul><p>La información general sobre visas no tiene costo.</p></div>
+        </div>
+      </section>
+
+      <VisaProcess />
+      <section className="section section--tint visa-request" id="solicitud" aria-label="Formulario de asesoría">
+        <div className="wrap form-layout"><div><p className="visa-eyebrow">Da el primer paso</p><h2>Cuéntanos adónde quieres ir.</h2><p className="split__text">Completa tus datos y continúa en WhatsApp para revisar y enviar tu consulta. Un asesor te orientará sobre el servicio que necesitas.</p><p className="fine">La aprobación y los plazos dependen de la autoridad.</p></div><VisaForm /></div>
       </section>
     </>
   )
