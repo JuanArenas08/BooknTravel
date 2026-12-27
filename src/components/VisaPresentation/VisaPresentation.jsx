@@ -1,26 +1,6 @@
-import { lazy, Suspense, useState } from 'react'
 import Button from '../Button/Button.jsx'
+import SmartImage from '../ui/SmartImage.jsx'
 import './VisaPresentation.css'
-
-const DocumentModel = lazy(() => import('./DocumentModel.jsx'))
-const base = import.meta.env.BASE_URL
-
-export function DocumentStudio() {
-  const [interactive, setInteractive] = useState(false)
-  return (
-    <figure className="document-studio">
-      {interactive ? <Suspense fallback={<img src={base + 'photos/travel-documents.webp'} alt="" width="1400" height="1100" />}>
-        <DocumentModel />
-      </Suspense> : (
-        <>
-          <img src={base + 'photos/travel-documents.webp'} alt="Composición de documentos de viaje, carpeta y bolígrafo" width="1400" height="1100" loading="lazy" />
-          <button type="button" className="document-studio__activate" onClick={() => setInteractive(true)}>Explorar en 3D</button>
-        </>
-      )}
-      <figcaption className="sr-only">Modelo original de documentos de viaje.</figcaption>
-    </figure>
-  )
-}
 
 export function VisaFee({ visa }) {
   return (
@@ -69,7 +49,7 @@ export function VisaServices({ visa }) {
         </div>
         <div className="visa-services__layout">
           <div className="visa-services__visual">
-            <DocumentStudio />
+            <SmartImage src={visa.image.src} alt={visa.image.alt} className="visa-services__destination" loading="lazy" />
             <div className="visa-services__scope">
               <p>Honorarios por solicitante</p>
               <p className="visa-services__prices"><strong>${visa.general}</strong><span>general</span><span className="visa-services__student">${visa.student} para estudiantes</span></p>

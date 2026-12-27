@@ -51,3 +51,6 @@
   .visa-hub-hero__grid { grid-template-columns: 1.1fr 1fr; gap: 4rem; }
   .visa-rates__layout, .visa-consultation { grid-template-columns: 1fr 1.2fr; gap: 5rem; }
 }
+
+.visa-hub-hero__grid { grid-template-columns: minmax(0,1fr); }
+.visa-hub-hero h1 { max-width: 20ch; }
