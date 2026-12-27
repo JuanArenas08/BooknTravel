@@ -20,7 +20,7 @@
 .fare-route span { font-size: .8rem; color: var(--muted); }
 .fare-route__line { position: relative; flex: 1; display: flex; justify-content: center; color: var(--blue); min-width: 1.25rem; }
 .fare-route__line::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--line-strong); }
-.fare-route__plane { position: absolute; top: 50%; translate: -50% -50%; display: flex; color: var(--blue); }
+.fare-route__plane { left: 50%; position: absolute; top: 50%; translate: -50% -50%; display: flex; color: var(--blue); }
 .fare-route__plane svg { rotate: 90deg; background: var(--blue-50); padding: 3px; box-sizing: content-box; }
 .fare-summary__price { border-top: 1px dashed var(--line-strong); padding: clamp(1.25rem, 3vw, 2rem); background: var(--yellow-100); }
 .fare-summary__price p { font-size: .8rem; line-height: 1.4; }
@@ -46,3 +46,11 @@
 .fare-summary__price { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
 .fare-summary__price .btn { width: 100%; }
 .fare-summary__price .fare-summary__conditions { font-size: .75rem; color: var(--muted); line-height: 1.6; }
+
+@keyframes fare-flight {
+  from { left: 5%; }
+  to { left: 95%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fare-route__plane { animation: fare-flight 3.2s cubic-bezier(.4,0,.2,1) both; }
+}

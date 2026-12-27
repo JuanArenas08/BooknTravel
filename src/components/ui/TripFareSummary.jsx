@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
 import Chip from '@mui/material/Chip'
 import Button from '../Button/Button.jsx'
@@ -8,7 +7,6 @@ import './TripFareSummary.css'
 
 export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }) {
   const id = useId()
-  const reduce = useReducedMotion()
   const time = FLIGHT_TIMES[trip.code]?.[origin]
   return (
     <Paper component="section" elevation={0} className="fare-summary" aria-label="Vuelo y tarifa del paquete">
@@ -25,12 +23,9 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
           <div><strong>{origin}</strong><span>{origin === 'GYE' ? 'Guayaquil' : 'Quito'}</span></div>
           <span className="fare-route__line" aria-hidden="true">
-            <motion.span key={origin + trip.code} className="fare-route__plane"
-              initial={{ left: reduce ? '50%' : '5%' }}
-              animate={{ left: reduce ? '50%' : '95%' }}
-              transition={{ duration: reduce ? 0 : 3.2, ease: 'easeInOut' }}>
+            <span key={origin + trip.code} className="fare-route__plane">
               <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="m29 16-11-4V4l-2-2-2 2v8L3 16v2l11-2v9l-4 3v2l6-2 6 2v-2l-4-3v-9l11 2z" /></svg>
-            </motion.span>
+            </span>
           </span>
           <div><strong>{trip.code}</strong><span>{trip.airport}</span></div>
         </div>
