@@ -35,6 +35,7 @@ const AccordionGallery = ({
   showLabels = true,
   grayscale = true,
   className = '',
+  onActiveChange,
   ariaLabel = 'Galería'
 }) => {
   const rootRef = useRef(null);
@@ -49,6 +50,8 @@ const AccordionGallery = ({
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+
+  useEffect(() => { onActiveChange?.(active) }, [active, onActiveChange]);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -175,9 +178,11 @@ const AccordionGallery = ({
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((i + 1) % count);
+      panelRefs.current[(i + 1) % count]?.focus();
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((i - 1 + count) % count);
+      panelRefs.current[(i - 1 + count) % count]?.focus();
     }
   };
 
@@ -197,10 +202,12 @@ const AccordionGallery = ({
     >
       {items.map((item, i) => {
         const isActive = i === active;
-        const Tag = item.to ? Link : item.link ? 'a' : 'div';
+        const Tag = item.to ? Link : item.link ? 'a' : 'button';
         return (
           <Tag
             key={i}
+            type={Tag === 'button' ? 'button' : undefined}
+            aria-pressed={Tag === 'button' ? isActive : undefined}
             to={item.to || undefined}
             ref={el => (panelRefs.current[i] = el)}
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
