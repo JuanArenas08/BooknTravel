@@ -1,91 +1,45 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ArrowsClockwise } from '../Icons/index.jsx'
 import TiltedCard from '../reactbits/TiltedCard/TiltedCard.jsx'
-import Flag from '../Art/Flags.jsx'
-import { EMBLEMS } from './Emblems.jsx'
-import { useImageFallback } from '../../data/images.js'
+import Flag, { VISA_FLAG } from '../Art/Flags.jsx'
+import SmartImage from '../ui/SmartImage.jsx'
 import './VisaPicker.css'
 
-/**
- * Selector de servicios de visa como tarjetas que giran (React Bits TiltedCard).
- * Frente: emblema y nombre. Reverso: bandera, foto del destino, tarifa y enlace al detalle.
- * items: [{ slug, name, to, flag?, image?, general, student, place? }]
- */
-export default function VisaPicker({ items }) {
-  const reduce = useReducedMotion()
-  const [open, setOpen] = useState(null)
+const PLACES = { americana: 'Estados Unidos', esta: 'Estados Unidos', schengen: 'Espacio Schengen', alemania: 'Alemania' }
 
+export default function VisaPicker({ items }) {
+  const [open, setOpen] = useState(null)
   return (
-    <ul className="vp">
-      {items.map((v, i) => {
-        const Emblem = EMBLEMS[v.slug]
+    <ul className="vp visa-offerings">
+      {items.map(v => {
         const flipped = open === v.slug
         return (
-          <motion.li
-            key={v.slug}
-            className={flipped ? 'is-open' : undefined}
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <li key={v.slug} className={'visa-offering visa-choice' + (flipped ? ' is-open' : '')}>
             <TiltedCard
-              containerWidth="100%"
-              containerHeight="320px"
-              imageWidth="100%"
-              imageHeight="320px"
-              radius={28}
-              rotateAmplitude={9}
-              scaleOnHover={1.03}
-              glare={0.25}
-              shadow={0.35}
-              showTooltip={false}
-              gyroscope={false}
-              intro={false}
-              captionText={`${v.name}: ${flipped ? 'ocultar detalles' : 'ver bandera y tarifa'}`}
-              flipped={flipped}
-              onFlip={(next) => setOpen(next ? v.slug : null)}
-              className="vp__tilt"
+              containerWidth="100%" containerHeight="auto" imageWidth="100%" imageHeight="auto"
+              radius={0} rotateAmplitude={0} scaleOnHover={1} glare={0} shadow={0}
+              showTooltip={false} gyroscope={false} intro={false}
+              flipped={flipped} onFlip={next => setOpen(next ? v.slug : null)}
+              captionText={`${v.name}. General ${v.general} dólares. Estudiantes ${v.student} dólares. ${flipped ? 'Volver a la foto' : 'Ver bandera'}.`}
               backContent={
-                <div className="vp__back">
-                  {v.image && <img src={v.image.src} alt="" className="vp__photo" draggable={false} onError={useImageFallback} />}
-                  <span className="vp__shade" aria-hidden="true" />
-                  <div className="vp__back-top">
-                    {v.flag && <Flag code={v.flag} width={64} wave className="vp__flag" />}
-                    {v.place && <span className="vp__place">{v.place}</span>}
-                  </div>
-                  <div className="vp__back-body">
-                    <strong className="vp__back-name">{v.name}</strong>
-                    <span className="vp__fees">
-                      <span>
-                        <b className="tabular">${v.general}</b> general
-                      </span>
-                      <span className="vp__stu">
-                        <b className="tabular">${v.student}</b> estudiante
-                      </span>
-                    </span>
-                    {/* Hueco visual: el enlace real va fuera de la tarjeta (un botón no puede contener enlaces) */}
-                    <span className="vp__go-link vp__go-ghost" aria-hidden="true">
-                      Ver asesoría
-                    </span>
-                  </div>
+                <div className="visa-choice__back">
+                  <Flag code={VISA_FLAG[v.slug]} width={220} title={v.slug === 'schengen' ? 'Bandera de la Unión Europea' : 'Bandera de ' + PLACES[v.slug]} />
+                  <h3>{PLACES[v.slug]}</h3>
+                  <p>{v.name}</p>
+                  <span>Haz clic para volver a la foto</span>
                 </div>
               }
             >
-              <div className="vp__front">
-                <span className="vp__emblem">{Emblem && <Emblem width="72" height="72" />}</span>
-                <span className="vp__name">{v.name}</span>
-                <span className="vp__hint">
-                  <ArrowsClockwise size={16} weight="bold" aria-hidden="true" /> Ver más
-                </span>
+              <div className="visa-choice__front">
+                <SmartImage src={v.image.src} alt={v.image.alt} className="visa-offering__photo" loading="lazy" />
+                <div className="visa-offering__body">
+                  <h3>{v.name}</h3><p>{v.short}</p>
+                  <div className="visa-offering__fees"><span>General <strong>${v.general}</strong></span><span>Estudiantes <strong>${v.student}</strong></span></div>
+                </div>
               </div>
             </TiltedCard>
-            <Link to={v.to} className="vp__go-link vp__go-real" tabIndex={flipped ? 0 : -1} aria-hidden={flipped ? undefined : true}>
-              Ver asesoría<span className="sr-only"> de {v.name}</span> <ArrowRight size={18} weight="bold" aria-hidden="true" />
-            </Link>
-          </motion.li>
+            <Link to={'/visas/' + v.slug} className="visa-choice__link">Conocer la asesoría<span className="sr-only"> de {v.name}</span></Link>
+          </li>
         )
       })}
     </ul>

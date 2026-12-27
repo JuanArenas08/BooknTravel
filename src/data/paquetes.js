@@ -145,10 +145,10 @@ export const PAQUETES = [
       'Servicios no especificados',
     ],
     resorts: [
-      { key: 'adultos', name: 'Solo adultos', text: 'Fiestas, descanso y viajes con amigos.' },
-      { key: 'familiar', name: 'Familiar', text: 'Actividades para niños y adultos.' },
-      { key: 'pareja', name: 'Pareja', text: 'Experiencias románticas.' },
-      { key: 'premium', name: 'Premium', text: 'Confort y exclusividad.' },
+      { key: 'adultos', name: 'Solo adultos', text: 'Para viajar con amigos o descansar en un ambiente solo para adultos. Cuéntanos si prefieres un resort tranquilo o con más vida social.' },
+      { key: 'familiar', name: 'Familiar', text: 'Para compartir el viaje con niños y adultos. Te orientamos según las edades de quienes viajan y las actividades que buscan.' },
+      { key: 'pareja', name: 'Pareja', text: 'Para una escapada en pareja. Dinos si buscan descanso o una experiencia romántica y te recomendamos opciones acordes al viaje.' },
+      { key: 'premium', name: 'Premium', text: 'Para quienes priorizan confort y exclusividad. Comparamos las opciones y te detallamos qué servicios incluye cada resort antes de reservar.' },
     ],
     extras: [
       { name: 'Isla Saona', img: IMAGES.actSaona, text: 'Playas de arena blanca, piscinas naturales y paisajes caribeños.' },

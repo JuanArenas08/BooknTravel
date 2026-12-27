@@ -145,11 +145,11 @@ export default function PaqueteDetail() {
       )}
 
       {p.resorts && (
-        <section className="section section--tint" aria-labelledby="resort-title">
+        <section className="section section--tint resort-selection" aria-labelledby="resort-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="resort-title">Elige tu tipo de resort</h2>
-              <p>Te recomendamos el resort según tu estilo de viaje. Instalaciones sujetas a confirmación.</p>
+              <h2 id="resort-title">Elige un resort para tu forma de viajar</h2>
+              <p>¿Viajas en familia, en pareja o con amigos? Compara los estilos y cuéntanos qué estancia buscas.</p>
             </div>
             <ul className="resorts">
               {p.resorts.map((r) => (
@@ -159,6 +159,10 @@ export default function PaqueteDetail() {
                 </li>
               ))}
             </ul>
+            <div className="resort-selection__footer">
+              <p>El hotel, las instalaciones y los servicios se confirman en tu cotización.</p>
+              <Button href="#cotizar" variant="primary">Recomiéndame un resort</Button>
+            </div>
           </div>
         </section>
       )}

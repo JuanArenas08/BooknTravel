@@ -543,33 +543,27 @@
   .itinerary li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
 }
 
-.resorts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-.resorts li {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 1.35rem;
-}
-.resorts h3::before {
-  content: '';
-  display: block;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 0.85rem;
-  border-radius: 10px;
-  background: var(--blue-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232e4869' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M2 20h20M5 20V9l7-5 7 5v11M9 20v-6h6v6'/%3E%3C/svg%3E") center / 20px no-repeat;
-}
-.resorts p {
-  margin-top: 0.4rem;
-  color: var(--muted);
-}
+.resorts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.resorts li { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.5rem,3vw,2.25rem); }
+.resorts h3 { font: 600 clamp(1.4rem,2.4vw,1.8rem)/1.2 var(--display-font); color: var(--blue-900); letter-spacing: -.025em; }
+.resorts p { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.7; color: var(--muted); max-width: 44ch; }
+.resort-selection .section-head { max-width: 46rem; margin-bottom: 2.5rem; }
+.resort-selection__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 2rem; }
+.resort-selection__footer > p { color: var(--muted); font-size: .875rem; max-width: 48ch; }
+@media (min-width: 700px) { .resorts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.schengen-offer { display: grid; gap: 2.5rem; align-items: start; }
+.schengen-offer h2 { font-size: clamp(2rem,3.5vw,3rem); line-height: 1.15; letter-spacing: -.035em; color: var(--blue-900); max-width: 18ch; }
+.schengen-offer__lead { margin-top: 1.5rem; font-size: 1.0625rem; color: var(--muted); line-height: 1.7; max-width: 46ch; }
+.schengen-offer__price { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: baseline; margin-block: 2rem 1.5rem; color: var(--muted); font-size: .9375rem; }
+.schengen-offer__price strong { font: 600 clamp(2.75rem,5vw,3.5rem)/1 var(--display-font); color: var(--blue-900); letter-spacing: -.045em; }
+.schengen-offer__terms { font-size: .8125rem; line-height: 1.65; color: var(--muted); margin-top: 1rem; max-width: 50ch; }
+.schengen-offer__policy { padding: clamp(1.5rem,3vw,2.5rem); background: #fff; border-radius: var(--r-lg); }
+.schengen-offer__policy h3 { font-size: 1.25rem; line-height: 1.4; color: var(--blue-900); }
+.schengen-offer__policy ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+.schengen-offer__policy li { display: flex; gap: .875rem; align-items: start; font-size: 1.0625rem; line-height: 1.6; }
+.schengen-offer__policy svg { flex-shrink: 0; margin-top: .3rem; color: var(--blue); }
+@media (min-width: 900px) { .schengen-offer { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 4rem; } }
 
 .extras {
   list-style: none;

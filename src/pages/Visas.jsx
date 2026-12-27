@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
-import SmartImage from '../components/ui/SmartImage.jsx'
-import { DocumentStudio, VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
+import VisaPicker from '../components/VisaPicker/VisaPicker.jsx'
+import { VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
 import { CONSULTA, publishedVisas } from '../data/visas.js'
 import { whatsappLink } from '../data/site.js'
 import usePageMeta from '../hooks/usePageMeta.js'
@@ -26,25 +26,13 @@ export default function Visas() {
             <p>Elige tu destino. Revisamos tu perfil, te explicamos los requisitos y te acompañamos durante el trámite.</p>
             <div className="visa-hub-actions"><Button href="#servicios">Encontrar mi asesoría</Button><a href="#consulta">Evaluar mi caso</a></div>
           </div>
-          <DocumentStudio />
         </div>
       </section>
 
       <section className="section" id="servicios" aria-labelledby="servicios-visa">
         <div className="wrap">
           <div className="visa-section-heading"><p className="visa-eyebrow">Elige tu destino</p><h2 id="servicios-visa">La asesoría que tu viaje necesita.</h2><p>Compara el alcance y los honorarios antes de comenzar.</p></div>
-          <div className="visa-offerings">
-            {visas.map(v => (
-              <article className="visa-offering" key={v.slug}>
-                <SmartImage src={v.image.src} alt={v.image.alt} className="visa-offering__photo" loading="lazy" />
-                <div className="visa-offering__body">
-                  <h3>{v.name}</h3><p>{v.short}</p>
-                  <div className="visa-offering__fees"><span>General <strong>${v.general}</strong></span><span>Estudiantes <strong>${v.student}</strong></span></div>
-                  <Link to={'/visas/' + v.slug}>Conocer la asesoría<span className="sr-only"> de {v.name}</span></Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <VisaPicker items={visas} />
           <p className="visa-hub-fine">Honorarios en USD por solicitante. Las tasas externas se pagan aparte.</p>
         </div>
       </section>

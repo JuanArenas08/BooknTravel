@@ -7,6 +7,7 @@ import { IMAGES, smaller } from '../data/images.js'
 import Faq from '../components/Faq/Faq.jsx'
 import InsuranceCalculator from '../components/Calculator/InsuranceCalculator.jsx'
 import InsuranceForm from '../components/Forms/InsuranceForm.jsx'
+import Button from '../components/Button/Button.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { SEGURO } from '../data/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
@@ -84,23 +85,22 @@ export default function Seguros() {
       </section>
 
       <section className="section section--tint" aria-labelledby="sch-title">
-        <div className="wrap split">
-          <div>
+        <div className="wrap schengen-offer">
+          <div className="schengen-offer__summary">
             <h2 id="sch-title">Seguro de viaje Schengen</h2>
-            <p className="split__text">El seguro que te piden para la visa Schengen. Verificamos la póliza específica antes de emitirla.</p>
-            <p className="price-inline">
-              desde <span className="tabular">$5.75</span> por día y persona
+            <p className="schengen-offer__lead">Prepara el seguro para tu solicitud de visa. Revisamos la póliza específica antes de emitirla y te ayudamos a elegir el plan para tus fechas.</p>
+            <p className="schengen-offer__price">
+              <span>Desde</span><strong className="tabular">${SEGURO.dailyRate.toFixed(2)}</strong><span>por día y persona</span>
             </p>
-            <p className="fine">Tarifa referencial sujeta a disponibilidad y condiciones del plan contratado.</p>
+            <Button href="#cotizacion" variant="primary">Cotizar mi seguro Schengen</Button>
+            <p className="schengen-offer__terms">Tarifa referencial sujeta a disponibilidad y condiciones del plan contratado.</p>
           </div>
-          <ul className="checks checks--boxed">
-            {SEGURO.schengen.map((s) => (
-              <li key={s}>
-                <Check size={18} aria-hidden="true" />
-                <span>{s}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="schengen-offer__policy">
+            <h3>Qué debe incluir tu póliza</h3>
+            <ul>
+              {SEGURO.schengen.map(s => <li key={s}><Check size={18} aria-hidden="true" /><span>{s}</span></li>)}
+            </ul>
+          </div>
         </div>
       </section>
 
