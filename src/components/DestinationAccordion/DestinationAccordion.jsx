@@ -7,7 +7,7 @@ import './DestinationAccordion.css'
 const items = PAQUETES.map(p => ({
   image: p.hero.src, alt: p.hero.alt,
   label: p.name, short: ({ GPS: 'Galápagos', PTY: 'Panamá', PUJ: 'Punta Cana' })[p.code] || p.name,
-  kicker: p.duration, caption: p.tagline, price: 'Desde $' + p.price + ' por persona',
+  kicker: p.duration, caption: p.tagline, price: <span className="destination-price"><span>Desde <strong>${p.price}</strong></span><small>por persona</small></span>,
   ariaLabel: p.name + ', ' + p.duration + ', desde ' + p.price + ' dólares por persona',
 }))
 
@@ -22,7 +22,7 @@ export default function DestinationAccordion() {
         overlayColor="#14263b" ariaLabel="Selecciona el destino de tu próximo viaje" />
       <div className="destination-accordion__footer">
         <p aria-live="polite"><strong>{trip.place}</strong><span>Tarifa referencial sujeta a fechas y disponibilidad.</span></p>
-        <Button to={'/paquetes/' + trip.slug}>Ver {trip.name}</Button>
+        <Button to={'/paquetes/' + trip.slug}>Ver paquete y cotizar<span className="sr-only"> {trip.name}</span></Button>
       </div>
     </div>
   )

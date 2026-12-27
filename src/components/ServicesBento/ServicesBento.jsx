@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard.jsx'
+import GlareHover from '../reactbits/GlareHover/GlareHover.jsx'
+import TransferRoute from '../Art/TransferRoute.jsx'
 import { Link } from 'react-router-dom'
 import Button from '../Button/Button.jsx'
-import SmartImage from '../ui/SmartImage.jsx'
-import { IMAGES } from '../../data/images.js'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
 import { SEGURO } from '../../data/content.js'
@@ -58,7 +60,6 @@ function AirportTransferOffer() {
   const [city, setCity] = useState('Guayaquil')
   return (
     <article className="offer offer--transfer">
-      <SmartImage src={IMAGES.peopleAeropuerto.src} alt={IMAGES.peopleAeropuerto.alt} className="offer-transfer-photo" loading="lazy" />
       <div className="offer-transfer-body">
         <h3>Tu viaje empieza<br />en la puerta de casa.</h3>
         <p>Traslado al aeropuerto de Guayaquil y de regreso, sin costo adicional con tu paquete.</p>
@@ -67,7 +68,7 @@ function AirportTransferOffer() {
         </div>
         <div className="offer-transfer-selection" aria-live="polite">
           <h4>Recogida en {city}</h4>
-          <p>De tu domicilio al aeropuerto de Guayaquil y de regreso.</p>
+          <TransferRoute city={city} />
         </div>
         <p className="offer__fine">Incluido en paquetes con salida y regreso por Guayaquil. El asesor confirma la dirección y los horarios.</p>
         <Button href={whatsappLink(`¡Hola, Book&Travel! Me interesa un paquete con traslado de ida y vuelta desde mi domicilio en ${city} al aeropuerto de Guayaquil. Quiero consultar disponibilidad, recogida y horarios.`)}>Consultar traslado desde {city}</Button>
@@ -78,5 +79,31 @@ function AirportTransferOffer() {
 }
 
 export default function ServicesBento() {
-  return <div className="sb"><VisaOffer /><StudentOffer /><InsuranceOffer /><AirportTransferOffer /></div>
+  const reduce = useReducedMotion()
+  const cards = [
+    ['visa', <VisaOffer key="visa" />],
+    ['student', <StudentOffer key="student" />],
+    ['insurance', <InsuranceOffer key="insurance" />],
+    ['transfer', <AirportTransferOffer key="transfer" />],
+  ]
+  return (
+    <div className="sb">
+      {cards.map(([kind, card], index) => (
+        <motion.div key={kind} className={'offer-cell offer-cell--' + kind}
+          initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }} transition={{ duration: .45, delay: index * .06 }}>
+          {kind === 'student' ? (
+            <GlareHover mode="loop" interval={5} glareColor="#ffffff" glareOpacity={.35}
+              borderRadius="24px" background="transparent">{card}</GlareHover>
+          ) : (
+            <SpotlightCard theme={kind === 'visa' ? 'dark' : 'light'} intensity={.15}
+              spotlightColor={kind === 'insurance' ? '#5b7fa8' : '#ecba53'}
+              style={{ '--spotlight-card-surface': kind === 'visa' ? '#1a2b40' : '#ffffff' }}>
+              {card}
+            </SpotlightCard>
+          )}
+        </motion.div>
+      ))}
+    </div>
+  )
 }

@@ -51,3 +51,16 @@
  .sb { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
  .offer--insurance { order: 3; } .offer--transfer { order: 4; }
 }
+
+/* Restituye los efectos originales sin cambiar la selección de ciudad ni las consultas. */
+.offer-cell { display: flex; min-width: 0; }
+.offer-cell > .spotlight-card { width: 100%; padding: 0; border-radius: var(--r-lg); display: flex; }
+.offer-cell .spotlight-card > .offer { flex: 1; border: 0; background: transparent; }
+.offer-cell > .glare-hover { display: flex; width: 100%; }
+.offer-cell .glare-hover > .offer { width: 100%; }
+.offer-transfer-selection { padding: 1rem 0 0; background: transparent; }
+.offer-transfer-selection .tr { margin-block: 2rem 1.5rem; }
+.sb .btn { min-height: 56px; font-size: 1rem; padding: 1rem 1.5rem; }
+.sb .offer-destinations strong { font-size: clamp(1.75rem,3vw,2.25rem); }
+.sb .offer-student-example strong { font-size: 2.25rem; }
+.sb .offer-estimate strong { font-size: 2.1rem; }
