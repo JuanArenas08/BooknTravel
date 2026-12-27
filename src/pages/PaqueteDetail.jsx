@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CalendarDays, ChevronRight, Car, Clock, MapPin, PlaneTakeoff } from '../components/Icons/index.jsx'
+import { ChevronRight, Car } from '../components/Icons/index.jsx'
 import SectionNav from '../components/SectionNav/SectionNav.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
@@ -20,6 +21,7 @@ import './pages.css'
 export default function PaqueteDetail() {
   const { slug } = useParams()
   const p = getPaquete(slug)
+  const [origin, setOrigin] = useState('GYE')
   usePageMeta({
     title: p ? `${p.name} desde $${p.price} | Book&Travel` : 'Página no encontrada | Book&Travel',
     description: p ? `${p.name}: ${p.duration}, salidas desde Guayaquil o Quito. Desde $${p.price} por persona.` : '',
@@ -38,6 +40,7 @@ export default function PaqueteDetail() {
               <li><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{p.name}</span></li>
             </ol>
           </nav>
+          <TripFareSummary trip={p} origin={origin} onOriginChange={setOrigin} />
           <div className="pkg-hero__grid">
             <div className={`pkg-gallery ${rest.length ? '' : 'pkg-gallery--single'}`}>
               <SmartImage src={main.src} alt={main.alt} className="pkg-gallery__main" fetchPriority="high" />
@@ -46,23 +49,10 @@ export default function PaqueteDetail() {
               ))}
             </div>
             <div className="pkg-summary">
-              <p className="pkg-summary__route tabular">
-                GYE / UIO <PlaneTakeoff size={18} aria-hidden="true" /> {p.code}
-              </p>
               <h1 id="pkg-title">{p.name}</h1>
               <p className="pkg-summary__tag">{p.tagline}</p>
               {p.lead && <p>{p.lead}</p>}
-              <ul className="pkg-summary__facts">
-                <li><Clock size={18} aria-hidden="true" /> {p.duration}</li>
-                <li><MapPin size={18} aria-hidden="true" /> {p.place}</li>
-                <li><CalendarDays size={18} aria-hidden="true" /> Salidas desde Guayaquil o Quito</li>
-              </ul>
-              <div className="pkg-summary__price">
-                <span>desde</span>
-                <strong className="tabular">${p.price}</strong>
-                <span>por persona</span>
-              </div>
-              <p className="fine">Precio referencial sujeto a fechas, base de ocupación y disponibilidad. El asesor confirma la tarifa final.</p>
+              <p className="fine">{p.place}</p>
               {p.excludesNote || p.slug === 'panama-ciudad-compras' ? (
                 <div className="pkg-summary__costs">
                   <strong>Pagos aparte</strong>
@@ -118,7 +108,6 @@ export default function PaqueteDetail() {
           <h2 className="wrap" id="inc-title">Tu viaje en detalle</h2>
         )}
         <div className="wrap trip-details__body">
-          <TripFareSummary trip={p} />
           <IncludeExclude includes={p.includes} excludes={p.excludes} note={p.excludesNote} packageName={p.name} />
         </div>
       </section>
@@ -219,7 +208,7 @@ export default function PaqueteDetail() {
       </section>
 
 
-      <PayInSteps withTransfer={false} />
+      <PayInSteps withTransfer={false} photo={p.hero} />
 
       <section className="section" id="cotizar" aria-label="Cotizar paquete">
         <div className="wrap form-layout">
@@ -228,7 +217,7 @@ export default function PaqueteDetail() {
             <p className="split__text">La cotización es gratuita. Un asesor verifica tarifa y disponibilidad; si no hay cupo, te propone otras fechas o alternativas.</p>
             <p className="fine">Enviar el formulario no confirma una reserva.</p>
           </div>
-          <PackageForm paquete={p} key={p.slug} />
+          <PackageForm paquete={p} key={p.slug} preferredOrigin={origin} onOriginChange={setOrigin} />
         </div>
       </section>
 

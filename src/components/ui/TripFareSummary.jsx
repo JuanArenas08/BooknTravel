@@ -1,34 +1,49 @@
+import { useId } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
 import Chip from '@mui/material/Chip'
-import Tooltip from '@mui/material/Tooltip'
+import Button from '../Button/Button.jsx'
+import { FLIGHT_TIMES } from '../../data/flightTimes.js'
 import './TripFareSummary.css'
 
-export default function TripFareSummary({ trip }) {
+export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }) {
+  const id = useId()
+  const reduce = useReducedMotion()
+  const time = FLIGHT_TIMES[trip.code]?.[origin]
   return (
-    <Paper component="section" elevation={0} className="fare-summary" aria-label="Resumen del paquete">
+    <Paper component="section" elevation={0} className="fare-summary" aria-label="Vuelo y tarifa del paquete">
       <div className="fare-summary__trip">
         <div className="fare-summary__topline">
-          <p>Tu paquete de un vistazo</p>
+          <label htmlFor={id}>Salida desde
+            <select id={id} value={origin} onChange={event => onOriginChange?.(event.target.value)}>
+              <option value="GYE">Guayaquil</option><option value="UIO">Quito</option>
+            </select>
+          </label>
           <Chip label={trip.duration} size="small" />
         </div>
-        <h3>{trip.name}</h3>
-        <div className="fare-route" aria-label={`Salidas desde Guayaquil o Quito. Llegada a ${trip.airport}.`}>
-          <div><strong>GYE / UIO</strong><span>Guayaquil o Quito</span></div>
+        <p className="fare-summary__name">{trip.name}</p>
+        <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
+          <div><strong>{origin}</strong><span>{origin === 'GYE' ? 'Guayaquil' : 'Quito'}</span></div>
           <span className="fare-route__line" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor"><path d="m29 16-11-4V4l-2-2-2 2v8L3 16v2l11-2v9l-4 3v2l6-2 6 2v-2l-4-3v-9l11 2z" /></svg>
+            <motion.span key={origin + trip.code} className="fare-route__plane"
+              initial={{ left: reduce ? '50%' : '5%' }}
+              animate={{ left: reduce ? '50%' : '95%' }}
+              transition={{ duration: reduce ? 0 : 3.2, ease: 'easeInOut' }}>
+              <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="m29 16-11-4V4l-2-2-2 2v8L3 16v2l11-2v9l-4 3v2l6-2 6 2v-2l-4-3v-9l11 2z" /></svg>
+            </motion.span>
           </span>
           <div><strong>{trip.code}</strong><span>{trip.airport}</span></div>
         </div>
+        <div className="fare-flight-time" aria-live="polite">
+          <p>{time?.connection ? 'Duración con escala' : 'Vuelo directo de referencia'}<strong>{time?.label || 'Por confirmar'}</strong></p>
+          <p>{time?.connection ? 'El asesor confirma el tiempo total y las conexiones.' : 'Tiempo aproximado. La ruta y las escalas se confirman al cotizar.'}</p>
+          {time && <a href={time.source} target="_blank" rel="noreferrer">Referencia de duración</a>}
+        </div>
       </div>
       <div className="fare-summary__price">
-        <p>Desde <strong>${trip.price}</strong> <span>USD / persona</span></p>
-        <Tooltip describeChild arrow enterTouchDelay={0}
-          title="Precio referencial sujeto a fechas, ocupación y disponibilidad. Un asesor confirma la tarifa final antes de reservar.">
-          <button type="button" className="fare-summary__terms">Sobre la tarifa</button>
-        </Tooltip>
-        <a href="#cotizar" className="fare-summary__cta">Cotizar este viaje
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
-        </a>
+        <p>Desde <strong>${trip.price}</strong><span>USD por persona</span></p>
+        <Button href="#cotizar" variant="primary">Cotizar este viaje</Button>
+        <p className="fare-summary__conditions">Tarifa final según fechas, ocupación y disponibilidad.</p>
       </div>
     </Paper>
   )

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AirplaneTilt, Sparkle, UserCircle } from '../Icons/index.jsx'
 import Stepper, { Step } from '../reactbits/Stepper/Stepper.jsx'
 import { FormDone, Consents, SendError } from './FormShell.jsx'
@@ -14,13 +14,13 @@ import './Forms.css'
 
 // Cotización de paquete en 3 pasos con el Stepper de React Bits (§6.4, lámina 09).
 // Cada paso se valida antes de avanzar; el último envía la solicitud.
-export default function PackageForm({ paquete }) {
+export default function PackageForm({ paquete, preferredOrigin = '', onOriginChange }) {
   const hasResorts = Boolean(paquete.resorts)
   const root = useRef(null)
   const [step, setStep] = useState(1)
   const form = useRequestForm({
     service: `paquete:${paquete.slug}`,
-    initial: { name: '', phone: '', city: '', date: '', adults: 2, kids: 0, kidsAges: '', extras: [], resort: '', notes: '' },
+    initial: { name: '', phone: '', city: preferredOrigin, date: '', adults: 2, kids: 0, kidsAges: '', extras: [], resort: '', notes: '' },
     validate: (v) => ({
       name: isBlank(v.name) && 'Escribe tu nombre.',
       phone: phoneProblem(v.phone),
@@ -35,6 +35,11 @@ export default function PackageForm({ paquete }) {
   const { field, values, set, errors, status } = form
   const toggleExtra = (x) => set('extras', values.extras.includes(x) ? values.extras.filter((e) => e !== x) : [...values.extras, x])
   const wa = `¡Hola, Book&Travel! Quiero cotizar el paquete ${paquete.name}.`
+  const applyOrigin = useEffectEvent(value => set('city', value))
+  useEffect(() => {
+    if (preferredOrigin) applyOrigin(preferredOrigin)
+  }, [preferredOrigin]) // La salida cambia sin borrar los demás datos del viajero.
+
   const STEP_FIELDS = { 1: ['date', 'city', 'adults', 'kidsAges'], 2: ['resort'], 3: ['name', 'phone', 'privacy', 'guardian'] }
 
   if (status === 'success') return <FormDone reset={() => (form.reset(), setStep(1))} whatsappText={wa} />
@@ -76,7 +81,7 @@ export default function PackageForm({ paquete }) {
               <DateField label="Fecha tentativa de salida" name="date" value={values.date} error={errors.date} min={isoToday()} max={isoMax()} onChange={(v) => set('date', v)} />
             </div>
             <div className="span-2">
-              <CityPicker value={values.city} error={errors.city} onChange={(v) => set('city', v)} />
+              <CityPicker value={values.city} error={errors.city} onChange={v => { set('city', v); onOriginChange?.(v) }} />
               <p className="field__hint city__note" aria-live="polite">
                 {values.city === 'UIO' ? 'El traslado desde casa aplica solo para salidas y retornos por Guayaquil.' : ' '}
               </p>
