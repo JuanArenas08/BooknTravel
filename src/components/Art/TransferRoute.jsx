@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react'
-import { LOW_POWER } from '../../lib/perf.js'
+import { useEffect, useId, useState } from 'react'
 import './TransferRoute.css'
 
 const LOOP = 'M150 70 H530 A50 50 0 0 1 530 170 H150 A50 50 0 0 1 150 70 Z'
 const DUR = '9s'
 
 function useReducedMotion() {
-  const [reduce, setReduce] = useState(false)
+  const [reduce, setReduce] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduce(mq.matches)
     const on = () => setReduce(mq.matches)
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
@@ -18,11 +16,11 @@ function useReducedMotion() {
 }
 
 /** Recorrido del traslado: casa → aeropuerto (ida) y aeropuerto → casa (regreso). */
-export default function TransferRoute() {
-  // En equipos modestos queda quieto, como con movimiento reducido
-  const reduce = useReducedMotion() || LOW_POWER
+export default function TransferRoute({ city = 'Guayaquil' }) {
+  const id = useId()
+  const reduce = useReducedMotion()
   return (
-    <div className="tr" role="img" aria-label="Recorrido del traslado: de tu casa a la salida en el aeropuerto de Guayaquil y, al volver, de la llegada a tu casa">
+    <div className="tr" role="img" aria-label={`Recorrido del traslado desde ${city}: de tu casa al aeropuerto de Guayaquil y regreso a tu casa`}>
       <svg viewBox="0 0 680 240" className="tr__svg" aria-hidden="true">
         {/* carretera */}
         <path d={LOOP} fill="none" stroke="#dfe6ef" strokeWidth="30" strokeLinejoin="round" />
@@ -76,7 +74,7 @@ export default function TransferRoute() {
         <g>
           {!reduce && (
             <animateMotion dur={DUR} repeatCount="indefinite" rotate="auto">
-              <mpath href="#tr-loop" />
+              <mpath href={'#' + id} />
             </animateMotion>
           )}
           <g transform={reduce ? 'translate(220 70)' : undefined}>
@@ -87,7 +85,7 @@ export default function TransferRoute() {
             <circle cx="15" cy="5" r="1.6" fill="#fff" />
           </g>
         </g>
-        <path id="tr-loop" d={LOOP} fill="none" />
+        <path id={id} d={LOOP} fill="none" />
       </svg>
 
       <span className="tr__label tr__label--tl">Tu casa</span>
