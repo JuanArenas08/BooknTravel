@@ -4,6 +4,7 @@ import Button from '../Button/Button.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
 import { IMAGES } from '../../data/images.js'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
+import { whatsappLink } from '../../data/site.js'
 import { SEGURO } from '../../data/content.js'
 import './ServicesBento.css'
 
@@ -64,10 +65,12 @@ function AirportTransferOffer() {
         <div className="offer-cities" role="group" aria-label="Ciudad de recogida">
           {['Guayaquil','Durán','Samborondón'].map(value => <button type="button" key={value} aria-pressed={city === value} onClick={() => setCity(value)}>{value}</button>)}
         </div>
-        <div className="offer-transfer-route" aria-live="polite">
-          <div><strong>{city}</strong><span>Tu domicilio</span></div><span className="offer-transfer-route__line" aria-hidden="true" /><div><strong>GYE</strong><span>Aeropuerto</span></div>
+        <div className="offer-transfer-selection" aria-live="polite">
+          <h4>Recogida en {city}</h4>
+          <p>De tu domicilio al aeropuerto de Guayaquil y de regreso.</p>
         </div>
-        <p className="offer__fine">Aplica a paquetes con salida y regreso por Guayaquil.</p>
+        <p className="offer__fine">Incluido en paquetes con salida y regreso por Guayaquil. El asesor confirma la dirección y los horarios.</p>
+        <Button href={whatsappLink(`¡Hola, Book&Travel! Me interesa un paquete con traslado de ida y vuelta desde mi domicilio en ${city} al aeropuerto de Guayaquil. Quiero consultar disponibilidad, recogida y horarios.`)}>Consultar traslado desde {city}</Button>
         <Link to="/paquetes" className="offer-transfer-link">Ver paquetes con traslado</Link>
       </div>
     </article>

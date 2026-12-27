@@ -42,15 +42,10 @@
 .offer-transfer-photo.smart-img { height: auto; aspect-ratio: 2.9; flex-shrink: 0; }
 .offer-transfer-body { padding: clamp(1.5rem,3vw,2.5rem); width: 100%; }
 .offer-transfer-body > p:not([class]) { margin-top: 1rem; line-height: 1.65; color: var(--muted); }
-.offer-transfer-route { display: flex; align-items: center; gap: 1rem; margin-block: 1.5rem; }
-.offer-transfer-route > div { display: grid; gap: .25rem; }
-.offer-transfer-route > div:last-child { text-align: end; }
-.offer-transfer-route strong { font: 600 1.2rem var(--display-font); color: var(--blue-900); }
-.offer-transfer-route span { font-size: .8rem; color: var(--muted); }
-.offer-transfer-route__line { height: 1px; flex: 1; min-width: 16px; background: var(--line-strong); position: relative; }
-.offer-transfer-route__line::before, .offer-transfer-route__line::after { content: ''; width: 6px; height: 6px; border: 1px solid var(--blue); border-radius: 50%; background: white; position: absolute; top: -3px; }
-.offer-transfer-route__line::before { left: 0; }
-.offer-transfer-route__line::after { right: 0; }
+.offer-transfer-selection { margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--r-sm); background: var(--blue-50); }
+.offer-transfer-selection h4 { font: 600 1.15rem var(--display-font); color: var(--blue-900); }
+.offer-transfer-selection p { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .5rem; }
+.offer-transfer-body > .btn { display: flex; margin-top: 1.25rem; white-space: normal; text-align: center; }
 .offer-transfer-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; font-weight: 500; margin-top: .75rem; }
 @media (min-width: 960px) {
  .sb { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }

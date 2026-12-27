@@ -1,10 +1,8 @@
 import { lazy } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
-import { useNavigate } from 'react-router-dom'
 import { ShieldCheck, Island, Buildings, Umbrella, FlagBanner, Desktop, Star, Bank, Van } from '../components/Icons/index.jsx'
 import PromoCountdown from '../components/PromoCountdown/PromoCountdown.jsx'
-import SpecularButton from '../components/reactbits/SpecularButton/SpecularButton.jsx'
 import StarBorder from '../components/reactbits/StarBorder/StarBorder.jsx'
 import ServicesBento from '../components/ServicesBento/ServicesBento.jsx'
 import DestinationCards from '../components/DestinationCards/DestinationCards.jsx'
@@ -23,19 +21,13 @@ import { whatsappLink } from '../data/site.js'
 import { IMAGES, smaller } from '../data/images.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import Defer from '../components/ui/Defer.jsx'
-import { LOW_POWER } from '../lib/perf.js'
 
-// Piezas pesadas (WebGL, GSAP, carrusel 3D): se descargan aparte y solo al acercarse.
-const SoftAurora = lazy(() => import('../components/reactbits/SoftAurora/SoftAurora.jsx'))
-const CircularCarousel = lazy(() => import('../components/reactbits/CircularCarousel/CircularCarousel.jsx'))
+// La galería se carga al acercarse a la sección de destinos.
 import LogoLoop from '../components/reactbits/LogoLoop/LogoLoop.jsx'
-const ScrollReveal = lazy(() => import('../components/reactbits/ScrollReveal/ScrollReveal.jsx'))
+const DestinationAccordion = lazy(() => import('../components/DestinationAccordion/DestinationAccordion.jsx'))
 import './Home.css'
 
 // Inicio: bloques con formato propio (documento maestro §4).
-const MOMENTS = PAQUETES.flatMap((p) =>
-  (p.moments || []).filter((m) => m.img).map((m) => ({ src: smaller(m.img, 700).src, alt: m.img.alt, title: m.title, subtitle: p.name }))
-)
 const LOOP_ITEMS = [
   { icon: Island, title: 'Galápagos', label: 'Galápagos', to: '/paquetes/galapagos-elemental' },
   { icon: Buildings, title: 'Panamá', label: 'Panamá', to: '/paquetes/panama-ciudad-compras' },
@@ -48,7 +40,6 @@ const LOOP_ITEMS = [
   { icon: Van, title: 'Traslado al aeropuerto', label: 'Traslado al aeropuerto', to: '/paquetes' },
 ]
 export default function Home() {
-  const navigate = useNavigate()
   usePageMeta({
     title: 'Book&Travel | Agencia de viajes en Guayaquil: visas, paquetes y seguros',
     description: 'Cotiza paquetes a Galápagos, Panamá y Punta Cana, asesoría de visas y seguros de viaje. Oficina en el centro de Guayaquil. Reserva, viaja, vive.',
@@ -164,44 +155,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Banda oscura: promesa + momentos (React Bits: SoftAurora, ScrollReveal, CircularCarousel, SpecularButton) */}
-      <section className="night on-blue" aria-labelledby="night-title">
-        <div className="night__bg" aria-hidden="true">
-          {!LOW_POWER && (
-          <Defer minHeight={0} margin="200px" fill>
-          <SoftAurora color1="#5b7fa8" color2="#ecba53" spectrum={0} speed={0.35} brightness={0.7} bandHeight={0.42} enableMouseInteraction={false} clickPulse={false} />
-          </Defer>
-          )}
-        </div>
+      <section className="night on-blue night--destinations" aria-labelledby="night-title">
         <div className="wrap night__inner">
-          <h2 id="night-title" className="sr-only">Momentos que te esperan</h2>
-          <Defer minHeight={120} fallback={<p className="statement__text night__text night__text--static">De la visa al regreso a casa, contigo.</p>}>
-          <ScrollReveal baseOpacity={0.2} enableBlur={false} baseRotation={0} containerClassName="statement__reveal" textClassName="statement__text night__text">
-            De la visa al regreso a casa, contigo.
-          </ScrollReveal>
-          </Defer>
-          <p className="night__lead">Arrastra para recorrer algunos de los lugares que puedes conocer con nosotros.</p>
-          <div className="night__carousel">
-            <Defer minHeight={420} fill>
-            <CircularCarousel
-              items={MOMENTS}
-              preset="cylinder"
-              autoplay="none"
-              cardWidth={240}
-              aspectRatio={0.78}
-              gap={22}
-              fadeColor="#1a2b40"
-              cornerRadius={22}
-              captions
-              draggable
-            />
-            </Defer>
-          </div>
-          <div className="cta-row cta-row--center">
-            <SpecularButton size="lg" radius={999} baseColor="#5b7fa8" lineColor="#ecba53" textColor="#ffffff" tint="#ecba53" tintOpacity={0.12} onClick={() => navigate('/paquetes')}>
-              Explorar paquetes
-            </SpecularButton>
-          </div>
+          <h2 id="night-title">Elige tu próximo destino.</h2>
+          <p className="night__lead">Compara fotos, duración y precio. Abre el paquete que te interese para conocer qué incluye.</p>
+          <Defer minHeight={540}><DestinationAccordion /></Defer>
         </div>
       </section>
 
