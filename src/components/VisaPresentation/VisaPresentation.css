@@ -20,20 +20,31 @@
 .visa-services__layout { display: grid; gap: 2rem; align-items: start; }
 .visa-services__scope { margin-top: 1.5rem; }
 .visa-services__scope > p:first-child { color: var(--muted); font-size: .8rem; margin-bottom: .5rem; }
-.visa-services__prices { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; font-size: .8rem; }
-.visa-services__scope strong { font: 600 2.25rem var(--display-font); letter-spacing: -.035em; color: var(--blue-900); }
-.visa-services__student { margin-left: auto; color: var(--blue); }
+.visa-services__prices { display: flex; gap: clamp(1.25rem,5vw,3rem); margin: 0; }
+.visa-services__prices dt { font-weight: 500; font-size: .95rem; }
+.visa-services__prices dd { margin: .25rem 0 0; font: 600 clamp(2.25rem,4vw,3.25rem)/1.1 var(--display-font); letter-spacing: -.04em; color: var(--blue-900); }
+.visa-services__prices div + div dd { color: #006757; }
 .visa-service-list { list-style: none; padding: 0; margin: 0; }
 .visa-service-list li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: 1.25rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line-strong); align-items: baseline; }
 .visa-service-list li:first-child { border-top: 1px solid var(--line-strong); }
 .visa-service-list li > span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .visa-service-list h3 { font: 500 clamp(1.1rem,1.8vw,1.4rem)/1.4 var(--display-font); color: var(--blue-900); }
-.visa-exclusions { display: grid; gap: 1.5rem; background: var(--blue-900); color: #fff; padding: clamp(1.5rem,4vw,3rem); margin-top: 3.5rem; border-radius: var(--r-lg); }
-.visa-exclusions .visa-eyebrow { color: var(--yellow); margin-bottom: .75rem; }
-.visa-exclusions h3 { color: #fff; font-size: clamp(1.4rem,2.5vw,2rem); line-height: 1.15; max-width: 20ch; }
-.visa-exclusions ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; font-size: .95rem; }
-.visa-exclusions li { padding-block: .25rem; }
-.visa-exclusions__note { color: #cfdae7; margin-top: 1rem; font-size: .85rem; line-height: 1.6; }
+.visa-exclusions {
+  margin-top: clamp(2.5rem,5vw,4.5rem);
+  padding: clamp(1.5rem,3.6vw,3rem);
+  background: #fff;
+  color: var(--blue-900);
+  border-radius: var(--r-lg);
+  box-shadow: 0 8px 36px #11294808;
+}
+.visa-exclusions h3 { font: 600 clamp(1.625rem,3vw,2.5rem)/1.12 var(--display-font); letter-spacing: -.04em; }
+.visa-exclusions dl { margin: 1.75rem 0 0; }
+.visa-exclusions dl > div { display: grid; gap: .375rem; padding-block: 1.2rem; border-top: 1px solid var(--line); }
+.visa-exclusions dl > div:last-child { padding-bottom: 0; }
+.visa-exclusions dt { font: 600 1.125rem/1.45 var(--display-font); }
+.visa-exclusions dd { margin: 0; color: var(--muted); line-height: 1.6; max-width: 65ch; }
+.visa-exclusions a { display: block; width: fit-content; margin-top: .5rem; color: #064e77; font-weight: 600; text-underline-offset: 4px; }
+.visa-exclusions__note { border-top: 1px solid var(--line); color: var(--muted); margin-top: 1.5rem; padding-top: 1.25rem; font-size: .9rem; line-height: 1.6; }
 .visa-services__decision { color: var(--muted); font-size: .8rem; margin-top: 1.25rem; }
 .visa-process { background: #fff; }
 .visa-process__steps { display: grid; gap: 2rem; padding: 0; list-style: none; margin: 0 0 3rem; }
@@ -44,11 +55,10 @@
 @media (min-width: 700px) {
   .visa-facts-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .visa-process__steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .visa-exclusions { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .visa-exclusions dl > div { grid-template-columns: 1fr 2fr; gap: 2rem; }
 }
 @media (min-width: 1000px) {
   .visa-services__layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5rem; }
-  .visa-services__visual { position: sticky; top: calc(var(--header-h) + 2rem); }
   .visa-process__steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 .visa-section-heading h2 { font-size: clamp(2rem,5vw,4.5rem); overflow-wrap: break-word; }
@@ -58,7 +68,7 @@
 .visa-facts-row dd { overflow-wrap: anywhere; }
 @media (min-width: 700px) { .visa-facts-row { grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); } }
 
-.visa-services__scope .btn { margin-top: 1.25rem; }
+.visa-services__scope .btn { margin-top: 1.25rem; width: 100%; min-height: 56px; }
 .visa-services__price-note { margin-top: .75rem; font: 400 .75rem/1.65 var(--font); color: var(--muted); }
 .visa-section-heading { max-width: 58rem; }
 

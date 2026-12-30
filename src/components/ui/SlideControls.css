@@ -1,6 +1,10 @@
 .showcase__controls { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .showcase__meter { width: 92px; height: 3px; background: #ffffff50; }
 .showcase__meter span { display: block; height: 100%; background: var(--yellow); transition: width .35s; }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase__elapsed { transform-origin: left; animation: slide-elapsed linear both; }
+  @keyframes slide-elapsed { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 .showcase__controls button {
   display: grid;
   place-items: center;

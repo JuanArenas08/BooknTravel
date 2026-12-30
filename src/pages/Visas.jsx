@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import Flag, { VISA_FLAG } from '../components/Art/Flags.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { IMAGES } from '../data/images.js'
 import Button from '../components/Button/Button.jsx'
@@ -38,12 +40,33 @@ export default function Visas() {
 
       <section className="section visa-rates" id="estudiantes" aria-labelledby="tarifas-title">
         <div className="wrap visa-rates__layout">
-          <div><p className="visa-eyebrow">Para estudiantes activos</p><p className="visa-rates__saving">50<span>%</span></p><h2 id="tarifas-title">La misma asesoría.<br />La mitad de honorarios.</h2><p>Presenta tu certificado de matrícula vigente. El descuento aplica al estudiante, sin extenderse a acompañantes, tasas externas, paquetes ni seguros.</p></div>
+          <div className="visa-rates__intro">
+            <p className="visa-eyebrow">Tarifa para estudiantes</p>
+            <h2 id="tarifas-title"><span>50%</span> de descuento en tu asesoría de visa</h2>
+            <p>Presenta tu certificado de matrícula vigente y paga la mitad por la consulta o la asesoría que elijas.</p>
+            <Button href="#solicitud">Solicitar tarifa de estudiante</Button>
+          </div>
           <div className="visa-rates__table">
-            <table><caption>Honorarios por solicitante, en USD</caption><thead><tr><th scope="col">Asesoría</th><th scope="col">General</th><th scope="col">Estudiante</th></tr></thead><tbody>
-              {[CONSULTA,...visas].map(v => <tr key={v.slug}><th scope="row"><a href={v.slug === 'consulta' ? '#consulta' : import.meta.env.BASE_URL + 'visas/' + v.slug + '/'}>{v.name}</a></th><td>${v.general}</td><td>${v.student}</td></tr>)}
-            </tbody></table>
-            <p>Las tasas consulares y gubernamentales no están incluidas.</p>
+            <table>
+              <caption>Honorarios por persona <span>USD</span></caption>
+              <thead>
+                <tr><th scope="col">Servicio</th><th scope="col">General</th><th scope="col">Estudiante</th></tr>
+              </thead>
+              <tbody>
+                {[CONSULTA, ...visas].map(v => (
+                  <tr key={v.slug}>
+                    <th scope="row">
+                      {v.slug === 'consulta' ? <a href="#consulta">{v.name}</a> : (
+                        <Link to={'/visas/' + v.slug}><Flag code={VISA_FLAG[v.slug]} width={30} />{v.name}</Link>
+                      )}
+                    </th>
+                    <td>${v.general}</td>
+                    <td><strong>${v.student}</strong><small>Ahorras ${v.general - v.student}</small></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>El descuento es personal. No aplica a acompañantes, tasas consulares o gubernamentales, seguros ni paquetes.</p>
           </div>
         </div>
       </section>

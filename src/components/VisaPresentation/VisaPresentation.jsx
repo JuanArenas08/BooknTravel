@@ -38,6 +38,7 @@ const SERVICE_PRESENTATIONS = {
 }
 
 export function VisaServices({ visa }) {
+  const photo = visa.serviceImage ?? visa.image
   const [title, lead] = SERVICE_PRESENTATIONS[visa.slug] || [visa.name, visa.intro]
   return (
     <section className="section visa-services" id="incluye" aria-labelledby="incluye-title">
@@ -49,11 +50,14 @@ export function VisaServices({ visa }) {
         </div>
         <div className="visa-services__layout">
           <div className="visa-services__visual">
-            <SmartImage src={visa.image.src} alt={visa.image.alt} className="visa-services__destination" loading="lazy" />
+            <SmartImage src={photo.src} alt={photo.alt} className="visa-services__destination" loading="lazy" />
             <div className="visa-services__scope">
               <p>Honorarios por solicitante</p>
-              <p className="visa-services__prices"><strong>${visa.general}</strong><span>general</span><span className="visa-services__student">${visa.student} para estudiantes</span></p>
-              <Button href="#solicitud" variant="primary">Solicitar asesoría por ${visa.general}</Button>
+              <dl className="visa-services__prices">
+                <div><dt>General</dt><dd>${visa.general}</dd></div>
+                <div><dt>Estudiantes</dt><dd>${visa.student}</dd></div>
+              </dl>
+              <Button href="#solicitud" variant="primary">Solicitar asesoría</Button>
               <p className="visa-services__price-note">Tasas externas aparte. Tarifa de estudiante con matrícula vigente.</p>
             </div>
           </div>
@@ -61,9 +65,17 @@ export function VisaServices({ visa }) {
             {visa.includes.map((text,i) => <li key={text}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{text}</h3></li>)}
           </ol>
         </div>
-        <aside className="visa-exclusions" aria-label="Costos no incluidos">
-          <div><p className="visa-eyebrow">Pagos aparte</p><h3>Estos costos no están incluidos.</h3></div>
-          <div><ul>{visa.excludes.map(text => <li key={text}>{text}</li>)}</ul>{visa.note && <p className="visa-exclusions__note">{visa.note}</p>}</div>
+        <aside className="visa-exclusions" aria-labelledby="extras-title">
+          <h3 id="extras-title">¿Qué se paga por separado?</h3>
+          <dl>
+            {visa.excludes.map(([label, details]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{details}{label === 'Seguro de viaje' && visa.insurance && <> <a href="#seguro">Calcular mi seguro</a></>}</dd>
+              </div>
+            ))}
+          </dl>
+          {visa.note && <p className="visa-exclusions__note">{visa.note}</p>}
         </aside>
         <p className="visa-services__decision">La aprobación y los plazos dependen de la autoridad. La asesoría no garantiza el resultado.</p>
       </div>

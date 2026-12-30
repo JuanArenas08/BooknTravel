@@ -53,7 +53,29 @@ export function useImageFallback(event) {
   }
 }
 
+const localPhoto = (name, alt) => ({ src: baseUrl + 'photos/' + name + '.webp', alt, credit: 'Pexels' })
+
 export const IMAGES = {
+  galapagosCosta: localPhoto('galapagosCosta', 'Pelícano en la orilla turquesa de Galápagos'),
+  galapagosPiquero: localPhoto('galapagosPiquero', 'Piquero de patas azules en la costa rocosa'),
+  galapagosGigante: localPhoto('galapagosGigante', 'Dos tortugas gigantes de Galápagos frente a frente'),
+  galapagosRuta: localPhoto('galapagosRuta', 'Lobos marinos descansando en la playa'),
+  galapagosPago: localPhoto('galapagosPago', 'Iguana terrestre de Galápagos'),
+  panamaNoche: localPhoto('panamaNoche', 'La bahía de Panamá iluminada al anochecer'),
+  panamaHistorico: localPhoto('panamaHistorico', 'Tejados del Casco Viejo y rascacielos de Panamá'),
+  panamaCosta: localPhoto('panamaCosta', 'Cinta Costera de la Ciudad de Panamá'),
+  panamaAerea: localPhoto('panamaAerea', 'Vista aérea de las luces de Ciudad de Panamá'),
+  panamaPago: localPhoto('panamaPago', 'Panorámica al atardecer de Ciudad de Panamá'),
+  gunaYala: localPhoto('gunaYala', 'Palmeras frente a la costa de Guna Yala, Panamá'),
+  puntaResort: localPhoto('puntaResort', 'Vista aérea de la playa y los hoteles de Punta Cana'),
+  puntaPiscina: localPhoto('puntaPiscina', 'Piscina de un resort entre palmeras'),
+  puntaAtardecer: localPhoto('puntaAtardecer', 'Palmeras frente al mar al atardecer'),
+  puntaPago: localPhoto('puntaPago', 'Aguas turquesas de Punta Cana desde el aire'),
+  puenteBrooklyn: localPhoto('puenteBrooklyn', 'Puente de Brooklyn y Manhattan al atardecer'),
+  florida: localPhoto('florida', 'Paseo marítimo de Hollywood Beach, Florida'),
+  operaParis: localPhoto('operaParis', 'Ópera de París al anochecer'),
+  munich: localPhoto('munich', 'Plaza de Marienplatz en Múnich'),
+  berlinCentro: localPhoto('berlinCentro', 'Catedral de Berlín y torre de televisión iluminadas'),
   galapagosTortuga: {
     src: photo('galapagosTortuga', 'v2zzn6tyOOc'),
     alt: 'Tortuga gigante de Galápagos caminando sobre tierra volcánica',
