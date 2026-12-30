@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin } from '../Icons/index.jsx'
 import { PAQUETES } from '../../data/paquetes.js'
@@ -23,19 +24,38 @@ const trips = [...PAQUETES].sort((a, b) => Number(b.code === 'PUJ') - Number(a.c
 export default function TravelShowcase() {
   const [index, setIndex] = useState(0)
   const [journey, setJourney] = useState({ city: 'Guayaquil', date: '', people: '2' })
+  const reduce = useReducedMotion()
+  const [editing, setEditing] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const rotating = !reduce && !editing && !focused
+
+  useEffect(() => {
+    if (!rotating) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex(i => (i + 1) % trips.length)
+    }, 10000)
+    return () => window.clearInterval(timer)
+  }, [rotating, index])
+
   const trip = trips[index]
   const feature = features[trip.code] ?? { name: trip.name, place: trip.place, image: trip.hero, line: trip.tagline }
   const change = step => setIndex(i => (i + step + trips.length) % trips.length)
 
   return (
     <section className="showcase" aria-label="Destinos y cotización">
-      <div className="showcase__scene on-blue">
-        <div className="showcase__photo" key={trip.slug}
-          style={{ backgroundImage: 'url("' + fallbackFor(feature.image.src) + '")' }}>
-          <SmartImage className="smart-img--dark" src={feature.image.src} alt="" fetchPriority="high" />
-        </div>
+      <div className="showcase__scene on-blue"
+        onFocus={() => setFocused(true)}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
+        <AnimatePresence initial={false}>
+          <motion.div className="showcase__photo" key={trip.slug}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : .85, ease: 'easeInOut' }}
+            style={{ backgroundImage: 'url("' + fallbackFor(feature.image.src) + '")' }}>
+            <SmartImage className="smart-img--dark" src={feature.image.src} alt="" fetchPriority="high" />
+          </motion.div>
+        </AnimatePresence>
         <div className="wrap showcase__stage">
-          <div aria-live="polite" aria-atomic="true">
+          <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
             <div className="showcase__copy" key={trip.slug}>
               <p className="showcase__place"><MapPin size={20} aria-hidden="true" />{feature.place}</p>
               <h1>{feature.name}</h1>
@@ -51,7 +71,9 @@ export default function TravelShowcase() {
           <SlideControls index={index} count={trips.length} change={change} label="Cambiar destino destacado" item="Paquete" />
         </div>
       </div>
-      <div className="wrap showcase__dock" id="cotizar">
+      <div className="wrap showcase__dock" id="cotizar"
+        onFocusCapture={() => setEditing(true)} onPointerDownCapture={() => setEditing(true)}
+        onChangeCapture={() => setEditing(true)}>
         <PromoCountdown />
         <QuickQuote journey={journey} setJourney={setJourney} trip={trip} onTripChange={slug => setIndex(trips.findIndex(t => t.slug === slug))} />
         <p>Cotiza gratis. Un asesor confirma la disponibilidad y el precio final para tus fechas.</p>

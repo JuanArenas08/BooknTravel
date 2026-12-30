@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowRight } from '../Icons/index.jsx'
 import { Link } from 'react-router-dom'
 import TiltedCard from '../reactbits/TiltedCard/TiltedCard.jsx'
 import Flag, { VISA_FLAG } from '../Art/Flags.jsx'
@@ -34,11 +35,20 @@ export default function VisaPicker({ items }) {
                 <SmartImage src={v.image.src} alt={v.image.alt} className="visa-offering__photo" loading="lazy" />
                 <div className="visa-offering__body">
                   <h3>{v.name}</h3><p>{v.short}</p>
-                  <div className="visa-offering__fees"><span>General <strong>${v.general}</strong></span><span>Estudiantes <strong>${v.student}</strong></span></div>
                 </div>
               </div>
             </TiltedCard>
-            <Link to={'/visas/' + v.slug} className="visa-choice__link">Conocer la asesoría<span className="sr-only"> de {v.name}</span></Link>
+            <div className="visa-choice__offer">
+              <dl className="visa-offering__fees">
+                <div><dt>General</dt><dd>${v.general}</dd></div>
+                <div><dt>Estudiantes</dt><dd>${v.student}</dd></div>
+              </dl>
+              <p>Por solicitante. Tasas externas aparte.</p>
+              <Link to={'/visas/' + v.slug} className="visa-choice__link">
+                Ver asesoría<span className="sr-only"> de {v.name}</span>
+                <ArrowRight size={22} aria-hidden="true" />
+              </Link>
+            </div>
           </li>
         )
       })}

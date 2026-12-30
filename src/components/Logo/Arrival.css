@@ -1,70 +1,53 @@
-/* El avión ocupa los píxeles 523–656 del original de 982 × 149. */
 .arrival {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  overflow: hidden;
-  animation: arrival-end 2.18s forwards;
-}
-.arrival__curtain {
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
-  background: #071d36;
-  animation: curtain-flight .88s 1.25s cubic-bezier(.66,0,.36,1) both;
+  overflow: hidden;
+  background: #061a31;
+  animation: arrival-reveal .72s 1.34s cubic-bezier(.4,0,.22,1) forwards;
 }
 .arrival__mark {
-  width: min(78vw, 620px);
-  aspect-ratio: 982 / 149;
+  width: min(70vw, 510px);
   position: relative;
-  animation: word-flight .88s 1.25s cubic-bezier(.66,0,.36,1) both;
+  animation: arrival-focus 1.04s cubic-bezier(.18,.74,.24,1) both;
 }
-.arrival__mark img, .arrival__letters { position: absolute; inset: 0; width: 100%; }
-.arrival__letters {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 66.9% 100%, 66.9% 0, 53.2% 0, 53.2% 78%, 54% 79%, 54% 100%, 0 100%);
+.arrival__sky, .arrival__dawn {
+  position: absolute;
+  top: calc(50% + min(6vw, 52px));
+  width: min(132vw, 1380px);
+  max-width: none;
+  color: #ffcf77;
+  animation: arrival-horizon 1.92s ease-in-out both;
 }
-.arrival__plane {
-  clip-path: polygon(53.2% 0, 66.9% 0, 66.9% 100%, 54% 100%, 54% 78%, 53.2% 78%);
-  transform-origin: 60% 50%;
-  animation: fly-in .85s .24s cubic-bezier(.32,.6,.25,1) both, take-off .88s 1.25s ease-in forwards;
+.arrival__dawn {
+  aspect-ratio: 1000/180;
+  background: radial-gradient(ellipse 55% 97% at 50% 52%, #f9bc6655, #4094c238 39%, transparent 90%);
+  filter: blur(24px);
 }
-@keyframes write-name { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.arrival__letters path {
+.arrival__sky { overflow: visible; }
+.arrival__trail {
   stroke-dasharray: 1;
-  animation: write-name .3s ease-out both;
+  animation: arrival-trail 1.68s .04s cubic-bezier(.32,.08,.42,1) both;
 }
-.arrival__letters path:nth-child(2) { animation-delay: 144ms; }
-.arrival__letters path:nth-child(3) { animation-delay: 216ms; }
-.arrival__letters path:nth-child(4) { animation-delay: 288ms; }
-.arrival__letters path:nth-child(5) { animation-delay: 360ms; }
-.arrival__letters path:nth-child(6) { animation-delay: 432ms; }
-.arrival__letters path:nth-child(7) { animation-delay: 504ms; }
-.arrival__letters path:nth-child(8) { animation-delay: 576ms; }
-.arrival__letters path:nth-child(9) { animation-delay: 648ms; }
-.arrival__letters path:nth-child(10) { animation-delay: 720ms; }
-@keyframes fly-in {
-  from { transform: translate(-75vw,60vh) rotate(60deg); }
-  65% { transform: translate(-8vw,8vh) rotate(35deg); }
-  to { transform: none; }
+.arrival__flight {
+  offset-path: path('M0 157 Q500 -80 1000 157');
+  offset-anchor: 0 0;
+  animation: arrival-flight 1.68s .04s cubic-bezier(.32,.08,.42,1) both;
 }
-@keyframes take-off {
-  from { transform: none; }
-  36% { transform: translate(5vw,-5vh) rotate(42deg); }
-  to { transform: translate(22vw,-22vh) rotate(48deg); }
+@keyframes arrival-focus {
+  from { opacity: 0; transform: translateY(8px) scale(.962); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes curtain-flight {
-  from { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 100%); }
-  50% { clip-path: polygon(0 0,100% 0,100% 100%,44% 100%,0 54%); }
-  to { clip-path: polygon(100% 0,100% 0,100% 0,100% 0,100% 0); }
+@keyframes arrival-horizon {
+  from, to { opacity: 0; }
+  24%, 69% { opacity: 1; }
 }
-@keyframes word-flight {
-  from { transform: none; }
-  to { transform: translate(65vw,-65vh) rotate(-8deg); }
-}
-@keyframes arrival-end {
-  99% { visibility: visible; }
-  to { visibility: hidden; }
+@keyframes arrival-trail { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arrival-flight { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes arrival-reveal {
+  to { opacity: 0; visibility: hidden; transform: scale(1.065); }
 }
 @media (prefers-reduced-motion: reduce) {
   .arrival { display: none; }
