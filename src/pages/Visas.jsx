@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { PageHero } from '../components/ui/Blocks.jsx'
+import { IMAGES } from '../data/images.js'
 import Button from '../components/Button/Button.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
 import VisaPicker from '../components/VisaPicker/VisaPicker.jsx'
@@ -17,21 +18,19 @@ export default function Visas() {
   })
   return (
     <>
-      <section className="section visa-hub-hero">
-        <div className="wrap visa-hub-hero__grid">
-          <div>
-            <nav className="crumbs" aria-label="Ruta de navegación"><ol><li><Link to="/">Inicio</Link></li><li><span aria-hidden="true">/</span> <span aria-current="page">Visas</span></li></ol></nav>
-            <p className="visa-eyebrow">Visas y autorizaciones de viaje</p>
-            <h1>Tu próximo viaje.<br />Una solicitud bien preparada.</h1>
-            <p>Elige tu destino. Revisamos tu perfil, te explicamos los requisitos y te acompañamos durante el trámite.</p>
-            <div className="visa-hub-actions"><Button href="#servicios">Encontrar mi asesoría</Button><a href="#consulta">Evaluar mi caso</a></div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: 'Visas y autorizaciones de viaje' }]}
+        background={IMAGES.nuevaYork}
+        title="Visas para Estados Unidos y Europa."
+        lead="Revisamos tu perfil, te explicamos los requisitos y preparamos contigo la solicitud de visa o autorización ESTA."
+      >
+        <Button href="#servicios">Comparar asesorías</Button>
+        <Button href="#consulta" variant="ghost-light">Evaluar mi caso</Button>
+      </PageHero>
 
       <section className="section" id="servicios" aria-labelledby="servicios-visa">
         <div className="wrap">
-          <div className="visa-section-heading"><p className="visa-eyebrow">Elige tu destino</p><h2 id="servicios-visa">La asesoría que tu viaje necesita.</h2><p>Compara el alcance y los honorarios antes de comenzar.</p></div>
+          <div className="visa-section-heading"><p className="visa-eyebrow">Elige tu destino</p><h2 id="servicios-visa">Requisitos y honorarios.</h2><p>Consulta qué incluye cada trámite y cuánto pagarías con la tarifa de estudiante.</p></div>
           <VisaPicker items={visas} />
           <p className="visa-hub-fine">Honorarios en USD por solicitante. Las tasas externas se pagan aparte.</p>
         </div>
@@ -61,7 +60,7 @@ export default function Visas() {
 
       <VisaProcess />
       <section className="section section--tint visa-request" id="solicitud" aria-label="Formulario de asesoría">
-        <div className="wrap form-layout"><div><p className="visa-eyebrow">Da el primer paso</p><h2>Cuéntanos adónde quieres ir.</h2><p className="split__text">Completa tus datos y continúa en WhatsApp para revisar y enviar tu consulta. Un asesor te orientará sobre el servicio que necesitas.</p><p className="fine">La aprobación y los plazos dependen de la autoridad.</p></div><VisaForm /></div>
+        <div className="wrap form-layout"><div><p className="visa-eyebrow">Asesoría de visas</p><h2>Cuéntanos adónde quieres ir.</h2><p className="split__text">Completa tus datos y continúa en WhatsApp para revisar y enviar tu consulta. Un asesor te orientará sobre el servicio que necesitas.</p><p className="fine">La aprobación y los plazos dependen de la autoridad.</p></div><VisaForm /></div>
       </section>
     </>
   )

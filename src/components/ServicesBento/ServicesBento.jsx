@@ -59,7 +59,7 @@ function InsuranceOffer() {
 function AirportTransferOffer() {
   const [city, setCity] = useState('Guayaquil')
   return (
-    <article className="offer offer--transfer">
+    <article className="offer offer--transfer" id="traslado">
       <div className="offer-transfer-body">
         <h3>Tu viaje empieza<br />en la puerta de casa.</h3>
         <p>Traslado al aeropuerto de Guayaquil y de regreso, sin costo adicional con tu paquete.</p>
@@ -98,7 +98,7 @@ export default function ServicesBento() {
           ) : (
             <SpotlightCard theme={kind === 'visa' ? 'dark' : 'light'} intensity={.15}
               spotlightColor={kind === 'insurance' ? '#5b7fa8' : '#ecba53'}
-              style={{ '--spotlight-card-surface': kind === 'visa' ? '#1a2b40' : '#ffffff' }}>
+              style={{ '--spotlight-card-surface': kind === 'visa' ? 'var(--blue-900)' : '#ffffff' }}>
               {card}
             </SpotlightCard>
           )}

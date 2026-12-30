@@ -1,0 +1,71 @@
+/* El avión ocupa los píxeles 523–656 del original de 982 × 149. */
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  overflow: hidden;
+  animation: arrival-end 2.18s forwards;
+}
+.arrival__curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #071d36;
+  animation: curtain-flight .88s 1.25s cubic-bezier(.66,0,.36,1) both;
+}
+.arrival__mark {
+  width: min(78vw, 620px);
+  aspect-ratio: 982 / 149;
+  position: relative;
+  animation: word-flight .88s 1.25s cubic-bezier(.66,0,.36,1) both;
+}
+.arrival__mark img, .arrival__letters { position: absolute; inset: 0; width: 100%; }
+.arrival__letters {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 66.9% 100%, 66.9% 0, 53.2% 0, 53.2% 78%, 54% 79%, 54% 100%, 0 100%);
+}
+.arrival__plane {
+  clip-path: polygon(53.2% 0, 66.9% 0, 66.9% 100%, 54% 100%, 54% 78%, 53.2% 78%);
+  transform-origin: 60% 50%;
+  animation: fly-in .85s .24s cubic-bezier(.32,.6,.25,1) both, take-off .88s 1.25s ease-in forwards;
+}
+@keyframes write-name { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.arrival__letters path {
+  stroke-dasharray: 1;
+  animation: write-name .3s ease-out both;
+}
+.arrival__letters path:nth-child(2) { animation-delay: 144ms; }
+.arrival__letters path:nth-child(3) { animation-delay: 216ms; }
+.arrival__letters path:nth-child(4) { animation-delay: 288ms; }
+.arrival__letters path:nth-child(5) { animation-delay: 360ms; }
+.arrival__letters path:nth-child(6) { animation-delay: 432ms; }
+.arrival__letters path:nth-child(7) { animation-delay: 504ms; }
+.arrival__letters path:nth-child(8) { animation-delay: 576ms; }
+.arrival__letters path:nth-child(9) { animation-delay: 648ms; }
+.arrival__letters path:nth-child(10) { animation-delay: 720ms; }
+@keyframes fly-in {
+  from { transform: translate(-75vw,60vh) rotate(60deg); }
+  65% { transform: translate(-8vw,8vh) rotate(35deg); }
+  to { transform: none; }
+}
+@keyframes take-off {
+  from { transform: none; }
+  36% { transform: translate(5vw,-5vh) rotate(42deg); }
+  to { transform: translate(22vw,-22vh) rotate(48deg); }
+}
+@keyframes curtain-flight {
+  from { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 100%); }
+  50% { clip-path: polygon(0 0,100% 0,100% 100%,44% 100%,0 54%); }
+  to { clip-path: polygon(100% 0,100% 0,100% 0,100% 0,100% 0); }
+}
+@keyframes word-flight {
+  from { transform: none; }
+  to { transform: translate(65vw,-65vh) rotate(-8deg); }
+}
+@keyframes arrival-end {
+  99% { visibility: visible; }
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrival { display: none; }
+}

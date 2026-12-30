@@ -19,10 +19,11 @@ export default function Paquetes() {
       <PageHero
         crumbs={[{ label: 'Paquetes turísticos' }]}
         background={IMAGES.peopleCelebrando}
-        title="Galápagos, Panamá y Punta Cana en 4 días"
-        lead="Compara qué incluye cada viaje y consulta la tarifa final para tus fechas. Salidas desde Guayaquil o Quito."
+        title="Escapadas de cuatro días."
+        lead="Elige entre Galápagos, Panamá y Punta Cana. Salidas desde Guayaquil o Quito con vuelos, tres noches de hotel y traslados incluidos."
       >
-        <Button href={whatsappLink('¡Hola, Book&Travel! Quiero cotizar un paquete turístico.')} variant="primary" icon={<WhatsAppIcon />}>
+        <Button href="#catalogo">Comparar precios</Button>
+        <Button href={whatsappLink('¡Hola, Book&Travel! Quiero cotizar un paquete turístico.')} variant="ghost-light" icon={<WhatsAppIcon />}>
           Cotiza por WhatsApp
         </Button>
       </PageHero>
@@ -30,7 +31,7 @@ export default function Paquetes() {
       <section className="section section--tint" aria-labelledby="catalogo">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="catalogo">Paquetes de 4 días y 3 noches</h2>
+            <h2 id="catalogo">Compara los tres paquetes.</h2>
             <p>Tarifas por persona, saliendo de Guayaquil o Quito. El precio final depende de fechas, ocupación y disponibilidad.</p>
           </div>
           <div className="passes">

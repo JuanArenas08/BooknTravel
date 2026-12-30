@@ -37,7 +37,7 @@ export default function DestinationCards({ paquetes }) {
                   GYE / UIO <AirplaneTilt size={16} weight="fill" /> {p.code}
                 </span>
                 <span className="dc__name">{p.name}</span>
-                <span className="dc__tag">{p.tagline}</span>
+                <span className="dc__tag">{p.highlights.join(' · ')}</span>
                 <span className="dc__foot">
                   <span className="dc__price">
                     <small>desde</small>

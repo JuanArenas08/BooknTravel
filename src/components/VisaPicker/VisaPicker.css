@@ -3,7 +3,7 @@
 .visa-choice .tilted-card__front { position: relative; }
 .visa-choice .tilted-card__body { height: auto; }
 .visa-choice .visa-offering__body { padding-bottom: 0; }
-.visa-choice__link { display: block; width: 100%; margin-top: auto; padding: 1.75rem clamp(1.5rem,3vw,2.5rem) calc(clamp(1.5rem,3vw,2.5rem) + .5rem); font-size: .9rem; font-weight: 500; }
+.visa-choice__link { display: block; width: 100%; margin-top: auto; padding: 1.75rem clamp(1.5rem,3vw,2.5rem) calc(clamp(1.5rem,3vw,2.5rem) + .5rem); font-size: 1.0625rem; font-weight: 650; text-underline-offset: .35rem; }
 .visa-choice__back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.25rem; padding: 2rem; text-align: center; background: var(--blue-900); color: #fff; }
 .visa-choice__back > .flag { max-width: 70%; height: auto; border-radius: 8px; }
 .visa-choice .visa-choice__back h3 { font: 600 clamp(1.75rem,3vw,2.5rem)/1.1 var(--display-font); color: #fff; }

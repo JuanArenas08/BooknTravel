@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronRight, Car } from '../components/Icons/index.jsx'
 import SectionNav from '../components/SectionNav/SectionNav.jsx'
 import Button from '../components/Button/Button.jsx'
@@ -7,9 +7,11 @@ import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
+import SlideControls from '../components/ui/SlideControls.jsx'
 import TripFareSummary from '../components/ui/TripFareSummary.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
+import { dateProblem } from '../lib/forms.js'
 import { getPaquete } from '../data/paquetes.js'
 import { IMAGES, smaller } from '../data/images.js'
 import SmartImage from '../components/ui/SmartImage.jsx'
@@ -21,14 +23,17 @@ import './pages.css'
 export default function PaqueteDetail() {
   const { slug } = useParams()
   const p = getPaquete(slug)
-  const [origin, setOrigin] = useState('GYE')
+  const [index, setIndex] = useState(0)
+  const journey = useLocation().state?.journey
+  const [origin, setOrigin] = useState(journey?.city === 'Quito' ? 'UIO' : 'GYE')
+  const date = journey?.date && !dateProblem(journey.date) ? journey.date : ''
   usePageMeta({
     title: p ? `${p.name} desde $${p.price} | Book&Travel` : 'Página no encontrada | Book&Travel',
     description: p ? `${p.name}: ${p.duration}, salidas desde Guayaquil o Quito. Desde $${p.price} por persona.` : '',
   })
   if (!p) return <NotFound />
 
-  const [main, ...rest] = p.gallery
+  const photos = p.gallery
   return (
     <>
       <section className="pkg-hero" aria-labelledby="pkg-title">
@@ -40,29 +45,20 @@ export default function PaqueteDetail() {
               <li><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{p.name}</span></li>
             </ol>
           </nav>
-          <TripFareSummary trip={p} origin={origin} onOriginChange={setOrigin} />
           <div className="pkg-hero__grid">
-            <div className={`pkg-gallery ${rest.length ? '' : 'pkg-gallery--single'}`}>
-              <SmartImage src={main.src} alt={main.alt} className="pkg-gallery__main" fetchPriority="high" />
-              {rest.slice(0, 3).map((g) => (
-                <SmartImage key={g.src} src={smaller(g, 700).src} alt={g.alt} className="pkg-gallery__thumb" loading="lazy" />
-              ))}
+            <div className="pkg-gallery on-blue">
+              <SmartImage key={photos[index].src} src={photos[index].src} alt={photos[index].alt}
+                className="pkg-gallery__photo smart-img--dark" fetchPriority="high" />
+              <div className="pkg-gallery__copy">
+                <p>{p.place}</p>
+                <h1 id="pkg-title">{p.name}</h1>
+                <p>{p.tagline}</p>
+                {p.lead && <p>{p.lead}</p>}
+              </div>
+              <SlideControls index={index} count={photos.length} label="Fotos del paquete" item="Foto"
+                change={step => setIndex(i => (i + step + photos.length) % photos.length)} />
             </div>
-            <div className="pkg-summary">
-              <h1 id="pkg-title">{p.name}</h1>
-              <p className="pkg-summary__tag">{p.tagline}</p>
-              {p.lead && <p>{p.lead}</p>}
-              <p className="fine">{p.place}</p>
-              {p.excludesNote || p.slug === 'panama-ciudad-compras' ? (
-                <div className="pkg-summary__costs">
-                  <strong>Pagos aparte</strong>
-                  <p>{p.excludesNote || 'Las entradas al Canal y a la Zona Libre, así como almuerzos y cenas, no están incluidas.'}</p>
-                </div>
-              ) : null}
-              <Button href="#cotizar" variant="primary" className="btn--block">
-                Cotiza tu viaje
-              </Button>
-            </div>
+            <TripFareSummary trip={p} origin={origin} onOriginChange={setOrigin} />
           </div>
         </div>
       </section>
@@ -195,7 +191,7 @@ export default function PaqueteDetail() {
 
       <section className="section section--slim" aria-labelledby="traslado-mini">
         <div className="wrap home-ride">
-          <SmartImage src={smaller(IMAGES.peopleTraslado, 900).src} alt={IMAGES.peopleTraslado.alt} className="home-ride__img" loading="lazy" />
+          <SmartImage src={smaller(IMAGES.peopleAeropuerto, 900).src} alt={IMAGES.peopleAeropuerto.alt} className="home-ride__img" loading="lazy" />
           <div className="home-ride__text">
             <span className="home-ride__tag">
               <Car size={20} /> Incluido en tu paquete
@@ -217,7 +213,8 @@ export default function PaqueteDetail() {
             <p className="split__text">La cotización es gratuita. Un asesor verifica tarifa y disponibilidad; si no hay cupo, te propone otras fechas o alternativas.</p>
             <p className="fine">Enviar el formulario no confirma una reserva.</p>
           </div>
-          <PackageForm paquete={p} key={p.slug} preferredOrigin={origin} onOriginChange={setOrigin} />
+          <PackageForm paquete={p} key={p.slug} preferredOrigin={origin} onOriginChange={setOrigin}
+            initialDate={date} initialTravelers={Number(journey?.people) || 2} />
         </div>
       </section>
 

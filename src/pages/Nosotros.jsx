@@ -6,7 +6,8 @@ import ValueArt from '../components/Art/ValueArt.jsx'
 import OfficeMap from '../components/OfficeMap/OfficeMap.jsx'
 import Button from '../components/Button/Button.jsx'
 import AgencyPurpose from '../components/AgencyPurpose/AgencyPurpose.jsx'
-import { Pending } from '../components/ui/Blocks.jsx'
+import SmartImage from '../components/ui/SmartImage.jsx'
+import { IMAGES } from '../data/images.js'
 import { NOSOTROS } from '../data/content.js'
 import { SITE } from '../data/site.js'
 import HistoryRoute from '../components/Art/HistoryRoute.jsx'
@@ -24,7 +25,7 @@ const VALUE_LINES = {
 }
 
 const TIMELINE = [
-  { when: '2022', art: 'inicio', title: 'Primeros pasos en turismo', what: 'Génesis Espinoza inicia su trayectoria en el sector turístico.' },
+  { when: '2022', art: 'inicio', title: 'Primeros pasos en turismo', what: 'Génesis Espinoza, graduada en Turismo, inicia su trayectoria en el sector turístico.' },
   { when: 'Octubre 2024', art: 'apertura', title: 'Nace Book&Travel', what: 'La agencia abre sus puertas en Guayaquil.' },
   { when: 'Hoy', art: 'hoy', title: 'Presencial y virtual', what: 'Oficina en el centro de Guayaquil y atención virtual en todo Ecuador.' },
 ]
@@ -58,12 +59,10 @@ export default function Nosotros() {
             </div>
           </div>
           <figure className="ab-founder">
-            <Pending title="Foto profesional de la fundadora" style={{ height: '100%', minHeight: 420, borderRadius: 28 }}>
-              Retrato real autorizado.
-            </Pending>
+            <SmartImage src={IMAGES.guayaquil.src} alt={IMAGES.guayaquil.alt} fetchPriority="high" />
             <figcaption>
-              <strong>Génesis Espinoza</strong>
-              <span>Fundadora, graduada en Turismo</span>
+              <strong>Guayaquil, Ecuador</strong>
+              <span>Sede de Book&Travel desde 2024</span>
             </figcaption>
           </figure>
         </div>
