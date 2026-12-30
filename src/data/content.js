@@ -37,9 +37,9 @@ export const HOME_FAQ = [
 ]
 
 export const NOSOTROS = {
-  title: 'Más que una agencia, tu aliado para descubrir el mundo.',
+  title: 'Desde Guayaquil, contigo en cada viaje.',
   intro:
-    'En Book&Travel creemos que cada viaje comienza con una ilusión y merece convertirse en una experiencia inolvidable. Somos una agencia de viajes ecuatoriana especializada en asesoría de visas, paquetes turísticos y seguros de viaje. Nuestro compromiso es brindarte una atención personalizada, transparente y profesional, acompañándote en cada etapa de tu viaje.',
+    'Génesis Espinoza fundó Book&Travel en octubre de 2024. Desde nuestra oficina en el centro de Guayaquil y en línea para todo Ecuador, te ayudamos a preparar tu visa, elegir un paquete y contratar tu seguro.',
   story: [
     'Mi trayectoria en el sector turístico comenzó en el año 2022, donde descubrí mi pasión por ayudar a las personas a conocer nuevos destinos y vivir experiencias inolvidables.',
     'En octubre de 2024 nació Book&Travel, un proyecto que surge de mi formación profesional, experiencia y deseo de ofrecer un servicio turístico cercano, transparente y personalizado.',
@@ -155,7 +155,7 @@ export const REEMBOLSOS = [
 
 // Política de cookies: describe lo que hace hoy el sitio (src/lib/consent.js).
 export const COOKIES = [
-  ['Qué guardamos sin pedirte permiso', 'Solo lo necesario para que la web funcione: tu elección sobre cookies (en el almacenamiento de tu navegador) y un contador temporal que evita envíos repetidos de formularios. No sirve para identificarte.'],
+  ['Qué guardamos sin pedirte permiso', 'Solo lo necesario para que la web funcione: tu elección sobre cookies (en el almacenamiento de tu navegador) y un contador temporal que evita envíos repetidos de formularios. También guardamos en esta pestaña si ya viste la animación de bienvenida. No sirve para identificarte.'],
   ['Analítica (opcional)', 'Si la agencia activa la medición de visitas, solo se carga después de que pulses «Aceptar analítica». Sirve para saber qué páginas se visitan y mejorar la web. Si eliges «Solo necesarias», no se carga.'],
   ['Publicidad', 'Esta web no usa cookies publicitarias ni de seguimiento entre sitios.'],
   ['Contenido de terceros', 'Las fotos de destinos usan Unsplash con respaldo local. El mapa integrado se carga desde Google Maps cuando aparece en pantalla. Los enlaces de WhatsApp, Google Maps y redes sociales abren esos servicios, que tienen sus propias políticas.'],

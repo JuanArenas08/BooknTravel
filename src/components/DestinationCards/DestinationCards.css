@@ -8,19 +8,19 @@
 }
 .dc__card {
   position: relative;
-  display: block;
-  aspect-ratio: 4 / 5.4;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
   color: var(--ink);
   text-decoration: none;
-  background: var(--blue-100);
-  box-shadow: 0 24px 50px -32px rgba(26, 43, 64, 0.55);
+  background: var(--blue-50);
 }
 .dc__photo.smart-img {
-  position: absolute;
-  inset: 0;
+  height: auto;
+  aspect-ratio: 1.24;
 }
 .dc__photo img {
   transition: transform 0.8s var(--ease);
@@ -49,15 +49,11 @@
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.5);
 }
 .dc__stub {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
-  padding: 1.1rem 1.2rem 1.15rem;
-  background: #fff;
-  border-radius: 20px;
+  padding: clamp(1.125rem,2vw,1.75rem);
   transition: transform 0.5s var(--ease);
 }
 .dc__card:hover .dc__stub {
@@ -79,7 +75,7 @@
   font-family: var(--display-font);
   font-stretch: 108%;
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--blue);
@@ -94,18 +90,19 @@
   align-items: end;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 0.4rem;
-  padding-top: 0.75rem;
-  border-top: 2px dashed var(--line);
+  margin-top: auto;
+  padding-top: 1.25rem;
 }
 .dc__price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0 .35rem;
+  line-height: 1.2;
   color: var(--muted);
 }
 .dc__price strong {
-  font-size: 1.9rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--blue);
   letter-spacing: -0.03em;
@@ -143,7 +140,7 @@
     display: none;
   }
   .dc__item {
-    flex: 0 0 82%;
+    flex: 0 0 min(88%, 390px);
     scroll-snap-align: start;
     min-width: 0;
   }

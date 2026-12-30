@@ -27,7 +27,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(9, 28, 49, 0.94), rgba(9, 28, 49, 0.77) 46%, rgba(9, 28, 49, 0.08) 95%);
+  background: linear-gradient(90deg, #051932ee, #051932b8 40%, #05193208 92%);
 }
 .page-hero__background + .page-hero__grid {
   position: relative;
@@ -41,7 +41,7 @@
 }
 @media (max-width: 960px) {
   .page-hero__background::after {
-    background: rgba(9, 28, 49, 0.72);
+    background: linear-gradient(0deg, #051932ee, #051932aa 80%, #05193288);
   }
   .page-hero__background img {
     object-position: 72% center;
@@ -52,12 +52,13 @@
   font-size: var(--display);
   line-height: 1.02;
   letter-spacing: -0.04em;
-  max-width: 16ch;
+  max-width: 15ch;
+  text-wrap: balance;
 }
 .page-hero__lead {
   margin-top: 1.25rem;
   font-size: var(--lead);
-  line-height: 1.55;
+  line-height: 1.45;
   max-width: 40rem;
 }
 .page-hero__actions {
@@ -276,3 +277,15 @@
 .services-tabs .MuiTabs-scrollButtons { width: 24px; color: var(--blue); }
 .services-tabs .MuiTabs-scrollButtons.Mui-disabled { width: 0; }
 @media (prefers-reduced-motion: reduce) { .services-tabs .MuiTabs-indicator { transition: none; } }
+
+.page-hero:has(.page-hero__background) { background: var(--blue-900); }
+.page-hero__background + .page-hero__grid .page-hero__lead { color: #f1f6fb; }
+.page-hero__actions .btn { min-height: 56px; white-space: normal; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero__background img, .vd-hero__bg img { animation: panorama-in 1.4s var(--ease); }
+  @keyframes panorama-in { from { transform: scale(1.06); } }
+}
+@media (max-width: 540px) {
+  .page-hero__actions .btn { width: 100%; }
+  .page-hero__grid { grid-template-columns: minmax(0,1fr); }
+}

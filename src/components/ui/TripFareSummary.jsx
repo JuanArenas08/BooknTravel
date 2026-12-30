@@ -19,7 +19,6 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
           </label>
           <Chip label={trip.duration} size="small" />
         </div>
-        <p className="fare-summary__name">{trip.name}</p>
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
           <div><strong>{origin}</strong><span>{origin === 'GYE' ? 'Guayaquil' : 'Quito'}</span></div>
           <span className="fare-route__line" aria-hidden="true">
@@ -37,8 +36,13 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
       </div>
       <div className="fare-summary__price">
         <p>Desde <strong>${trip.price}</strong><span>USD por persona</span></p>
-        <Button href="#cotizar" variant="primary">Cotizar este viaje</Button>
         <p className="fare-summary__conditions">Tarifa final según fechas, ocupación y disponibilidad.</p>
+        <p className="fare-summary__extras">{trip.excludesNote ?? (
+          trip.code === 'PTY'
+            ? 'Las entradas al Canal y a la Zona Libre, los almuerzos y las cenas se pagan aparte.'
+            : 'Las excursiones opcionales y el seguro se pagan aparte.'
+        )}</p>
+        <Button href="#cotizar" variant="primary">Cotizar este viaje</Button>
       </div>
     </Paper>
   )

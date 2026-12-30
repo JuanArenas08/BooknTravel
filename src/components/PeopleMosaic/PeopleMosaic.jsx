@@ -6,10 +6,10 @@ import './PeopleMosaic.css'
 
 // Fotos reales de viajeros (Unsplash). Cada foto lleva al viaje que representa.
 const TILES = [
-  { img: IMAGES.peopleAmigosPlaya, to: '/paquetes/punta-cana', label: 'Playas del Caribe', size: 'big' },
-  { img: IMAGES.peopleGalapagos, to: '/paquetes/galapagos-elemental', label: 'Galápagos' },
-  { img: IMAGES.peoplePanama, to: '/paquetes/panama-ciudad-compras', label: 'Compras en Panamá' },
-  { img: IMAGES.peopleAeropuerto, to: '/visas', label: 'Tu visa, lista', size: 'wide' },
+  { img: IMAGES.puntaCana3, to: '/paquetes/punta-cana', label: 'Playas del Caribe', size: 'big' },
+  { img: IMAGES.galapagosPlaya, to: '/paquetes/galapagos-elemental', label: 'Galápagos' },
+  { img: IMAGES.panama, to: '/paquetes/panama-ciudad-compras', label: 'Compras en Panamá' },
+  { img: IMAGES.peopleAeropuerto, to: '/visas', label: 'Requisitos para tu visa', size: 'wide' },
 ]
 
 export default function PeopleMosaic() {
