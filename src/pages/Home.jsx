@@ -8,10 +8,8 @@ import ServicesBento from '../components/ServicesBento/ServicesBento.jsx'
 import DestinationCards from '../components/DestinationCards/DestinationCards.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
-import SplitFlapText from '../components/reactbits/SplitFlapText/SplitFlapText.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import PeopleMosaic from '../components/PeopleMosaic/PeopleMosaic.jsx'
-import TrustArt from '../components/Art/TrustArt.jsx'
 import { Testimonials } from '../components/Testimonials/Testimonials.jsx'
 import { TESTIMONIOS } from '../data/content.js'
 import { PAQUETES } from '../data/paquetes.js'
@@ -71,26 +69,6 @@ export default function Home() {
         />
       </section>
 
-      {/* 2. Confianza */}
-      <section className="trust2" aria-label="Por qué confiar en Book&Travel">
-        <ul className="wrap trust2__list">
-          {[
-            ['formal', 'Agencia formal', 'Agencia de Viajes Dual con RUC'],
-            ['oficina', 'Oficina física', 'Centro de Guayaquil'],
-            ['factura', 'Factura y contrato', 'En todos los paquetes'],
-            ['personal', 'Atención personal', 'Presencial o virtual'],
-          ].map(([art, t, d]) => (
-            <li key={t}>
-              <TrustArt name={art} />
-              <span>
-                <strong>{t}</strong>
-                <span>{d}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* Comparación de tarifas */}
       <section className="section home-fares" aria-labelledby="destinos-title">
         <div className="wrap">
@@ -122,29 +100,8 @@ export default function Home() {
 
       <section className="night on-blue night--destinations" aria-labelledby="night-title">
         <div className="wrap night__inner">
-          <div className="night__header">
-            <div>
-              <h2 id="night-title">¿Qué harás al aterrizar?</h2>
-              <p className="night__lead">Explora una parada de cada itinerario.</p>
-            </div>
-            <div className="hero2__board" aria-label="Próximos destinos">
-              <span className="hero2__board-label">Próximos destinos</span>
-              <SplitFlapText
-                words={['GALAPAGOS', 'PANAMA', 'PUNTA CANA']}
-                padTo={10}
-                charset="alpha"
-                fontSize={30}
-                tileColor="#1a2b40"
-                textColor="#ecba53"
-                tileRadius={5}
-                gap={4}
-                cycleDelay={3200}
-                flipsPerChar={6}
-                depth={0.4}
-                className="hero2__flap"
-              />
-            </div>
-          </div>
+          <h2 id="night-title">¿Qué harás al aterrizar?</h2>
+          <p className="night__lead">Descubre actividades en cada destino y consulta cuáles se pagan aparte.</p>
           <Defer minHeight={540}><DestinationAccordion /></Defer>
         </div>
       </section>

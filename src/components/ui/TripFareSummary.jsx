@@ -1,9 +1,47 @@
 import { useId } from 'react'
+import { useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
 import Chip from '@mui/material/Chip'
 import Button from '../Button/Button.jsx'
 import { FLIGHT_TIMES } from '../../data/flightTimes.js'
 import './TripFareSummary.css'
+
+const ecuador = ['ec', 'Ecuador']
+const destinations = {
+  GPS: ecuador,
+  PTY: ['pa', 'Panamá'],
+  PUJ: ['do', 'República Dominicana'],
+}
+
+function Airport({ code, name, country }) {
+  const [flag, label] = country
+  return (
+    <div className="fare-airport">
+      <img width="36" height="27" src={import.meta.env.BASE_URL + 'flags/' + flag + '.svg'} alt={label} />
+      <strong>{code}</strong>
+      <span>{name}</span>
+    </div>
+  )
+}
+
+function FlightArc() {
+  const reduce = useReducedMotion()
+  const route = 'M16 54 Q100 -22 184 54'
+  return (
+    <svg className="fare-arc" aria-hidden="true" viewBox="0 0 200 68" fill="none">
+      <path d={route} stroke="#8297ab" strokeWidth="1.75" strokeDasharray="4 5" />
+      <circle cx="16" cy="54" r="4" fill="#183d62" />
+      <circle cx="184" cy="54" r="4" fill="#183d62" />
+      <g transform={reduce ? 'translate(100 16)' : undefined}>
+        {!reduce && <animateMotion path={route} dur="5s" rotate="auto" repeatCount="indefinite"
+          calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".35 0 .65 1" />}
+        {!reduce && <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.12;.84;.96;1" dur="5s" repeatCount="indefinite" />}
+        <path fill="#102f51" stroke="var(--blue-50)" strokeWidth="2" strokeLinejoin="round"
+          d="M20 0Q19 -3 12 -3H5L-5 -16H-10L-5 -3L-13 -2L-16 -7H-20L-18 0L-20 7H-16L-13 2L-5 3L-10 16H-5L5 3H12Q19 3 20 0Z" />
+      </g>
+    </svg>
+  )
+}
 
 export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }) {
   const id = useId()
@@ -20,13 +58,9 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
           <Chip label={trip.duration} size="small" />
         </div>
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
-          <div><strong>{origin}</strong><span>{origin === 'GYE' ? 'Guayaquil' : 'Quito'}</span></div>
-          <span className="fare-route__line" aria-hidden="true">
-            <span key={origin + trip.code} className="fare-route__plane">
-              <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="m29 16-11-4V4l-2-2-2 2v8L3 16v2l11-2v9l-4 3v2l6-2 6 2v-2l-4-3v-9l11 2z" /></svg>
-            </span>
-          </span>
-          <div><strong>{trip.code}</strong><span>{trip.airport}</span></div>
+          <Airport code={origin} name={origin === 'GYE' ? 'Guayaquil' : 'Quito'} country={ecuador} />
+          <FlightArc key={origin + trip.code} />
+          <Airport code={trip.code} name={trip.airport} country={destinations[trip.code]} />
         </div>
         <div className="fare-flight-time" aria-live="polite">
           <p>{time?.connection ? 'Duración con escala' : 'Vuelo directo de referencia'}<strong>{time?.label || 'Por confirmar'}</strong></p>
