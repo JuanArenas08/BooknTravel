@@ -46,20 +46,20 @@ export default function Seguros() {
       <PageHero
         crumbs={[{ label: 'Seguros de viaje' }]}
         background={IMAGES.paris}
-        title="¡Tu tranquilidad también viaja contigo!"
-        lead="Disfruta de tu próximo destino con un seguro de viaje adaptado a tus necesidades. Te ayudamos a elegir la cobertura adecuada para que viajes con mayor tranquilidad y protección."
+        title="¿Cuánto cuesta tu seguro de viaje?"
+        lead="Calcula tu seguro Schengen según los días de viaje y el número de viajeros. Si vas a otro destino, te ayudamos a elegir la cobertura."
         aside={<InsuranceCalculator key={initialDays} initialDays={initialDays} onQuote={quote} />}
       />
 
       <section className="section" aria-labelledby="cob-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="cob-title">Coberturas posibles según el plan</h2>
+            <h2 id="cob-title">Qué puede cubrir tu póliza</h2>
             <p>Trabajamos con diferentes proveedores. Los límites y exclusiones dependen del plan que elijas, y puedes contratar el seguro aunque no compres un paquete ni una asesoría.</p>
           </div>
           <div className="cov2">
             <figure className="cov2__photo">
-              <SmartImage src={smaller(IMAGES.peopleFamilia, 900).src} alt={IMAGES.peopleFamilia.alt} className="cov2__img" loading="lazy" />
+              <SmartImage src={smaller(IMAGES.peoplePasaporte, 900).src} alt={IMAGES.peoplePasaporte.alt} className="cov2__img" loading="lazy" />
               <figcaption className="cov2__badge">
                 <Headset size={22} /> Asistencia a cualquier hora, según el plan
               </figcaption>

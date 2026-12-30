@@ -2,13 +2,12 @@ import { lazy } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
 import { ShieldCheck, Island, Buildings, Umbrella, FlagBanner, Desktop, Star, Bank, Van } from '../components/Icons/index.jsx'
-import PromoCountdown from '../components/PromoCountdown/PromoCountdown.jsx'
+import TravelShowcase from '../components/QuickQuote/TravelShowcase.jsx'
 import StarBorder from '../components/reactbits/StarBorder/StarBorder.jsx'
 import ServicesBento from '../components/ServicesBento/ServicesBento.jsx'
 import DestinationCards from '../components/DestinationCards/DestinationCards.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
-import QuickQuote from '../components/QuickQuote/QuickQuote.jsx'
 import SplitFlapText from '../components/reactbits/SplitFlapText/SplitFlapText.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import PeopleMosaic from '../components/PeopleMosaic/PeopleMosaic.jsx'
@@ -37,7 +36,7 @@ const LOOP_ITEMS = [
   { icon: Star, title: 'Visa Schengen', label: 'Visa Schengen', to: '/visas/schengen' },
   { icon: Bank, title: 'Visa Alemania', label: 'Visa Alemania', to: '/visas/alemania' },
   { icon: ShieldCheck, title: 'Seguro Schengen', label: 'Seguro Schengen', to: '/seguros' },
-  { icon: Van, title: 'Traslado al aeropuerto', label: 'Traslado al aeropuerto', to: '/paquetes' },
+  { icon: Van, title: 'Traslado al aeropuerto', label: 'Traslado al aeropuerto', to: '/#traslado' },
 ]
 export default function Home() {
   usePageMeta({
@@ -48,44 +47,11 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Hero con cotizador */}
-      <section className="hero2 on-blue" aria-labelledby="hero-title">
-        <SmartImage src={IMAGES.galapagosPlaya.src} alt="" className="hero2__bg smart-img--dark" fetchPriority="high" />
-        <div className="wrap hero2__inner">
-          <div className="hero2__copy">
-            <h1 id="hero-title">
-              Reserva, viaja, <span>vive.</span>
-            </h1>
-            <p className="hero2__lead">Visas, paquetes y seguros de viaje con una agencia de Guayaquil que te acompaña de principio a fin.</p>
-            <div className="hero2__board" aria-label="Próximos destinos">
-              <span className="hero2__board-label">Próximos destinos</span>
-              <SplitFlapText
-                words={['GALAPAGOS', 'PANAMA', 'PUNTA CANA']}
-                padTo={10}
-                charset="alpha"
-                fontSize={30}
-                tileColor="#1a2b40"
-                textColor="#ecba53"
-                tileRadius={5}
-                gap={4}
-                cycleDelay={3200}
-                flipsPerChar={6}
-                depth={0.4}
-                className="hero2__flap"
-              />
-            </div>
-          </div>
-          <div className="hero2__quote">
-            <PromoCountdown />
-            <QuickQuote />
-            <p className="hero2__fine">Cotizar no tiene costo. Un asesor confirma disponibilidad y precio final.</p>
-          </div>
-        </div>
-      </section>
+      <TravelShowcase />
 
       {/* Accesos rápidos a destinos y servicios */}
       <section className="loop-band" aria-label="Destinos y servicios que gestionamos">
-        <div className="wrap loop-band__heading">
+        <div className="sr-only">
           <h2>Explora nuestros destinos y servicios</h2>
         </div>
         <LogoLoop
@@ -125,12 +91,12 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 3. Destinos: Accordion Gallery */}
-      <section className="section" aria-labelledby="destinos-title">
+      {/* Comparación de tarifas */}
+      <section className="section home-fares" aria-labelledby="destinos-title">
         <div className="wrap">
           <div className="section-head section-head--center">
-            <h2 id="destinos-title">Elige tu próximo destino.</h2>
-            <p>4 días y 3 noches con vuelos, hotel y traslados. Saliendo de Guayaquil o Quito.</p>
+            <h2 id="destinos-title">Elige tu viaje de cuatro días.</h2>
+            <p>Cada paquete incluye vuelos desde Guayaquil o Quito, tres noches de hotel y traslados.</p>
           </div>
           <DestinationCards paquetes={PAQUETES} />
           <div className="cta-row cta-row--center">
@@ -144,32 +110,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3b. Personas viajando (fotos reales) */}
-      <section className="section section--slim" aria-labelledby="vivir-title">
+      {/* Servicios en mosaico */}
+      <section className="section section--tint" aria-labelledby="servicios-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="vivir-title">Viajar se siente así.</h2>
-            <p>Playas, ciudades y aventuras para vivir en pareja, con amigos o en familia.</p>
+            <h2 id="servicios-title">Visas, seguros y traslados.</h2>
           </div>
-          <PeopleMosaic />
+          <ServicesBento />
         </div>
       </section>
 
       <section className="night on-blue night--destinations" aria-labelledby="night-title">
         <div className="wrap night__inner">
-          <h2 id="night-title">Elige tu próximo destino.</h2>
-          <p className="night__lead">Compara fotos, duración y precio. Abre el paquete que te interese para conocer qué incluye.</p>
+          <div className="night__header">
+            <div>
+              <h2 id="night-title">¿Qué harás al aterrizar?</h2>
+              <p className="night__lead">Explora una parada de cada itinerario.</p>
+            </div>
+            <div className="hero2__board" aria-label="Próximos destinos">
+              <span className="hero2__board-label">Próximos destinos</span>
+              <SplitFlapText
+                words={['GALAPAGOS', 'PANAMA', 'PUNTA CANA']}
+                padTo={10}
+                charset="alpha"
+                fontSize={30}
+                tileColor="#1a2b40"
+                textColor="#ecba53"
+                tileRadius={5}
+                gap={4}
+                cycleDelay={3200}
+                flipsPerChar={6}
+                depth={0.4}
+                className="hero2__flap"
+              />
+            </div>
+          </div>
           <Defer minHeight={540}><DestinationAccordion /></Defer>
         </div>
       </section>
 
-      {/* 5. Servicios en mosaico */}
-      <section className="section section--tint" aria-labelledby="servicios-title">
+      {/* Accesos fotográficos */}
+      <section className="section section--slim" aria-labelledby="vivir-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="servicios-title">Todo para tu viaje, en un solo lugar.</h2>
+            <h2 id="vivir-title">Reserva, viaja, vive.</h2>
+            <p>Del Caribe a las islas de Ecuador, en pareja, con amigos o en familia.</p>
           </div>
-          <ServicesBento />
+          <PeopleMosaic />
         </div>
       </section>
 

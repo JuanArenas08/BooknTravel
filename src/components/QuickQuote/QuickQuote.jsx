@@ -25,7 +25,7 @@ const TABS = [
 
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1)
 
-export default function QuickQuote() {
+export default function QuickQuote({ trip, onTripChange, journey, setJourney }) {
   const uid = useId()
   const reduce = useReducedMotion()
   const [tab, setTab] = useState('paquetes')
@@ -85,7 +85,8 @@ export default function QuickQuote() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -28 * dir }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            {tab === 'paquetes' && <PaquetesTab uid={uid} />}
+            {tab === 'paquetes' && <PaquetesTab uid={uid} trip={trip} onTripChange={onTripChange}
+              journey={journey} setJourney={setJourney} />}
             {tab === 'visas' && <VisasTab uid={uid} />}
             {tab === 'seguros' && <SegurosTab uid={uid} />}
           </motion.div>
@@ -146,7 +147,7 @@ function Swap({ k, children, className }) {
   )
 }
 
-function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to, toLabel, blocked }) {
+function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to, toLabel, blocked, journey }) {
   return (
     <div className="qq__result">
       <div className="qq__price">
@@ -186,7 +187,7 @@ function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to,
         >
           <WhatsAppIcon /> Cotizar por WhatsApp
         </a>
-        <Link className="qq__more" to={to}>
+        <Link className="qq__more" to={to} state={journey ? { journey } : undefined}>
           {toLabel} <ChevronRight size={18} aria-hidden="true" />
         </Link>
       </div>
@@ -194,13 +195,12 @@ function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to,
   )
 }
 
-function PaquetesTab({ uid }) {
-  const [slug, setSlug] = useState(PAQUETES[0].slug)
-  const [city, setCity] = useState('Guayaquil')
-  const [date, setDate] = useState('')
+function PaquetesTab({ uid, trip: p, onTripChange, journey, setJourney }) {
+  const { city, date, people } = journey
+  const update = patch => setJourney(prev => ({ ...prev, ...patch }))
   const [touched, setTouched] = useState(false)
-  const [people, setPeople] = useState('2')
-  const p = PAQUETES.find((x) => x.slug === slug)
+  const estimate = p.price * Number(people)
+  const group = people === '1' ? '1 viajero' : people + ' viajeros'
   const complete = /^\d{2}\/\d{2}\/\d{4}$/.test(date) || /^\d{4}-/.test(date) || date.startsWith('invalid:')
   const dateError = date && (complete || touched) ? dateProblem(date) : null
   const msg = `¡Hola, Book&Travel! Quiero cotizar ${p.name}: salida desde ${city}${date && !dateError ? `, fecha tentativa ${formatDate(date)}` : ''}, ${people} ${people === '1' ? 'viajero' : 'viajeros'}.`
@@ -208,7 +208,7 @@ function PaquetesTab({ uid }) {
     <>
       <div className="qq__grid qq__grid--4">
         <Field id={`${uid}-dest`} label="Destino">
-          <select id={`${uid}-dest`} value={slug} onChange={(e) => setSlug(e.target.value)}>
+          <select id={`${uid}-dest`} value={p.slug} onChange={(e) => onTripChange(e.target.value)}>
             {PAQUETES.map((x) => (
               <option key={x.slug} value={x.slug}>
                 {x.name}
@@ -217,7 +217,7 @@ function PaquetesTab({ uid }) {
           </select>
         </Field>
         <Field id={`${uid}-city`} label="Salida desde">
-          <select id={`${uid}-city`} value={city} onChange={(e) => setCity(e.target.value)}>
+          <select id={`${uid}-city`} value={city} onChange={(e) => update({ city: e.target.value })}>
             <option>Guayaquil</option>
             <option>Quito</option>
           </select>
@@ -229,11 +229,11 @@ function PaquetesTab({ uid }) {
           error={dateError}
           min={isoToday()}
           max={isoMax()}
-          onChange={setDate}
+          onChange={date => update({ date })}
           onBlur={() => setTouched(true)}
         />
         <Field id={`${uid}-ppl`} label="Viajeros">
-          <select id={`${uid}-ppl`} value={people} onChange={(e) => setPeople(e.target.value)}>
+          <select id={`${uid}-ppl`} value={people} onChange={(e) => update({ people: e.target.value })}>
             {range(9).map((n) => (
               <option key={n}>{n}</option>
             ))}
@@ -241,13 +241,14 @@ function PaquetesTab({ uid }) {
         </Field>
       </div>
       <Result
-        label="desde, por persona"
-        value={p.price}
-        srValue={`Desde ${p.price} dólares por persona`}
-        note={`${p.place} · ${p.duration}`}
-        noteKey={p.slug}
+        label={`Estimado para ${group} desde`}
+        value={estimate}
+        srValue={`Desde ${estimate} dólares para ${group}`}
+        note={`${p.duration} · ${city} a ${p.airport}`}
+        noteKey={p.slug + city}
         wa={msg}
-        blocked={Boolean(dateError)}
+        journey={journey}
+        blocked={Boolean(date && dateProblem(date))}
         to={`/paquetes/${p.slug}`}
         toLabel="Ver el paquete"
       />
@@ -293,7 +294,7 @@ function VisasTab({ uid }) {
         </div>
       </div>
       <Result
-        label="honorarios por solicitante"
+        label="Honorarios por solicitante"
         value={fee}
         srValue={`Honorarios ${fee} dólares`}
         badge={student ? '−50% estudiante' : null}
@@ -331,7 +332,7 @@ function SegurosTab({ uid }) {
         </Field>
       </div>
       <Result
-        label="estimado seguro Schengen"
+        label="Estimado seguro Schengen"
         value={total}
         decimals={2}
         srValue={`Estimado ${formatUSD(total)}`}

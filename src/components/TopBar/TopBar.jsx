@@ -11,6 +11,7 @@ export default function TopBar() {
         <p className="topbar__hours">
           <Clock size={16} aria-hidden="true" /> Lun a vie 09:00 a 17:30 <span aria-hidden="true">|</span> Sáb 09:00 a 13:00
         </p>
+        <span className="topbar__agency">Agencia de viajes en Guayaquil</span>
         <ul className="topbar__links">
           <li>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">

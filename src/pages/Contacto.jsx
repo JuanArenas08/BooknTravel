@@ -18,8 +18,8 @@ export default function Contacto() {
       <PageHero
         crumbs={[{ label: 'Contacto' }]}
         background={IMAGES.peopleAeropuerto}
-        title="Hablemos de tu viaje"
-        lead="Escríbenos por WhatsApp para planear tu viaje o consultar sobre tu visa. También te atendemos en nuestra oficina en el centro de Guayaquil."
+        title="Habla con un asesor de viajes."
+        lead="Cotiza tu viaje o consulta los requisitos de tu visa por WhatsApp. También puedes visitarnos en el centro de Guayaquil."
       >
         <Button href={whatsappLink()} variant="primary" icon={<WhatsAppIcon />}>
           Escríbenos por WhatsApp

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getConsent, setConsent } from '../../lib/consent.js'
+import { CONFIG } from '../../data/site.js'
 import './CookieBanner.css'
 
 /**
@@ -8,7 +9,7 @@ import './CookieBanner.css'
  * oscuros) y la analítica queda apagada hasta que se acepta.
  */
 export default function CookieBanner() {
-  const [open, setOpen] = useState(() => !getConsent())
+  const [open, setOpen] = useState(() => Boolean(CONFIG.analyticsId) && !getConsent())
   const first = useRef(null)
 
   useEffect(() => {

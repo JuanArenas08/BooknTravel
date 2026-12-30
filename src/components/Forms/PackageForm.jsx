@@ -14,13 +14,13 @@ import './Forms.css'
 
 // Cotización de paquete en 3 pasos con el Stepper de React Bits (§6.4, lámina 09).
 // Cada paso se valida antes de avanzar; el último envía la solicitud.
-export default function PackageForm({ paquete, preferredOrigin = '', onOriginChange }) {
+export default function PackageForm({ paquete, preferredOrigin = '', onOriginChange, initialDate = '', initialTravelers = 2 }) {
   const hasResorts = Boolean(paquete.resorts)
   const root = useRef(null)
   const [step, setStep] = useState(1)
   const form = useRequestForm({
     service: `paquete:${paquete.slug}`,
-    initial: { name: '', phone: '', city: preferredOrigin, date: '', adults: 2, kids: 0, kidsAges: '', extras: [], resort: '', notes: '' },
+    initial: { name: '', phone: '', city: preferredOrigin, date: initialDate, adults: initialTravelers, kids: 0, kidsAges: '', extras: [], resort: '', notes: '' },
     validate: (v) => ({
       name: isBlank(v.name) && 'Escribe tu nombre.',
       phone: phoneProblem(v.phone),
@@ -88,7 +88,7 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
             </div>
             <div className="span-2">
               <span className="field__label" style={{ display: 'block', marginBottom: '0.4rem' }}>
-                Viajeros
+                Confirma cuántos adultos y niños viajan
               </span>
               <TravelerCounter adults={values.adults} kids={values.kids} onAdults={(n) => set('adults', n)} onKids={(n) => set('kids', n)} error={errors.adults} />
             </div>

@@ -13,7 +13,7 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: 'Tortugas gigantes, playas de arena blanca y guía naturalista.',
     hero: IMAGES.galapagosTortuga,
-    gallery: [IMAGES.galapagosTortuga, IMAGES.peopleGalapagos, IMAGES.galapagosPlaya],
+    gallery: [IMAGES.galapagosTortuga, IMAGES.galapagosPlaya, IMAGES.actBahia],
     // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
     highlights: ['Vuelos', 'Comidas completas', 'Guía naturalista'],
     people: IMAGES.peopleGalapagos,
@@ -66,7 +66,7 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: 'Ciudad, Canal y compras en cuatro días.',
     hero: IMAGES.panama,
-    gallery: [IMAGES.panama, IMAGES.peoplePanama, IMAGES.panamaPuerto, IMAGES.cascoViejo, IMAGES.sanBlas],
+    gallery: [IMAGES.panama, IMAGES.panamaPuerto, IMAGES.cascoViejo, IMAGES.sanBlas],
     moments: [
       { img: IMAGES.panama, title: 'City Tour panorámico', text: 'La ciudad moderna frente al Pacífico.' },
       { img: IMAGES.panamaPuerto, title: 'Canal de Panamá', text: 'Visita incluida; la entrada se paga aparte.' },
@@ -116,7 +116,7 @@ export const PAQUETES = [
     duration: '4 días / 3 noches',
     tagline: 'Playa y tres noches en un resort todo incluido.',
     hero: IMAGES.puntaCana,
-    gallery: [IMAGES.puntaCana, IMAGES.peoplePuntaCana, IMAGES.puntaCana2, IMAGES.puntaCana3],
+    gallery: [IMAGES.puntaCana, IMAGES.puntaCana2, IMAGES.puntaCana3],
     moments: [
       { img: IMAGES.puntaCana, title: 'Playas del Caribe', text: 'Agua turquesa y arena blanca.' },
       { img: IMAGES.puntaCana2, title: 'Resort todo incluido', text: 'Comidas, bebidas y piscinas según plan.' },
