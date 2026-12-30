@@ -7,6 +7,7 @@ import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
+import useTimedSlides from '../hooks/useTimedSlides.js'
 import SlideControls from '../components/ui/SlideControls.jsx'
 import TripFareSummary from '../components/ui/TripFareSummary.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
@@ -19,11 +20,30 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import NotFound from './NotFound.jsx'
 import './pages.css'
 
+function PackageGallery({ trip }) {
+  const { index, change, duration } = useTimedSlides(trip.gallery.length)
+  return (
+    <div className="pkg-gallery on-blue">
+      {trip.gallery.map((photo, i) => (
+        <SmartImage key={photo.src} src={photo.src} alt={photo.alt}
+          aria-hidden={index !== i} fetchPriority={i === 0 ? 'high' : 'low'}
+          className={`pkg-gallery__photo smart-img--dark${index === i ? ' is-current' : ''}`} />
+      ))}
+      <div className="pkg-gallery__copy">
+        <p>{trip.place}</p>
+        <h1 id="pkg-title">{trip.name}</h1>
+        <p>{trip.tagline}</p>
+        {trip.lead && <p>{trip.lead}</p>}
+      </div>
+      <SlideControls index={index} count={trip.gallery.length} label="Fotos del paquete" item="Foto" change={change} duration={duration} />
+    </div>
+  )
+}
+
 // Plantilla de detalle de paquete (§6, lámina 09).
 export default function PaqueteDetail() {
   const { slug } = useParams()
   const p = getPaquete(slug)
-  const [index, setIndex] = useState(0)
   const journey = useLocation().state?.journey
   const [origin, setOrigin] = useState(journey?.city === 'Quito' ? 'UIO' : 'GYE')
   const date = journey?.date && !dateProblem(journey.date) ? journey.date : ''
@@ -33,7 +53,6 @@ export default function PaqueteDetail() {
   })
   if (!p) return <NotFound />
 
-  const photos = p.gallery
   return (
     <>
       <section className="pkg-hero" aria-labelledby="pkg-title">
@@ -46,18 +65,7 @@ export default function PaqueteDetail() {
             </ol>
           </nav>
           <div className="pkg-hero__grid">
-            <div className="pkg-gallery on-blue">
-              <SmartImage key={photos[index].src} src={photos[index].src} alt={photos[index].alt}
-                className="pkg-gallery__photo smart-img--dark" fetchPriority="high" />
-              <div className="pkg-gallery__copy">
-                <p>{p.place}</p>
-                <h1 id="pkg-title">{p.name}</h1>
-                <p>{p.tagline}</p>
-                {p.lead && <p>{p.lead}</p>}
-              </div>
-              <SlideControls index={index} count={photos.length} label="Fotos del paquete" item="Foto"
-                change={step => setIndex(i => (i + step + photos.length) % photos.length)} />
-            </div>
+            <PackageGallery key={p.slug} trip={p} />
             <TripFareSummary trip={p} origin={origin} onOriginChange={setOrigin} />
           </div>
         </div>
@@ -115,7 +123,7 @@ export default function PaqueteDetail() {
               <p className="itinerary-section__label">{p.place} · {p.duration}</p>
               <h2 id="itin-title">Un viaje,<br />día a día.</h2>
               <p className="itinerary-section__note">Itinerario base. {p.itineraryNote}</p>
-              <SmartImage src={smaller(p.gallery[p.gallery.length - 1], 900).src} alt="" className="itinerary-section__photo" loading="lazy" />
+              <SmartImage src={p.itineraryPhoto.src} alt="" className="itinerary-section__photo" loading="lazy" />
             </div>
             <ol className="itinerary">
               {p.itinerary.map(([day, text], index) => (
@@ -204,7 +212,7 @@ export default function PaqueteDetail() {
       </section>
 
 
-      <PayInSteps withTransfer={false} photo={p.hero} />
+      <PayInSteps withTransfer={false} photo={p.paymentPhoto} />
 
       <section className="section" id="cotizar" aria-label="Cotizar paquete">
         <div className="wrap form-layout">

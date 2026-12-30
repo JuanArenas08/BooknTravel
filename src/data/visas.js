@@ -23,6 +23,7 @@ export const VISAS = [
   {
     slug: 'americana',
     image: IMAGES.nuevaYork,
+    serviceImage: IMAGES.puenteBrooklyn,
     code: 'USA',
     name: 'Visa americana B1/B2',
     short: 'Turismo y negocios de corta estancia, primera vez o renovación.',
@@ -46,7 +47,10 @@ export const VISAS = [
       'Preparación y simulación de entrevista',
       'Seguimiento',
     ],
-    excludes: ['Tasa consular (valor a confirmar con el asesor)', 'Fotografía'],
+    excludes: [
+      ['Tasa consular', 'Te confirmamos el valor vigente antes del pago.'],
+      ['Fotografía', 'El costo de la foto para la solicitud corre por tu cuenta.'],
+    ],
     askRenewal: true,
     insurance: false,
     faq: [
@@ -60,6 +64,7 @@ export const VISAS = [
   {
     slug: 'esta',
     image: IMAGES.miami,
+    serviceImage: IMAGES.florida,
     code: 'ESTA',
     name: 'ESTA',
     short: 'Autorización electrónica para viajar a EE. UU. sin visa, si tu pasaporte es elegible.',
@@ -80,7 +85,9 @@ export const VISAS = [
       'Seguimiento',
       'Entrega del resultado',
     ],
-    excludes: ['Tasa gubernamental (valor vigente a confirmar)'],
+    excludes: [
+      ['Tasa del Gobierno de EE. UU.', 'Se paga al presentar la solicitud ESTA. Te confirmamos el importe vigente.'],
+    ],
     askRenewal: false,
     insurance: false,
     faq: [
@@ -93,6 +100,7 @@ export const VISAS = [
   {
     slug: 'schengen',
     image: IMAGES.paris,
+    serviceImage: IMAGES.operaParis,
     code: 'EU',
     name: 'Visa Schengen',
     short: 'Corta estancia en países del espacio Schengen.',
@@ -118,14 +126,11 @@ export const VISAS = [
       'Orientación sobre el seguro de viaje',
     ],
     excludes: [
-      'Tasas consulares',
-      'Cargos de BLS por agendamiento o servicio, cuando correspondan',
-      'Fotografías',
-      'Seguro de viaje',
-      'Impresión',
-      'Traducciones y legalizaciones',
+      ['Tasas y citas', 'Tasas consulares y cargos de BLS por agendamiento o servicio, si corresponden.'],
+      ['Documentación', 'Fotografías, impresión, traducciones y legalizaciones que requiera tu expediente.'],
+      ['Seguro de viaje', 'La póliza Schengen se cotiza según los días de tu estancia.'],
     ],
-    note: 'Las reservas que elaboramos son auténticas y adecuadas a los requisitos; no implican compra de servicios salvo que los contrates.',
+    note: 'Las reservas para el expediente no suponen la compra de vuelos ni alojamiento. Solo se compran si los contratas.',
     askRenewal: false,
     insurance: true,
     faq: [
@@ -140,6 +145,7 @@ export const VISAS = [
   {
     slug: 'alemania',
     image: IMAGES.berlin,
+    serviceImage: IMAGES.munich,
     code: 'DE',
     name: 'Visa Alemania',
     short: 'Servicio Schengen específico para viajar a Alemania, incluidas visitas familiares.',
@@ -164,7 +170,11 @@ export const VISAS = [
       'Organización de la carpeta (sin impresión)',
       'Preparación, seguimiento y orientación de seguro',
     ],
-    excludes: ['Tasas consulares', 'Fotografías', 'Seguro de viaje', 'Impresión', 'Traducciones y legalizaciones'],
+    excludes: [
+      ['Tasas consulares', 'El consulado fija el importe que debes pagar por tu solicitud.'],
+      ['Documentación', 'Fotografías, impresión, traducciones y legalizaciones que requiera tu expediente.'],
+      ['Seguro de viaje', 'La póliza Schengen se cotiza según los días de tu estancia.'],
+    ],
     special: {
       title: '¿Visitas a familiares o amigos?',
       text: 'Te orientamos con la carta de invitación y con la declaración formal de compromiso (Verpflichtungserklärung) que tu anfitrión puede gestionar en Alemania, cuando corresponda.',
@@ -195,7 +205,11 @@ export const VISAS = [
       { label: 'Plazos', value: 'Variables' },
     ],
     includes: ['Evaluación', 'Formularios', 'Documentación', 'Reservas e itinerario', 'Carpeta digital', 'Asistencia de tasas', 'Cita biométrica', 'Orientación de envío de pasaporte', 'Seguimiento'],
-    excludes: ['Tasas de visa y biometría', 'Cargos VFS', 'Traducciones', 'Impresión', 'Seguro'],
+    excludes: [
+      ['Tasas y citas', 'Tasas de visa y biometría, y cargos VFS.'],
+      ['Documentación', 'Traducciones e impresión.'],
+      ['Seguro de viaje', 'La póliza se cotiza por separado.'],
+    ],
     askRenewal: false,
     insurance: true,
     faq: [],

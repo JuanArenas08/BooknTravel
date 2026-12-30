@@ -1,6 +1,8 @@
 .section-nav {
   position: fixed;
-  left: max(16px, calc((100vw - var(--wrap)) / 2 - 190px));
+  right: calc((100% + var(--wrap)) / 2 + 2.75rem);
+  width: max-content;
+  max-width: calc((100% - var(--wrap)) / 2 - 3.5rem);
   top: 50%;
   z-index: 20;
   translate: -12px -50%;
@@ -14,6 +16,12 @@
   opacity: 1;
   translate: 0 -50%;
   pointer-events: auto;
+}
+.section-nav .line-sidebar__item::before { inset-inline: -10px; }
+@media (min-width: 1500px) and (max-width: 1639px) {
+  .section-nav .line-sidebar { padding-left: 12px; }
+  .section-nav .line-sidebar__marker, .section-nav .line-sidebar__item::after { left: -14px; width: 9px; }
+  .section-nav .line-sidebar__label { font-size: .875rem; }
 }
 @media (max-width: 1499px) {
   .section-nav {

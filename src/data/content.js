@@ -158,14 +158,14 @@ export const COOKIES = [
   ['Qué guardamos sin pedirte permiso', 'Solo lo necesario para que la web funcione: tu elección sobre cookies (en el almacenamiento de tu navegador) y un contador temporal que evita envíos repetidos de formularios. También guardamos en esta pestaña si ya viste la animación de bienvenida. No sirve para identificarte.'],
   ['Analítica (opcional)', 'Si la agencia activa la medición de visitas, solo se carga después de que pulses «Aceptar analítica». Sirve para saber qué páginas se visitan y mejorar la web. Si eliges «Solo necesarias», no se carga.'],
   ['Publicidad', 'Esta web no usa cookies publicitarias ni de seguimiento entre sitios.'],
-  ['Contenido de terceros', 'Las fotos de destinos usan Unsplash con respaldo local. El mapa integrado se carga desde Google Maps cuando aparece en pantalla. Los enlaces de WhatsApp, Google Maps y redes sociales abren esos servicios, que tienen sus propias políticas.'],
+  ['Contenido de terceros', 'Las fotos de destinos se alojan en el sitio o se cargan desde Unsplash con respaldo local. El mapa integrado se carga desde Google Maps cuando aparece en pantalla. Los enlaces de WhatsApp, Google Maps y redes sociales abren esos servicios, que tienen sus propias políticas.'],
   ['Cambiar tu elección', 'Puedes cambiarla en cualquier momento con el enlace «Configurar cookies» del pie de página.'],
 ]
 
 // Licencias de fuentes, imágenes y código de terceros.
 export const LICENCIAS = [
   ['Fuentes', 'Inter y Manrope, con licencia SIL Open Font License 1.1, servidas desde la propia web mediante Fontsource.'],
-  ['Fotografías', 'Fotos de destinos y actividades de Unsplash, con la licencia de Unsplash (uso gratuito, comercial y no comercial). Se reemplazarán por fotos propias de la agencia cuando estén disponibles.'],
+  ['Fotografías', 'Fotos de destinos y actividades de Unsplash y Pexels según sus respectivas licencias. Se reemplazarán por fotos propias de la agencia cuando estén disponibles.'],
   ['Ilustraciones e iconos', 'Los dibujos de Book&Travel se complementan con banderas de flag-icons (MIT, Lipis y colaboradores). Los logotipos de WhatsApp, Instagram, Facebook y TikTok pertenecen a sus dueños y solo enlazan a sus servicios.'],
   ['Componentes', 'React, React Router, Motion, MUI, React Bits y React DayPicker, con licencia MIT. Animate UI, con licencia MIT con Commons Clause (uso dentro de sitios web).'],
 ]

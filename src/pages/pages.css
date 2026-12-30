@@ -375,6 +375,8 @@
   z-index: -2;
   inset: 0;
 }
+.pkg-gallery__photo { opacity: 0; }
+.pkg-gallery__photo.is-current { opacity: 1; }
 .pkg-gallery::after {
   content: '';
   z-index: -1;
@@ -389,7 +391,8 @@
 .pkg-gallery__copy p { max-width: 46ch; line-height: 1.5; }
 .pkg-gallery__copy p:first-child { color: #fff; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
-  .pkg-gallery__photo img { animation: panorama-in 1s var(--ease); }
+  .pkg-gallery__photo { transition: opacity .65s ease; }
+  .pkg-gallery__photo.is-current img { animation: panorama-in 10s ease-out; }
 }
 
 /* Lo que vivirás */
