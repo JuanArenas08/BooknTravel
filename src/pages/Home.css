@@ -1,60 +1,3 @@
-.hero2__board {
-  display: grid;
-  gap: 0.6rem;
-}
-.hero2__board-label {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #b9c8da;
-}
-.hero2__flap.split-flap-text {
-  font-family: var(--font);
-  font-weight: 600;
-  max-width: 100%;
-}
-@media (max-width: 480px) {
-  .hero2__flap.split-flap-text {
-    --split-flap-font-size: 22px !important;
-    --split-flap-gap: 3px !important;
-  }
-}
-/* ---------- 2. Confianza ---------- */
-.trust2 {
-  border-bottom: 1px solid var(--line);
-}
-.trust2__list {
-  list-style: none;
-  margin: 0 auto;
-  padding: 1.35rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.9rem 2rem;
-}
-.trust2__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1.25rem 2rem;
-  padding-block: 2rem;
-}
-.trust2__list li {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-.trust2__list strong {
-  display: block;
-  color: var(--blue);
-  font-weight: 600;
-  font-size: 1.02rem;
-  line-height: 1.3;
-}
-.trust2__list li span span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
 /* ---------- 6. FAQ ---------- */
 .faq2 {
   display: grid;
@@ -246,18 +189,8 @@
 .night--destinations #night-title { color: #fff; font-size: clamp(2.25rem,4vw,3.75rem); line-height: 1.1; letter-spacing: -.04em; text-align: left; }
 .night--destinations .night__lead { text-align: left; margin-inline: 0; max-width: 48rem; font-size: 1.0625rem; }
 
-.night__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.75rem;
-  flex-wrap: wrap;
-}
 .home-fares { padding-top: clamp(2.5rem, 6vw, 5rem); }
 @media (max-width: 600px) {
-  .trust2__list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem .75rem; }
-  .trust2__list li { flex-direction: column; text-align: center; gap: .5rem; }
-  .trust2__list li span span { font-size: .8125rem; margin-top: .25rem; }
   .faq-help { grid-template-columns: minmax(0,1fr); }
   .faq-help__img.smart-img { width: 100%; height: 160px; }
 }

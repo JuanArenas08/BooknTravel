@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { AirplaneTilt, ArrowRight, CaretLeft, CaretRight, Clock } from '../Icons/index.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
-import { smaller } from '../../data/images.js'
+import { IMAGES, smaller } from '../../data/images.js'
 import './DestinationCards.css'
+
+const covers = { GPS: IMAGES.galapagosTortuga, PTY: IMAGES.cascoViejo, PUJ: IMAGES.puntaCana2 }
 
 /**
  * Tarjetas de destino de gran formato: foto vertical y talón de pase de abordar.
@@ -28,7 +30,7 @@ export default function DestinationCards({ paquetes }) {
             transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             <Link to={`/paquetes/${p.slug}`} className="dc__card" aria-label={`${p.name}, ${p.duration}, desde ${p.price} dólares por persona`}>
-              <SmartImage src={smaller(p.hero, 1000).src} alt="" className="dc__photo" loading="lazy" />
+              <SmartImage src={smaller(covers[p.code] ?? p.hero, 1000).src} alt="" className="dc__photo" loading="lazy" />
               <span className="dc__chip">
                 <Clock size={16} weight="bold" aria-hidden="true" /> {p.duration}
               </span>

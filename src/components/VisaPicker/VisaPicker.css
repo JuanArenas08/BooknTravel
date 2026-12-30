@@ -3,14 +3,54 @@
 .visa-choice .tilted-card__front { position: relative; }
 .visa-choice .tilted-card__body { height: auto; }
 .visa-choice .visa-offering__body { padding-bottom: 0; }
-.visa-choice__link { display: block; width: 100%; margin-top: auto; padding: 1.75rem clamp(1.5rem,3vw,2.5rem) calc(clamp(1.5rem,3vw,2.5rem) + .5rem); font-size: 1.0625rem; font-weight: 650; text-underline-offset: .35rem; }
-.visa-choice__back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.25rem; padding: 2rem; text-align: center; background: var(--blue-900); color: #fff; }
-.visa-choice__back > .flag { max-width: 70%; height: auto; border-radius: 8px; }
+.visa-choice__back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem; padding: 1rem; text-align: center; background: var(--blue-900); color: #fff; }
+.visa-choice__back > .flag { max-width: 56%; height: auto; max-height: 42%; border-radius: 8px; }
 .visa-choice .visa-choice__back h3 { font: 600 clamp(1.75rem,3vw,2.5rem)/1.1 var(--display-font); color: #fff; }
 .visa-choice__back p { color: #d8e2ed; font-size: 1rem; }
 .visa-choice__back > span { font-size: .8rem; color: #b9cadc; margin-top: 1rem; }
 .visa-choice.is-open { background: var(--blue-900); }
-.visa-choice.is-open .visa-choice__link { color: var(--yellow); }
 .visa-choice .tilted-card:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
 .visa-choice.is-open .tilted-card:focus-visible { outline-color: var(--yellow); }
-.visa-choice__link:focus-visible { outline-offset: -4px; }
+
+.visa-choice__offer {
+  margin-top: auto;
+  padding: 1.5rem clamp(1.5rem,3vw,2.5rem) 2rem;
+}
+.visa-offering__fees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+}
+.visa-offering__fees > div + div {
+  border-left: 1px solid var(--line-strong);
+  padding-left: clamp(.75rem, 2vw, 2rem);
+}
+.visa-offering__fees dt { font-size: .9375rem; font-weight: 550; }
+.visa-offering__fees dd {
+  font: 750 clamp(2.75rem, 4.2vw, 3.75rem)/1.12 var(--display-font);
+  letter-spacing: -.055em;
+  margin: .25rem 0 0;
+  color: var(--blue-900);
+}
+.visa-offering__fees div:last-child dd { color: #006b64; }
+.visa-choice__offer p { margin: 1rem 0 1.25rem; font-size: .875rem; color: var(--muted); }
+.visa-choice.is-open :is(.visa-choice__offer p, dt, dd) { color: white; }
+.visa-choice.is-open .visa-offering__fees div:last-child dd { color: var(--yellow); }
+.visa-choice__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  width: 100%;
+  min-height: 60px;
+  background: var(--yellow);
+  color: var(--blue-900);
+  font: 700 1.125rem var(--font);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.visa-choice__link:hover { background: var(--yellow-600); }
+.visa-choice__link:focus-visible { outline: 3px solid var(--blue-900); outline-offset: -6px; }

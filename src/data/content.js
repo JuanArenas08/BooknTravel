@@ -166,6 +166,6 @@ export const COOKIES = [
 export const LICENCIAS = [
   ['Fuentes', 'Inter y Manrope, con licencia SIL Open Font License 1.1, servidas desde la propia web mediante Fontsource.'],
   ['Fotografías', 'Fotos de destinos y actividades de Unsplash, con la licencia de Unsplash (uso gratuito, comercial y no comercial). Se reemplazarán por fotos propias de la agencia cuando estén disponibles.'],
-  ['Ilustraciones e iconos', 'Iconos, banderas e ilustraciones dibujados para Book&Travel. Los logotipos de WhatsApp, Instagram, Facebook y TikTok pertenecen a sus dueños y solo enlazan a sus servicios.'],
+  ['Ilustraciones e iconos', 'Los dibujos de Book&Travel se complementan con banderas de flag-icons (MIT, Lipis y colaboradores). Los logotipos de WhatsApp, Instagram, Facebook y TikTok pertenecen a sus dueños y solo enlazan a sus servicios.'],
   ['Componentes', 'React, React Router, Motion, MUI, React Bits y React DayPicker, con licencia MIT. Animate UI, con licencia MIT con Commons Clause (uso dentro de sitios web).'],
 ]

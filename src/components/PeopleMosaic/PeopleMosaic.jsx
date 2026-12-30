@@ -6,9 +6,9 @@ import './PeopleMosaic.css'
 
 // Fotos reales de viajeros (Unsplash). Cada foto lleva al viaje que representa.
 const TILES = [
-  { img: IMAGES.puntaCana3, to: '/paquetes/punta-cana', label: 'Playas del Caribe', size: 'big' },
-  { img: IMAGES.galapagosPlaya, to: '/paquetes/galapagos-elemental', label: 'Galápagos' },
-  { img: IMAGES.panama, to: '/paquetes/panama-ciudad-compras', label: 'Compras en Panamá' },
+  { img: IMAGES.peopleCabalgata, to: '/paquetes/punta-cana', label: 'Playas del Caribe', size: 'big' },
+  { img: IMAGES.paris, to: '/seguros', label: 'Seguro Schengen' },
+  { img: IMAGES.sanBlas, to: '/paquetes/panama-ciudad-compras#ext', label: 'San Blas, Panamá' },
   { img: IMAGES.peopleAeropuerto, to: '/visas', label: 'Requisitos para tu visa', size: 'wide' },
 ]
 
