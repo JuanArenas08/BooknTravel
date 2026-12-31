@@ -42,7 +42,7 @@ export default function Paquetes() {
         </div>
       </section>
 
-      <PayInSteps />
+      <PayInSteps photo={IMAGES.catalogoReserva} />
     </>
   )
 }

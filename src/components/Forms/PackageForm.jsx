@@ -81,7 +81,7 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
               <DateField label="Fecha tentativa de salida" name="date" value={values.date} error={errors.date} min={isoToday()} max={isoMax()} onChange={(v) => set('date', v)} />
             </div>
             <div className="span-2">
-              <CityPicker value={values.city} error={errors.city} onChange={v => { set('city', v); onOriginChange?.(v) }} />
+              <CityPicker photos={paquete.cityPhotos} value={values.city} error={errors.city} onChange={v => { set('city', v); onOriginChange?.(v) }} />
               <p className="field__hint city__note" aria-live="polite">
                 {values.city === 'UIO' ? 'El traslado desde casa aplica solo para salidas y retornos por Guayaquil.' : ' '}
               </p>

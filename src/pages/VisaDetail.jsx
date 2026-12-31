@@ -1,6 +1,7 @@
+import { useState } from 'react'
+import { estimateTotal, formatUSD } from '../components/Calculator/InsuranceCalculator.jsx'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronRight } from '../components/Icons/index.jsx'
-import { ArrowRight } from '../components/Icons/index.jsx'
+import { ChevronRight, ArrowRight } from '../components/Icons/index.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
@@ -18,6 +19,37 @@ import './visa-detail.css'
 import { VisaFee, VisaFacts, VisaServices, VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
 
 const PLACE = { americana: 'Estados Unidos', esta: 'Estados Unidos', schengen: 'Espacio Schengen', alemania: 'Alemania' }
+
+function SchengenQuote() {
+  const [days, setDays] = useState(15)
+  return (
+    <section className="section section--slim" id="seguro" aria-labelledby="seguro-title">
+      <div className="wrap">
+        <div className="vd-ins">
+          <div className="vd-ins__copy">
+            <h2 id="seguro-title">Seguro para tu visa Schengen</h2>
+            <p>Desde <strong>{formatUSD(SEGURO.dailyRate)}</strong> por día y persona</p>
+            <p>Incluye el certificado obligatorio para tu visa, asistencia médica con una cobertura mínima de 30.000 € y repatriación durante tu estancia.</p>
+          </div>
+          <div className="vd-ins__estimate">
+            <p id="duration-label">¿Cuántos días vas a viajar?</p>
+            <div role="group" aria-labelledby="duration-label">
+              {[7, 15, 30].map(value => (
+                <button key={value} type="button" aria-pressed={days === value} onClick={() => setDays(value)}>{value} días</button>
+              ))}
+            </div>
+            <p aria-live="polite" aria-atomic="true">
+              <strong>{formatUSD(estimateTotal(days, 1))}</strong>
+              <span>Estimado por persona<br />para {days} días de viaje</span>
+            </p>
+            <Button to={'/seguros?dias=' + days} iconEnd={<ArrowRight />}>Cotizar mi seguro</Button>
+            <small>Puedes ajustar los días y viajeros al cotizar.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 // Plantilla común de detalle de visa (§5.8, lámina 08).
 export default function VisaDetail() {
@@ -84,7 +116,7 @@ export default function VisaDetail() {
         <section className="section" aria-labelledby="special-title">
           <div className="wrap vd-family">
             <div className="vd-family__visual">
-              <SmartImage src={IMAGES.berlin.src} alt={IMAGES.berlin.alt} className="visa-family-photo" loading="lazy" />
+              <SmartImage src={IMAGES.berlinCentro.src} alt={IMAGES.berlinCentro.alt} className="visa-family-photo" loading="lazy" />
             </div>
             <div>
               <h2 id="special-title">{visa.special.title}</h2>
@@ -104,32 +136,7 @@ export default function VisaDetail() {
         </section>
       )}
 
-      {/* Seguro Schengen */}
-      {visa.insurance && (
-        <section className="section section--slim" aria-labelledby="seguro-title">
-          <div className="wrap">
-            <div className="vd-ins on-blue">
-              <div className="vd-ins__copy">
-                <h2 id="seguro-title">¿Necesitas el seguro Schengen?</h2>
-                <p>Es obligatorio para tu solicitud. Te lo cotizamos.</p>
-              </div>
-              <ul className="vd-ins__stats">
-                <li>
-                  <strong className="tabular">EUR 30.000</strong>
-                  <span>cobertura médica mínima</span>
-                </li>
-                <li>
-                  <strong className="tabular">${SEGURO.dailyRate.toFixed(2)}</strong>
-                  <span>por día y persona</span>
-                </li>
-              </ul>
-              <Button to="/seguros" variant="primary" iconEnd={<ArrowRight />}>
-                Cotiza tu seguro
-              </Button>
-            </div>
-          </div>
-        </section>
-      )}
+      {visa.insurance && <SchengenQuote />}
 
       <VisaProcess visa={visa} />
 
