@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import wordmark from '../../assets/logo-on-blue.png'
+import wordmark from '../../assets/logo-on-blue.png?inline'
 import './Arrival.css'
 
 const key = 'booktravel:arrival'
@@ -25,7 +25,7 @@ export default function Arrival() {
       // La navegación interna tampoco vuelve a montar este componente.
     }
     const dismiss = () => setVisible(false)
-    const timeout = window.setTimeout(dismiss, 1400)
+    const timeout = window.setTimeout(dismiss, 600)
     const events = ['keydown', 'wheel', 'pagehide']
     events.forEach(name => window.addEventListener(name, dismiss))
     return () => {

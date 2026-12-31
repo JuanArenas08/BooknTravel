@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Plane } from '../Icons/index.jsx'
-import { smaller, useImageFallback } from '../../data/images.js'
+import useTimedSlides from '../../hooks/useTimedSlides.js'
+import SmartImage from '../ui/SmartImage.jsx'
+import CountryFlag from '../ui/CountryFlag.jsx'
 import './BoardingPass.css'
 
 /**
@@ -10,25 +12,29 @@ import './BoardingPass.css'
  */
 export default function BoardingPass({ paquete, variant = 'card', headingLevel = 3 }) {
   const H = `h${headingLevel}`
-  const img = smaller(paquete.hero, 900)
+  const { index } = useTimedSlides(paquete.catalog.length, variant !== 'card')
   return (
     <article className={`pass pass--${variant}`}>
       {variant === 'card' && (
         <div className="pass__photo">
-          <img src={img.src} alt={img.alt} loading="lazy" width="900" height="600" onError={useImageFallback} />
+          {paquete.catalog.map((photo, i) => (
+            <SmartImage key={photo.src} src={photo.src} alt={photo.alt}
+              className={i === index ? 'is-current' : ''} aria-hidden={i !== index}
+              loading="lazy" fetchPriority={i === 0 ? 'auto' : 'low'} />
+          ))}
         </div>
       )}
       <div className="pass__body">
         <div className="pass__route" aria-label={`Salida desde Guayaquil o Quito hacia ${paquete.place}`}>
           <div>
-            <span className="pass__code">GYE</span>
+            <span className="pass__code"><CountryFlag code="ec" width={28} />GYE</span>
             <span className="pass__or">/ UIO</span>
           </div>
           <span className="pass__line" aria-hidden="true">
             <Plane size={18} />
           </span>
           <div className="pass__to">
-            <span className="pass__code">{paquete.code}</span>
+            <span className="pass__code">{paquete.code}<CountryFlag code={paquete.flag} width={28} /></span>
             <span className="pass__or">{paquete.airport}</span>
           </div>
         </div>

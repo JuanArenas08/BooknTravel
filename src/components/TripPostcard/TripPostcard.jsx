@@ -1,5 +1,5 @@
-import { useId, useState } from 'react'
-import Skeleton from '@mui/material/Skeleton'
+import { useId } from 'react'
+import SmartImage from '../ui/SmartImage.jsx'
 import './TripPostcard.css'
 
 function Postmark({ code, destination }) {
@@ -21,32 +21,18 @@ function Postmark({ code, destination }) {
 }
 
 export default function TripPostcard({ photo, place, code, duration }) {
-  const [local, setLocal] = useState(false)
-  const [status, setStatus] = useState('loading')
   const thumbnail = width =>
     `https://thumb.wikimedia.org/wikipedia/commons/thumb/${photo.file}/${width}px-${photo.file.split('/').pop()}`
-  const src = local ? `${import.meta.env.BASE_URL}photos/${photo.backup}` : thumbnail(1920)
-  const handleError = () => local ? setStatus('error') : setLocal(true)
-
   return (
     <>
-      <div className="wrap postcard" data-status={status}>
-        {status !== 'error' && (
-          <img
-            className="postcard__image" alt="" loading="lazy" decoding="async"
-            src={src} srcSet={local ? undefined : `${thumbnail(960)} 960w, ${src} 1920w`}
-            sizes="(max-width: 1244px) 100vw, 1180px"
-            style={{ objectPosition: photo.position }}
-            onLoad={() => setStatus('ready')} onError={handleError}
-          />
-        )}
-        {status !== 'error' && (
-          <div className="postcard__shutter" aria-hidden="true">
-            {[0, 1, 2, 3].map(index => (
-              <Skeleton key={index} variant="rectangular" animation={false} height="100%" />
-            ))}
-          </div>
-        )}
+      <div className="wrap postcard">
+        <SmartImage
+          className="postcard__image smart-img--dark" alt="" loading="lazy"
+          src={thumbnail(1920)} srcSet={`${thumbnail(960)} 960w, ${thumbnail(1920)} 1920w`}
+          fallback={import.meta.env.BASE_URL + 'photos/' + photo.backup}
+          sizes="(max-width: 1244px) 100vw, 1180px"
+          style={{ '--position': photo.position }}
+        />
         <Postmark code={code} destination={photo.stamp} />
         <div className="postcard__caption">
           <p>{place}</p>

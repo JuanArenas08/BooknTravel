@@ -12,7 +12,7 @@
   gap: 1rem;
   padding: clamp(1.5rem, 4vw, 3.5rem);
 }
-.postcard__image, .postcard__shutter, .postcard::before {
+.postcard .postcard__image, .postcard::before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -27,23 +27,8 @@
     radial-gradient(ellipse 20rem 16rem at 93% 16%, #04152473, transparent),
     linear-gradient(to top, rgba(4, 21, 36, .91), rgba(4, 21, 36, .56) 40%, transparent 73%);
 }
-.postcard__shutter {
-  display: flex;
-  z-index: -2;
-}
-.postcard__shutter > span {
-  background: var(--blue);
-  flex: 1;
-  transform-origin: top;
-}
-.postcard__shutter > span:nth-child(even) { background: var(--blue-700); }
-.postcard[data-status="ready"] .postcard__shutter > span { transform: scaleY(0); }
-@media (prefers-reduced-motion: no-preference) {
-  .postcard__shutter > span { transition: transform .45s var(--ease); }
-  .postcard__shutter > span:nth-child(2) { transition-delay: 45ms; }
-  .postcard__shutter > span:nth-child(3) { transition-delay: 90ms; }
-  .postcard__shutter > span:nth-child(4) { transition-delay: 135ms; }
-}
+.postcard__image img { object-position: var(--position); }
+.postcard__image .smart-img__preview { background-position: var(--position); }
 .postcard__stamp {
   position: absolute;
   top: 6%;

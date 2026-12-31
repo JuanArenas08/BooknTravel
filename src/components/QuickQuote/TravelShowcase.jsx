@@ -4,10 +4,11 @@ import { Link } from 'react-router-dom'
 import useTimedSlides from '../../hooks/useTimedSlides.js'
 import { ArrowRight } from '../Icons/index.jsx'
 import { PAQUETES } from '../../data/paquetes.js'
-import { IMAGES, fallbackFor } from '../../data/images.js'
+import { IMAGES } from '../../data/images.js'
 import PromoCountdown from '../PromoCountdown/PromoCountdown.jsx'
 import QuickQuote from './QuickQuote.jsx'
 import SlideControls from '../ui/SlideControls.jsx'
+import CountryFlag from '../ui/CountryFlag.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
 import './TravelShowcase.css'
 
@@ -45,15 +46,14 @@ export default function TravelShowcase() {
         <AnimatePresence initial={false}>
           <motion.div className="showcase__photo" key={trip.slug}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : .55, ease: 'easeInOut' }}
-            style={{ backgroundImage: 'url("' + fallbackFor(feature.image.src) + '")' }}>
+            transition={{ duration: reduce ? 0 : .55, ease: 'easeInOut' }}>
             <SmartImage className="smart-img--dark" src={feature.image.src} alt="" fetchPriority="high" />
           </motion.div>
         </AnimatePresence>
         <div className="wrap showcase__stage">
           <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
             <div className="showcase__copy" key={trip.slug}>
-              <p className="showcase__place"><img src={import.meta.env.BASE_URL + 'flags/' + trip.flag + '.svg'} width="36" height="27" alt="" />{feature.place}</p>
+              <p className="showcase__place"><CountryFlag code={trip.flag} width={40} priority="high" decorative />{feature.place}</p>
               <h1>{feature.name}</h1>
               <p className="showcase__summary">{feature.line}</p>
               <div className="showcase__offer">
