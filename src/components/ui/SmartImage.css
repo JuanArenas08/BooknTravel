@@ -6,11 +6,25 @@
   overflow: hidden;
   background: var(--blue-100);
 }
+.smart-img--dark { background-color: var(--blue-900); }
+.smart-img__preview {
+  position: absolute;
+  inset: -12px;
+  background: center / cover no-repeat;
+  filter: blur(9px);
+  pointer-events: none;
+}
+.smart-img--loaded .smart-img__preview {
+  visibility: hidden;
+  transition: visibility 0s .5s;
+}
 .smart-img img {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.5s var(--ease);
+  transition: opacity .45s var(--ease);
 }
 .smart-img--loading img,
 .smart-img--error img {
@@ -22,9 +36,15 @@
   width: 100%;
   height: 100%;
   transform: none;
-  background-color: rgba(46, 72, 105, 0.14);
+  background-color: rgba(46, 72, 105, .12);
 }
-.on-blue .smart-img__skeleton.MuiSkeleton-root,
-.smart-img--dark .smart-img__skeleton.MuiSkeleton-root {
-  background-color: rgba(255, 255, 255, 0.1);
+.smart-img__preview + .smart-img__skeleton.MuiSkeleton-root {
+  background-color: transparent;
+}
+.smart-img__skeleton.MuiSkeleton-root::after {
+  background: linear-gradient(90deg, transparent, #ffffff24, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-img img, .smart-img--loaded .smart-img__preview { transition: none; }
+  .smart-img__skeleton.MuiSkeleton-root::after { animation: none; }
 }

@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import AccordionGallery from '../reactbits/AccordionGallery/AccordionGallery.jsx'
 import Button from '../Button/Button.jsx'
+import { IMAGES } from '../../data/images.js'
 import { PAQUETES } from '../../data/paquetes.js'
 import './DestinationAccordion.css'
 
+const covers = { GPS: IMAGES.actBahia, PTY: IMAGES.panamaPuerto, PUJ: IMAGES.puntaCana3 }
 const stops = { PTY: 1, PUJ: 2 }
 const items = PAQUETES.map(p => {
   const stop = p.code === 'GPS'
     ? { img: p.extras[0].img, title: p.extras[0].name, text: 'Snorkel y lobos marinos. Excursión con costo adicional.' }
     : p.moments?.[stops[p.code] ?? 0] ?? { title: p.name, text: p.tagline }
-  const photo = stop.img ?? p.hero
+  const photo = covers[p.code] ?? stop.img ?? p.hero
   return {
     image: photo.src, alt: photo.alt,
     label: stop.title,

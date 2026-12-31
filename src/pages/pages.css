@@ -389,7 +389,8 @@
   margin: .75rem 0 1rem;
 }
 .pkg-gallery__copy p { max-width: 46ch; line-height: 1.5; }
-.pkg-gallery__copy p:first-child { color: #fff; font-weight: 600; }
+.pkg-gallery__copy p:first-child { display: flex; gap: .6rem; align-items: center; color: #fff; font-weight: 600; }
+.pkg-gallery__copy img { border-radius: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .pkg-gallery__photo { transition: opacity .65s ease; }
   .pkg-gallery__photo.is-current img { animation: panorama-in 10s ease-out; }

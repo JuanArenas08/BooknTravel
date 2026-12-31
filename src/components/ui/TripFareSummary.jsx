@@ -2,16 +2,15 @@ import { useId } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
 import Chip from '@mui/material/Chip'
+import CountryFlag from './CountryFlag.jsx'
 import Button from '../Button/Button.jsx'
 import { FLIGHT_TIMES } from '../../data/flightTimes.js'
 import './TripFareSummary.css'
 
-const countries = { ec: 'Ecuador', pa: 'Panamá', do: 'República Dominicana' }
-
 function Airport({ code, name, flag }) {
   return (
     <div className="fare-airport">
-      <img width="36" height="27" src={import.meta.env.BASE_URL + 'flags/' + flag + '.svg'} alt={countries[flag]} />
+      <CountryFlag code={flag} />
       <strong>{code}</strong>
       <span>{name}</span>
     </div>

@@ -14,7 +14,8 @@ import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
 import { dateProblem } from '../lib/forms.js'
 import { getPaquete } from '../data/paquetes.js'
-import { IMAGES, smaller } from '../data/images.js'
+import { smaller } from '../data/images.js'
+import CountryFlag from '../components/ui/CountryFlag.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import NotFound from './NotFound.jsx'
@@ -30,7 +31,7 @@ function PackageGallery({ trip }) {
           className={`pkg-gallery__photo smart-img--dark${index === i ? ' is-current' : ''}`} />
       ))}
       <div className="pkg-gallery__copy">
-        <p>{trip.place}</p>
+        <p><CountryFlag code={trip.flag} width={32} decorative />{trip.place}</p>
         <h1 id="pkg-title">{trip.name}</h1>
         <p>{trip.tagline}</p>
         {trip.lead && <p>{trip.lead}</p>}
@@ -199,7 +200,7 @@ export default function PaqueteDetail() {
 
       <section className="section section--slim" aria-labelledby="traslado-mini">
         <div className="wrap home-ride">
-          <SmartImage src={smaller(IMAGES.peopleAeropuerto, 900).src} alt={IMAGES.peopleAeropuerto.alt} className="home-ride__img" loading="lazy" />
+          <SmartImage src={p.transferPhoto.src} alt={p.transferPhoto.alt} className="home-ride__img" loading="lazy" />
           <div className="home-ride__text">
             <span className="home-ride__tag">
               <Car size={20} /> Incluido en tu paquete
