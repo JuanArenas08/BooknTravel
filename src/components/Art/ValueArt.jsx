@@ -2,8 +2,8 @@
 // Cada una tiene una animación suave que se pausa con prefers-reduced-motion.
 import './ValueArt.css'
 
-const N = '#2e4869'
-const Y = '#ecba53'
+const N = '#003c6a'
+const Y = '#f6b63c'
 const L = '#dce7f3'
 const S = '#f2c9a8'
 
@@ -42,7 +42,7 @@ const ART = {
       <ellipse cx="80" cy="108" rx="50" ry="6" fill={N} opacity=".1" />
       <path d="M62 34 V24 a6 6 0 0 1 6 -6 h24 a6 6 0 0 1 6 6 v10" fill="none" stroke={N} strokeWidth="5" />
       <rect x="28" y="34" width="104" height="70" rx="10" fill={N} />
-      <rect x="28" y="56" width="104" height="6" fill="#24395a" />
+      <rect x="28" y="56" width="104" height="6" fill="#002d50" />
       <rect x="70" y="50" width="20" height="18" rx="4" fill={Y} />
       <g className="va-tag">
         <path d="M124 40 L146 50 L140 70 L118 60 Z" fill="#fff" stroke={N} strokeWidth="2.5" />

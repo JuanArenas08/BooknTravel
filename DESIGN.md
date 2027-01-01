@@ -2,17 +2,17 @@
 name: booktravel
 description: Sistema visual de la web de Book&Travel, agencia de viajes de Guayaquil.
 colors:
-  blue: "#2E4869"
-  blue-700: "#243A55"
+  blue: "#003C6A"
+  blue-700: "#002D50"
   blue-50: "#F3F6FA"
-  yellow: "#ECBA53"
+  yellow: "#F6B63C"
   yellow-100: "#FBF1DA"
   ink: "#1F2F42"
   muted: "#566679"
   line: "#DCE3EC"
   white: "#FFFFFF"
-  blue-900: "#1A2B40"
-  yellow-600: "#DEA53A"
+  blue-900: "#003C6A"
+  yellow-600: "#E2A02A"
 typography:
   family: Poppins (400, 500, 600, 700), autoalojada con @fontsource
   base: 17px / 1.6

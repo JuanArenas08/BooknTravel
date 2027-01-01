@@ -35,7 +35,7 @@ const SPARKS = !LOW_POWER && !COARSE_POINTER
 function Sparks({ children }) {
   if (!SPARKS) return children
   return (
-    <ClickSpark sparkColor="#ecba53" sparkSize={9} sparkRadius={22} sparkCount={8} duration={420}>
+    <ClickSpark sparkColor="#f6b63c" sparkSize={9} sparkRadius={22} sparkCount={8} duration={420}>
       {children}
     </ClickSpark>
   )

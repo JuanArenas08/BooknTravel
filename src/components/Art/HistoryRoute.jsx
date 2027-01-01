@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react'
 import useInView from '../../hooks/useInView.js'
 import './HistoryRoute.css'
 
-const N = '#2e4869'
-const Y = '#ecba53'
+const N = '#003c6a'
+const Y = '#f6b63c'
 const L = '#dce7f3'
 const W = '#fff'
 
@@ -15,7 +15,7 @@ const ART = {
     <>
       <rect x="20" y="58" width="44" height="32" rx="6" fill={N} />
       <path d="M33 58v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6" fill="none" stroke={N} strokeWidth="4" />
-      <rect x="20" y="70" width="44" height="5" fill="#24395a" />
+      <rect x="20" y="70" width="44" height="5" fill="#002d50" />
       <rect x="37" y="66" width="10" height="13" rx="2" fill={Y} />
       <rect x="70" y="52" width="40" height="30" rx="4" fill={W} stroke={N} strokeWidth="3" transform="rotate(8 90 67)" />
       <path d="M78 62h22M78 69h16" stroke={L} strokeWidth="4" strokeLinecap="round" transform="rotate(8 90 67)" />

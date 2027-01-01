@@ -53,20 +53,21 @@
 .sb .btn { min-height: 56px; font-size: 1rem; padding: 1rem 1.5rem; }
 .sb .offer-destinations strong { font-size: clamp(1.75rem,3vw,2.25rem); }
 
-/* Cada asesoría conserva su bandera como fondo, con texto y precio legibles. */
-.offer-destinations { gap: .5rem; }
+/* Cada asesoría es una fila blanca: la bandera va a pleno color y se funde en el blanco. */
+.offer-destinations { gap: .625rem; }
 .offer-destinations li, .offer-destinations li:last-child { border: 0; }
-.offer-destinations a { position: relative; isolation: isolate; overflow: hidden; min-height: 64px; padding: .8rem 1rem; border: 1px solid #ffffff24; border-radius: 12px; background: #ffffff09; font-weight: 600; }
-.offer-destination__flag { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 55%; overflow: hidden; opacity: .18; mask-image: linear-gradient(90deg, #000, transparent); pointer-events: none; }
-.offer-destination__flag svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-.offer-destination__name { position: relative; }
+.offer-destinations a { --flag-width: clamp(112px,40%,220px); position: relative; isolation: isolate; overflow: hidden; min-height: 84px; gap: .75rem; padding: .75rem 1rem .75rem var(--flag-width); border-radius: 12px; background: #fff; color: var(--blue); font-weight: 700; line-height: 1.3; }
+.offer-destination__flag { position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--flag-width); mask-image: linear-gradient(90deg, #000 45%, transparent 92%); pointer-events: none; transition: transform .35s var(--ease); transform-origin: left; }
+.offer-destination__flag svg { display: block; width: 100%; height: 100%; }
+.offer-destinations a:hover .offer-destination__flag { transform: scale(1.06); }
 .offer-destinations a:hover .offer-destination__name { text-decoration: underline; text-underline-offset: 4px; }
+.offer--visa .offer-destinations strong { color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .offer-destination__flag { transition: none; } .offer-destinations a:hover .offer-destination__flag { transform: none; } }
 .offer__actions { width: 100%; }
 .offer__actions > .offer-consultation:last-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: 1 1 220px; min-height: 56px; padding: .75rem 1rem; margin-top: 1.5rem; border: 1px solid #ffffff70; border-radius: 12px; color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; }
 .offer-consultation strong { color: var(--yellow); font: 700 1.5rem var(--display-font); }
 .offer-consultation:hover { background: #ffffff12; }
 
-.offer-destination__flag { opacity: .32; }
 .offer--insurance .insurance-description { margin: .9rem 0 0; color: var(--muted); line-height: 1.5; }
 .offer--insurance .offer-duration { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; margin-top: .65rem; }
 .offer--insurance .offer-duration button { padding-inline: .4rem; font-weight: 600; }

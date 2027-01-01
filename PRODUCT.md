@@ -28,7 +28,7 @@ Fuente de verdad: `BookTravel_documento_maestro.md` v1.0 y `BookTravel_diagramas
 
 ## Brand Commitments
 
-Eslogan «Reserva, viaja, vive.» Azul #2E4869, amarillo #ECBA53, blanco; Poppins; logo original (PNG entregado, colores propios #003C6A / #F6B63C). Fondo blanco, títulos azules, CTA amarillo con texto azul, footer azul.
+Eslogan «Reserva, viaja, vive.» Azul #003C6A, amarillo #F6B63C (los del logo), blanco; Poppins; logo original (PNG entregado). Fondo blanco, títulos azules, CTA amarillo con texto azul, footer azul.
 
 ## Evidence on Hand
 

@@ -12,7 +12,7 @@
 /* Sobre fondos azules el acento queda igual de visible */
 .on-blue .bt-ic,
 .night .bt-ic {
-  --ic-accent: #ecba53;
+  --ic-accent: #f6b63c;
 }
 .bt-ic--solid .ic__a {
   opacity: 1;

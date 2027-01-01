@@ -78,7 +78,7 @@ export default function Home() {
           </div>
           <DestinationCards paquetes={PAQUETES} />
           <div className="cta-row cta-row--center">
-            <StarBorder as={Link} to="/paquetes" theme="light" radius={999} color="#2e4869" backgroundColor="#ecba53" textColor="#1a2b40" className="star-cta">
+            <StarBorder as={Link} to="/paquetes" theme="light" radius={999} color="#003c6a" backgroundColor="#f6b63c" textColor="#003c6a" className="star-cta">
               Ver todos los paquetes <ArrowRight size={18} aria-hidden="true" />
             </StarBorder>
             <Link to="/paquetes/galapagos-elemental#cotizar" className="link-cta">

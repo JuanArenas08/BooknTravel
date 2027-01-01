@@ -70,7 +70,7 @@
   gap: 0.35rem;
   font-weight: 600;
   font-size: 0.98rem;
-  --ic-accent: rgba(236, 186, 83, 0.5);
+  --ic-accent: rgba(246, 182, 60, 0.5);
 }
 .pm__label .bt-ic {
   transition: transform 0.25s ease;

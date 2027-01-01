@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #061a31;
+  background: #003c6a;
   animation: arrival-reveal .26s .59s cubic-bezier(.4,0,.22,1) forwards;
 }
 .arrival__mark {
@@ -18,12 +18,12 @@
   top: calc(50% + min(6vw, 52px));
   width: min(132vw, 1380px);
   max-width: none;
-  color: #ffcf77;
+  color: #f6b63c;
   animation: arrival-horizon .79s ease-in-out both;
 }
 .arrival__dawn {
   aspect-ratio: 1000/180;
-  background: radial-gradient(ellipse 55% 97% at 50% 52%, #f9bc6655, #4094c238 39%, transparent 90%);
+  background: radial-gradient(ellipse 55% 97% at 50% 52%, #f6b63c55, #4094c238 39%, transparent 90%);
   filter: blur(24px);
 }
 .arrival__sky { overflow: visible; }

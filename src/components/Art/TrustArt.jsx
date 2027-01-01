@@ -2,8 +2,8 @@
 // Escena pequeña dentro de un círculo; se mueve solo al pasar el cursor.
 import './TrustArt.css'
 
-const N = '#2e4869'
-const Y = '#ecba53'
+const N = '#003c6a'
+const Y = '#f6b63c'
 const L = '#dce7f3'
 const W = '#fff'
 

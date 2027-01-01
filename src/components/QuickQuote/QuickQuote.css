@@ -89,7 +89,7 @@
   outline: none;
   border-color: var(--blue);
   background-color: #fff;
-  box-shadow: 0 0 0 4px rgba(46, 72, 105, 0.16);
+  box-shadow: 0 0 0 4px rgba(0, 60, 106, 0.16);
 }
 .qq__switch {
   display: inline-flex;

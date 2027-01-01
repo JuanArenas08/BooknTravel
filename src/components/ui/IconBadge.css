@@ -45,8 +45,8 @@
   --ic-accent: #fff;
 }
 .ib--onDark {
-  --ic-accent: rgba(236, 186, 83, 0.55);
+  --ic-accent: rgba(246, 182, 60, 0.55);
 }
 .ib--solid {
-  --ic-accent: rgba(236, 186, 83, 0.7);
+  --ic-accent: rgba(246, 182, 60, 0.7);
 }

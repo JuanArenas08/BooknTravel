@@ -288,9 +288,9 @@ function VisasTab({ uid }) {
               width={60}
               height={32}
               trackColor="#c3cfdc"
-              trackOnColor="#2e4869"
+              trackOnColor="#003c6a"
               thumbColor="#ffffff"
-              thumbOnColor="#ecba53"
+              thumbOnColor="#f6b63c"
             />
             <Swap k={String(student)}>{student ? 'Sí, con matrícula vigente' : 'No'}</Swap>
           </span>

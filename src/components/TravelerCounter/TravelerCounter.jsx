@@ -70,7 +70,7 @@ function Infant({ stroller = false, scale = 1 }) {
     </svg>
   ) : (
     <svg width={24 * scale} height={30 * scale} viewBox="0 0 24 30" aria-hidden="true">
-      <path d="M5 18q7-8 14 0l-2 10H7z" fill="#f6bf50" stroke="#1a2b40" strokeWidth=".7" />
+      <path d="M5 18q7-8 14 0l-2 10H7z" fill="#f6b63c" stroke="#1a2b40" strokeWidth=".7" />
       <circle cx="12" cy="10" r="7" fill="#f1c9a5" stroke="#1a2b40" strokeWidth=".6" />
       <path d="M9 8q1-2 3-2" fill="none" stroke="#785440" strokeWidth="1" strokeLinecap="round" />
       <circle cx="10" cy="11" r=".7" fill="#1a2b40" /><circle cx="14" cy="11" r=".7" fill="#1a2b40" />
