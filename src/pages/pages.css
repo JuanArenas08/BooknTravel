@@ -473,7 +473,7 @@
   }
 }
 
-.trip-details__body { padding-block: clamp(3rem, 7vw, 6rem); }
+.trip-details__body { padding-block: clamp(3rem, 7vw, 6rem); overflow-x: clip; }
 .resort-selection .section-head { max-width: 46rem; margin-bottom: 2.5rem; }
 .resort-selection__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 2rem; }
 .resort-selection__footer > p { color: var(--muted); font-size: .875rem; max-width: 48ch; }
