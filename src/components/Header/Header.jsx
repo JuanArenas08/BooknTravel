@@ -50,10 +50,14 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    const previousOverflow = document.body.style.overflow
+    if (open) document.body.style.overflow = 'hidden'
     const onKey = (e) => e.key === 'Escape' && (setOpen(false), setSub(null))
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      if (open) document.body.style.overflow = previousOverflow
+    }
   }, [open])
 
   return (

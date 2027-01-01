@@ -49,7 +49,7 @@ export default function Permisos() {
                   <span className={`status ${d.pending ? 'status--pending' : 'status--neutral'}`}>{d.status}</span>
                 </div>
                 {d.pdf ? (
-                  <a className="btn btn--secondary btn--sm" href={d.pdf} target="_blank" rel="noopener noreferrer">
+                  <a className="btn btn--secondary btn--sm" href={import.meta.env.BASE_URL + d.pdf} target="_blank" rel="noopener noreferrer">
                     Ver documento PDF<span className="sr-only">: {d.title}</span>
                   </a>
                 ) : (
@@ -59,7 +59,7 @@ export default function Permisos() {
             ))}
           </ul>
           <p className="fine permits__note">
-            Los documentos se publican depurados, sin datos innecesarios. El estado de cada registro se actualiza cuando cambia. Los sellos oficiales no se usan como aval comercial.
+            Consulta cada documento para conocer su fecha y alcance. Los documentos de 2026 corresponden a ese año. Los sellos oficiales no se usan como aval comercial.
           </p>
         </div>
       </section>
