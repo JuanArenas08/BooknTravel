@@ -23,3 +23,5 @@ Las visas publicadas aparecen en menú, catálogo, formulario, pie, detalle y si
 ## Comprobaciones
 
 Ejecutar `npm test`, `npm run lint` y `npm run build`. Las pruebas de catálogo revisan campos indispensables, identificadores únicos, duración y publicación de rutas; no verifican que los precios o requisitos sean correctos. Comprobar las páginas nuevas, el cotizador, sus enlaces de WhatsApp, las imágenes y el diseño en móvil y escritorio antes de publicar. Mantener esta guía y la documentación afectada actualizadas con cada cambio.
+
+La lista de servicios Schengen presenta las seis etapas comerciales seleccionadas por la agencia y su orden se mantiene en `includes`. El cálculo de seguro compartido por Schengen y Alemania mantiene el importe junto a la duración también en móvil.
