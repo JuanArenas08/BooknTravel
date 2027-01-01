@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from '../Icons/index.jsx'
 import Logo from '../Logo/Logo.jsx'
@@ -36,6 +36,12 @@ export default function Header() {
   const [sub, setSub] = useState(null)
   const [scrolled, setScrolled] = useState(false)
   const { pathname, hash } = useLocation()
+  const headerRef = useRef(null)
+
+  const closeMenu = () => {
+    setOpen(false)
+    setSub(null)
+  }
 
   useEffect(() => {
     setOpen(false)
@@ -60,8 +66,23 @@ export default function Header() {
     }
   }, [open])
 
+  // El panel móvil empieza donde termina el encabezado, que baja 40 px
+  // cuando la barra superior azul está a la vista.
+  useLayoutEffect(() => {
+    if (!open) return
+    const header = headerRef.current
+    const place = () => header.style.setProperty('--nav-top', `${header.getBoundingClientRect().bottom}px`)
+    place()
+    window.addEventListener('scroll', place, { passive: true })
+    window.addEventListener('resize', place)
+    return () => {
+      window.removeEventListener('scroll', place)
+      window.removeEventListener('resize', place)
+    }
+  }, [open])
+
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="wrap site-header__row">
         <Logo height={28} />
 
@@ -69,7 +90,7 @@ export default function Header() {
           <ul className="nav__list">
             {NAV.map((item) => (
               <li key={item.to} className={`nav__item ${item.children ? 'has-sub' : ''}`} data-sub-open={sub === item.to}>
-                <NavLink to={item.to} end={item.end} className="nav__link" onClick={() => { setOpen(false); setSub(null) }}>
+                <NavLink to={item.to} end={item.end} className="nav__link" onClick={closeMenu}>
                   {item.label}
                 </NavLink>
                 {item.children && (
@@ -77,16 +98,18 @@ export default function Header() {
                     <button
                       className="nav__toggle"
                       aria-expanded={sub === item.to}
-                      aria-controls={`sub-${item.label}`}
+                      aria-controls={`sub${item.to.replace('/', '-')}`}
                       onClick={() => setSub(sub === item.to ? null : item.to)}
                     >
-                      <ChevronDown size={18} aria-hidden="true" />
+                      <span className="nav__chevron">
+                        <ChevronDown size={18} aria-hidden="true" />
+                      </span>
                       <span className="sr-only">Ver opciones de {item.label}</span>
                     </button>
-                    <ul className="nav__sub" id={`sub-${item.label}`}>
+                    <ul className="nav__sub" id={`sub${item.to.replace('/', '-')}`}>
                       {item.children.map((c) => (
                         <li key={c.label}>
-                          <NavLink to={c.to} end className="nav__sublink">
+                          <NavLink to={c.to} end className="nav__sublink" onClick={closeMenu}>
                             {c.label}
                           </NavLink>
                         </li>

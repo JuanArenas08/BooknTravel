@@ -49,6 +49,10 @@
 .nav__item[data-sub-open='true'] .nav__toggle svg {
   transform: rotate(180deg);
 }
+.nav__chevron {
+  display: inline-grid;
+  place-items: center;
+}
 .menu-btn {
   display: none;
 }
@@ -146,12 +150,20 @@
     color: var(--blue);
     cursor: pointer;
   }
+  .menu-btn,
+  .nav__link,
+  .nav__toggle,
+  .nav__sublink {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
   .nav {
     position: fixed;
-    inset: var(--header-h) 0 0 0;
+    inset: var(--nav-top, var(--header-h)) 0 0 0;
     background: #fff;
-    padding: 1rem var(--gutter) 2rem;
+    padding: 0.5rem var(--gutter) max(2rem, env(safe-area-inset-bottom));
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: none;
     flex-direction: column;
     gap: 1.25rem;
@@ -159,7 +171,10 @@
   }
   .nav[data-open='true'] {
     display: flex;
-    animation: nav-in 0.25s var(--ease);
+    animation: nav-fade 0.2s var(--ease);
+  }
+  .nav[data-open='true'] .nav__list {
+    animation: nav-in 0.3s var(--ease);
   }
   .nav__item {
     display: grid;
@@ -167,9 +182,14 @@
     align-items: center;
     border-bottom: 1px solid var(--line);
   }
+  /* Sin opciones, toda la fila es el enlace */
+  .nav__item:not(.has-sub) .nav__link {
+    grid-column: 1 / -1;
+  }
   .nav__link {
-    display: block;
-    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--blue);
@@ -178,30 +198,63 @@
     text-decoration: underline;
     text-decoration-color: var(--yellow);
     text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
   }
+  .nav__link:active {
+    opacity: 0.65;
+  }
+  /* El resto de la fila abre y cierra las opciones */
   .nav__toggle {
     width: 100%;
-    height: 52px;
+    height: 60px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-right: 1rem;
+  }
+  .nav__chevron {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blue-50);
+    transition: background-color 0.2s;
+  }
+  .nav__toggle:active .nav__chevron {
+    background: var(--line);
+  }
+  .nav__item[data-sub-open='true'] .nav__chevron {
+    background: var(--yellow);
   }
   .nav__sub {
     grid-column: 1 / -1;
     list-style: none;
-    margin: 0;
-    padding: 0 0 0.75rem 0.25rem;
+    margin: 0 0 1rem;
+    padding: 0.5rem;
+    background: var(--blue-50);
+    border-radius: var(--r);
     display: none;
   }
   .nav__item[data-sub-open='true'] .nav__sub {
     display: block;
+    animation: nav-in 0.25s var(--ease);
   }
   .nav__sublink {
-    display: block;
-    padding: 0.7rem 0.5rem;
-    font-size: 1.02rem;
-    color: var(--body);
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--r-sm);
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .nav__sublink:active {
+    background: var(--blue-100);
+  }
+  .nav__sublink.active {
+    background: #fff;
+    color: var(--blue);
+    font-weight: 600;
   }
   .nav__cta-mobile {
     display: inline-flex;
@@ -222,5 +275,10 @@
   from {
     opacity: 0;
     transform: translateY(-8px);
+  }
+}
+@keyframes nav-fade {
+  from {
+    opacity: 0;
   }
 }
