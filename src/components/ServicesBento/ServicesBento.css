@@ -64,3 +64,16 @@
 .sb .offer-destinations strong { font-size: clamp(1.75rem,3vw,2.25rem); }
 .sb .offer-student-example strong { font-size: 2.25rem; }
 .sb .offer-estimate strong { font-size: 2.1rem; }
+
+/* Cada asesoría conserva su bandera como fondo, con texto y precio legibles. */
+.offer-destinations { gap: .5rem; }
+.offer-destinations li, .offer-destinations li:last-child { border: 0; }
+.offer-destinations a { position: relative; isolation: isolate; overflow: hidden; min-height: 64px; padding: .8rem 1rem; border: 1px solid #ffffff24; border-radius: 12px; background: #ffffff09; font-weight: 600; }
+.offer-destination__flag { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 55%; overflow: hidden; opacity: .18; mask-image: linear-gradient(90deg, #000, transparent); pointer-events: none; }
+.offer-destination__flag svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.offer-destination__name { position: relative; }
+.offer-destinations a:hover .offer-destination__name { text-decoration: underline; text-underline-offset: 4px; }
+.offer__actions { width: 100%; }
+.offer__actions > .offer-consultation:last-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: 1 1 220px; min-height: 56px; padding: .75rem 1rem; margin-top: 1.5rem; border: 1px solid #ffffff70; border-radius: 12px; color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.offer-consultation strong { color: var(--yellow); font: 700 1.5rem var(--display-font); }
+.offer-consultation:hover { background: #ffffff12; }

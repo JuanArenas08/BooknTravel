@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from '../components/Icons/index.jsx'
-import { ShieldCheck, Island, Buildings, Umbrella, FlagBanner, Desktop, Star, Bank, Van } from '../components/Icons/index.jsx'
+import ServiceLoopIcon from '../components/Art/ServiceLoopIcon.jsx'
 import TravelShowcase from '../components/QuickQuote/TravelShowcase.jsx'
 import StarBorder from '../components/reactbits/StarBorder/StarBorder.jsx'
 import ServicesBento from '../components/ServicesBento/ServicesBento.jsx'
@@ -26,15 +26,15 @@ import './Home.css'
 
 // Inicio: bloques con formato propio (documento maestro §4).
 const LOOP_ITEMS = [
-  { icon: Island, title: 'Galápagos', label: 'Galápagos', to: '/paquetes/galapagos-elemental' },
-  { icon: Buildings, title: 'Panamá', label: 'Panamá', to: '/paquetes/panama-ciudad-compras' },
-  { icon: Umbrella, title: 'Punta Cana', label: 'Punta Cana', to: '/paquetes/punta-cana' },
-  { icon: FlagBanner, title: 'Visa americana', label: 'Visa americana', to: '/visas/americana' },
-  { icon: Desktop, title: 'ESTA', label: 'ESTA', to: '/visas/esta' },
-  { icon: Star, title: 'Visa Schengen', label: 'Visa Schengen', to: '/visas/schengen' },
-  { icon: Bank, title: 'Visa Alemania', label: 'Visa Alemania', to: '/visas/alemania' },
-  { icon: ShieldCheck, title: 'Seguro Schengen', label: 'Seguro Schengen', to: '/seguros' },
-  { icon: Van, title: 'Traslado al aeropuerto', label: 'Traslado al aeropuerto', to: '/#traslado' },
+  { icon: 'galapagos', title: 'Galápagos', label: 'Galápagos', to: '/paquetes/galapagos-elemental' },
+  { icon: 'panama', title: 'Panamá', label: 'Panamá', to: '/paquetes/panama-ciudad-compras' },
+  { icon: 'punta', title: 'Punta Cana', label: 'Punta Cana', to: '/paquetes/punta-cana' },
+  { icon: 'americana', title: 'Visa americana', label: 'Visa americana', to: '/visas/americana' },
+  { icon: 'esta', title: 'ESTA', label: 'ESTA', to: '/visas/esta' },
+  { icon: 'schengen', title: 'Visa Schengen', label: 'Visa Schengen', to: '/visas/schengen' },
+  { icon: 'alemania', title: 'Visa Alemania', label: 'Visa Alemania', to: '/visas/alemania' },
+  { icon: 'seguro', title: 'Seguro Schengen', label: 'Seguro Schengen', to: '/seguros' },
+  { icon: 'traslado', title: 'Traslado al aeropuerto', label: 'Traslado al aeropuerto', to: '/#traslado' },
 ]
 export default function Home() {
   usePageMeta({
@@ -62,7 +62,7 @@ export default function Home() {
           ariaLabel="Destinos y servicios"
           renderItem={(item, key, isPrimary) => (
             <Link to={item.to} className="loop-chip" tabIndex={isPrimary ? undefined : -1}>
-              <item.icon size={26} weight="duotone" aria-hidden="true" />
+              <ServiceLoopIcon name={item.icon} size={26} />
               <span>{item.label}</span>
             </Link>
           )}
