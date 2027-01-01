@@ -12,15 +12,15 @@ import './pages.css'
 export default function Paquetes() {
   usePageMeta({
     title: 'Paquetes turísticos desde Guayaquil y Quito | Book&Travel',
-    description: 'Galápagos Elemental desde $499, Panamá Ciudad y Compras desde $549 y Punta Cana Todo Incluido desde $899. 4 días y 3 noches.',
+    description: 'Compara destinos, duración y precios de paquetes turísticos con salidas desde Guayaquil o Quito.',
   })
   return (
     <>
       <PageHero
         crumbs={[{ label: 'Paquetes turísticos' }]}
         background={IMAGES.peopleCelebrando}
-        title="Escapadas de cuatro días."
-        lead="Elige entre Galápagos, Panamá y Punta Cana. Salidas desde Guayaquil o Quito con vuelos, tres noches de hotel y traslados incluidos."
+        title="Encuentra tu próximo viaje."
+        lead="Compara nuestros destinos y elige el viaje que buscas. Consulta los servicios incluidos y las salidas disponibles."
       >
         <Button href="#catalogo">Comparar precios</Button>
         <Button href={whatsappLink('¡Hola, Book&Travel! Quiero cotizar un paquete turístico.')} variant="ghost-light" icon={<WhatsAppIcon />}>
@@ -31,7 +31,7 @@ export default function Paquetes() {
       <section className="section section--tint" aria-labelledby="catalogo">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="catalogo">Compara los tres paquetes.</h2>
+            <h2 id="catalogo">Compara nuestros paquetes.</h2>
             <p>Tarifas por persona, saliendo de Guayaquil o Quito. El precio final depende de fechas, ocupación y disponibilidad.</p>
           </div>
           <div className="passes">

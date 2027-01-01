@@ -1,21 +1,19 @@
 // Plugin de Vite: genera sitemap.xml y robots.txt al compilar.
 // La dirección pública sale de SITE_URL (o de CONFIG.siteUrl en src/data/site.js).
-import { readFileSync, mkdirSync, copyFileSync } from 'node:fs'
+import { mkdirSync, copyFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { PAQUETES } from '../src/data/paquetes.js'
+import { publishedVisas } from '../src/data/visas.js'
+import { CONFIG } from '../src/data/site.js'
 
 function readSiteUrl() {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
-  const m = readFileSync('src/data/site.js', 'utf8').match(/siteUrl:\s*'([^']+)'/)
-  return (m?.[1] || '').replace(/\/$/, '')
+  return CONFIG.siteUrl.replace(/\/$/, '')
 }
 
-function routes() {
-  const paquetes = [...readFileSync('src/data/paquetes.js', 'utf8').matchAll(/slug:\s*'([^']+)'/g)].map((m) => `/paquetes/${m[1]}`)
-  // Visas publicadas: bloque con slug y published: true
-  const visasSrc = readFileSync('src/data/visas.js', 'utf8')
-  const visas = [...visasSrc.matchAll(/slug:\s*'([^']+)'(?:(?!slug:)[\s\S])*?published:\s*(true|false)/g)]
-    .filter((m) => m[2] === 'true')
-    .map((m) => `/visas/${m[1]}`)
+export function routes() {
+  const paquetes = PAQUETES.map((p) => `/paquetes/${p.slug}`)
+  const visas = publishedVisas().map((v) => `/visas/${v.slug}`)
   return ['/', '/visas', ...visas, '/paquetes', ...paquetes, '/seguros', '/nosotros', '/contacto', '/registros-permisos', '/privacidad', '/terminos', '/reembolsos', '/cookies', '/licencias']
 }
 

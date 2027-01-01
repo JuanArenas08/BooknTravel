@@ -91,5 +91,3 @@ export default function Flag({ code, width = 30, className = '', wave = false, t
     </svg>
   )
 }
-
-export const VISA_FLAG = { americana: 'USA', esta: 'USA', schengen: 'EU', alemania: 'DE' }
