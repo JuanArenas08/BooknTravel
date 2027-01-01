@@ -1,0 +1,58 @@
+.student-passport {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.student-passport__forearm,
+.student-passport__document,
+.student-passport__eyes {
+  animation-play-state: paused;
+}
+.student-passport.is-playing :is(.student-passport__forearm, .student-passport__document, .student-passport__eyes) {
+  animation-play-state: running;
+}
+/* El brazo gira desde el codo y el pasaporte desde la mano. */
+.student-passport__forearm {
+  transform-origin: 181px 180px;
+  animation: student-raise 0.9s var(--ease) 0.25s backwards;
+}
+.student-passport__document {
+  transform-origin: 196px 100px;
+  animation:
+    student-present 0.7s var(--ease) 0.4s backwards,
+    student-show 6s ease-in-out 1.4s infinite;
+}
+.student-passport__eyes {
+  transform-origin: 104px 82px;
+  animation: student-blink 4.5s linear 1.4s infinite;
+}
+@keyframes student-raise {
+  from {
+    transform: rotate(18deg);
+  }
+}
+@keyframes student-present {
+  from {
+    scale: 0.35;
+  }
+}
+@keyframes student-show {
+  0%, 40%, 100% {
+    transform: rotate(0);
+  }
+  10%, 30% {
+    transform: rotate(-9deg);
+  }
+  20% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes student-blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
