@@ -67,9 +67,9 @@ Fotografías bajo la [licencia de Pexels](https://www.pexels.com/license/). Vers
 
 ## Estilos de resort
 
-Imágenes creadas con inteligencia artificial en Canva. Las personas y los lugares no son reales ni corresponden a un hotel concreto.
+[Licencia de Pexels](https://www.pexels.com/license/). Fotos recortadas y en WebP; no muestran un hotel concreto del paquete.
 
-- resortAdultos.webp
-- resortFamiliar.webp
-- resortPareja.webp
-- resortPremium.webp
+- [resortAdultos.webp](https://www.pexels.com/photo/a-group-of-friends-having-a-pool-party-11185925/)
+- [resortFamiliar.webp](https://www.pexels.com/photo/happy-family-strolling-on-a-tropical-beach-33270801/)
+- [resortPareja.webp](https://www.pexels.com/photo/photo-of-a-couple-walking-on-shore-2549073/)
+- [resortPremium.webp](https://www.pexels.com/photo/luxurious-overwater-bungalow-with-infinity-pool-at-sunset-30037427/)
