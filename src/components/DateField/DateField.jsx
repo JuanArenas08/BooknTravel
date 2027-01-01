@@ -9,32 +9,7 @@ import 'react-day-picker/style.css'
 import '../Forms/Forms.css'
 import './DateField.css'
 
-// Utilidades de fecha (hora local, sin UTC)
-const pad = (n) => String(n).padStart(2, '0')
-const toIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-const fromIso = (v) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return null
-  const [y, m, d] = v.split('-').map(Number)
-  const date = new Date(y, m - 1, d)
-  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null
-}
-const isoToText = (v) => (fromIso(v) ? v.split('-').reverse().join('/') : '')
-
-/** Convierte lo escrito (dd/mm/aaaa) a ISO si es una fecha real; si no, devuelve el texto. */
-function textToValue(text) {
-  const m = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
-  if (!m) return text
-  const iso = `${m[3]}-${m[2]}-${m[1]}`
-  return fromIso(iso) ? iso : `invalid:${text}`
-}
-
-/** Máscara: solo dígitos, barras automáticas, máximo 8 dígitos (dd/mm/aaaa). */
-function mask(raw) {
-  const digits = raw.replace(/\D/g, '').slice(0, 8)
-  if (digits.length <= 2) return digits
-  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`
-  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
-}
+import { toIso, fromIso, isoToText, textToValue, mask } from './dateUtils.js'
 
 /**
  * Campo de fecha accesible: se puede escribir (dd/mm/aaaa) o elegir en un mini calendario.
@@ -42,17 +17,12 @@ function mask(raw) {
  */
 export default function DateField({ label, value, onChange, onBlur, error, min, max, name, hint, compact = false }) {
   const id = useId()
-  const [text, setText] = useState(isoToText(value) || (value && !value.startsWith('invalid:') && !/^\d{4}/.test(value) ? value : ''))
+  const text = value?.startsWith('invalid:') ? value.slice(8) : isoToText(value) || value || ''
   const [open, setOpen] = useState(false)
+  const [anchor, setAnchor] = useState(null)
+  const [today] = useState(() => new Date())
   const wrap = useRef(null)
-  const box = useRef(null)
   const pop = useRef(null)
-
-  // Si el valor cambia desde fuera (calendario o reinicio), sincroniza el texto
-  useEffect(() => {
-    if (fromIso(value)) setText(isoToText(value))
-    else if (!value) setText('')
-  }, [value])
 
   useEffect(() => {
     if (!open) return
@@ -96,7 +66,7 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
       <label htmlFor={id} className="field__label">
         {label}
       </label>
-      <div className="datefield__box" ref={box}>
+      <div className="datefield__box" ref={setAnchor}>
         <input
           id={id}
           name={name}
@@ -108,7 +78,6 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
           value={text}
           onChange={(e) => {
             const t = mask(e.target.value)
-            setText(t)
             onChange(t ? textToValue(t) : '')
           }}
           onBlur={onBlur}
@@ -126,7 +95,7 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
             <CalendarBlank size={22} weight="duotone" />
           </button>
         </Tooltip>
-        <Popper open={open} anchorEl={box.current} placement="bottom-start" style={{ zIndex: 60 }} modifiers={[{ name: 'offset', options: { offset: [0, 8] } }, { name: 'flip', enabled: true }]}>
+        <Popper open={open} anchorEl={anchor} placement="bottom-start" style={{ zIndex: 60 }} modifiers={[{ name: 'offset', options: { offset: [0, 8] } }, { name: 'flip', enabled: true }]}>
           <div ref={pop}>
             <motion.div
               className="datefield__pop"
@@ -141,14 +110,13 @@ export default function DateField({ label, value, onChange, onBlur, error, min, 
                 mode="single"
                 locale={es}
                 selected={selected}
-                defaultMonth={selected || minD || new Date()}
+                defaultMonth={selected || minD || today}
                 startMonth={minD}
                 endMonth={maxD}
                 disabled={[...(minD ? [{ before: minD }] : []), ...(maxD ? [{ after: maxD }] : [])]}
                 onSelect={(d) => {
                   if (!d) return
                   onChange(toIso(d))
-                  setText(isoToText(toIso(d)))
                   setOpen(false)
                 }}
               />
