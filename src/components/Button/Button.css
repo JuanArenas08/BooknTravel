@@ -105,7 +105,7 @@
   transform: translateX(3px);
 }
 .btn--secondary:hover {
-  box-shadow: 0 10px 22px -14px rgba(26, 43, 64, 0.8);
+  box-shadow: 0 10px 22px -14px rgba(0, 45, 80, 0.8);
 }
 .btn--sm {
   min-height: 46px;

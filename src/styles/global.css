@@ -17,7 +17,7 @@
   --yellow-600: #e2a02a;
   --yellow-100: #fbf1da;
   --white: #ffffff;
-  --ink: #10253d;
+  --ink: #002d50;
   --body: #34455a;
   --muted: #566679;
   --line: #dce3ec;
@@ -38,8 +38,8 @@
   --r-sm: 10px;
   --r: 16px;
   --r-lg: 24px;
-  --shadow: 0 12px 32px -16px rgba(26, 43, 64, 0.32);
-  --shadow-sm: 0 4px 14px -8px rgba(26, 43, 64, 0.28);
+  --shadow: 0 12px 32px -16px rgba(0, 45, 80, 0.32);
+  --shadow-sm: 0 4px 14px -8px rgba(0, 45, 80, 0.28);
 
   --wrap: 1180px;
   --gutter: clamp(1.1rem, 4vw, 2rem);
@@ -377,8 +377,8 @@ textarea {
 /* Fondo de la banda oscura cuando no se dibuja la aurora WebGL */
 .night__bg {
   background:
-    radial-gradient(60% 80% at 20% 30%, rgba(91, 127, 168, 0.55), transparent 70%),
-    radial-gradient(50% 70% at 85% 70%, rgba(236, 186, 83, 0.25), transparent 70%);
+    radial-gradient(60% 80% at 20% 30%, rgba(77, 119, 151, 0.55), transparent 70%),
+    radial-gradient(50% 70% at 85% 70%, rgba(246, 182, 60, 0.25), transparent 70%);
 }
 /* Pantallas muy angostas (320 px): ningún botón empuja la página hacia los lados */
 @media (max-width: 360px) {

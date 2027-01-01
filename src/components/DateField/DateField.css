@@ -31,7 +31,7 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 24px 50px -24px rgba(26, 43, 64, 0.45);
+  box-shadow: 0 24px 50px -24px rgba(0, 45, 80, 0.45);
   transform-origin: top left;
 }
 

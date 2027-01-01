@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgba(26, 43, 64, 0.85), rgba(26, 43, 64, 0.25));
+  background: linear-gradient(0deg, rgba(0, 60, 106, 0.88), rgba(0, 60, 106, 0.1));
   transition: background-color 0.4s;
 }
 .city__card.is-on {

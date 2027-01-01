@@ -3,7 +3,7 @@
 .agency-purpose__layout { display: grid; gap: 2rem; align-items: center; }
 .agency-purpose__city { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; min-width: 0; }
 .agency-purpose__city > .smart-img { height: auto; aspect-ratio: 1.25; }
-.agency-purpose__city::after { content: ''; position: absolute; inset: 55% 0 0; pointer-events: none; background: linear-gradient(transparent,#102437de); }
+.agency-purpose__city::after { content: ''; position: absolute; inset: 55% 0 0; pointer-events: none; background: linear-gradient(transparent,#003c6ae6); }
 .agency-purpose__city figcaption { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 1; color: #fff; font-size: .85rem; }
 .agency-purpose__statements { display: grid; gap: 2rem; }
 .agency-purpose__statements article { padding-bottom: 2rem; }

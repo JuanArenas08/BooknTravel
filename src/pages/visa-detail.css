@@ -2,7 +2,7 @@
 .vd-hero { isolation: isolate; background: var(--blue-900); padding-block: clamp(3.5rem,8vw,6.5rem); }
 .vd-hero::after { display: none; }
 .vd-hero__bg.smart-img { position: absolute; inset: 0; z-index: -2; }
-.vd-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(18,33,51,.95),rgba(18,33,51,.75) 55%,rgba(18,33,51,.4)); }
+.vd-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(0,60,106,.95),rgba(0,60,106,.8) 55%,rgba(0,60,106,.4)); }
 .vd-hero__grid { position: relative; }
 .vd-hero__place { display: flex; align-items: center; gap: .75rem; margin-block: 1.5rem 1rem; color: #fff; font-size: .95rem; }
 .vd-hero__flag { border-radius: 4px; }

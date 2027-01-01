@@ -3,7 +3,7 @@
   background: #fff;
   border-radius: 28px;
   padding: clamp(1.25rem, 3vw, 2rem);
-  box-shadow: 0 30px 60px -44px rgba(26, 43, 64, 0.55);
+  box-shadow: 0 30px 60px -44px rgba(0, 45, 80, 0.55);
   border: 1px solid var(--line);
 }
 .fc__head {
@@ -164,10 +164,10 @@
   transition-delay: calc(var(--d) + 140ms);
 }
 .fc__bar--gen .fc__fill {
-  background: linear-gradient(90deg, #4f739d, var(--blue));
+  background: linear-gradient(90deg, #4d7797, var(--blue));
 }
 .fc__bar--stu .fc__fill {
-  background: linear-gradient(90deg, #f6d27e, var(--yellow-600));
+  background: linear-gradient(90deg, #fad38a, var(--yellow-600));
 }
 .fc__val {
   text-align: right;
