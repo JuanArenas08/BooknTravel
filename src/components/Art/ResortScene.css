@@ -1,9 +1,0 @@
-.resort-scene { overflow: hidden; }
-.resort-scene__bob { animation: resort-bob 2.8s ease-in-out infinite alternate; }
-.resort-scene__kite { transform-origin: 156px 64px; animation: resort-kite 3.4s ease-in-out infinite alternate; }
-.resort-scene__sunset { animation: resort-sunset 2.4s var(--ease) backwards; }
-.resort-scene__glow { animation: resort-glow 4s ease-in-out infinite alternate; }
-@keyframes resort-bob { from { transform: translateY(3px); } to { transform: translateY(-3px); } }
-@keyframes resort-kite { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
-@keyframes resort-sunset { from { transform: translateY(-44px); } }
-@keyframes resort-glow { from { transform: translateX(-5px); } to { transform: translateX(8px); } }

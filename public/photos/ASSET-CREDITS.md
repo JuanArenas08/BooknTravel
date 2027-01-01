@@ -64,3 +64,12 @@ Fotografías bajo la [licencia de Pexels](https://www.pexels.com/license/). Vers
 - [guayaquilPuntaCana.webp](https://www.pexels.com/photo/aerial-view-of-colorful-buildings-4815664/)
 - [quitoPanama.webp](https://www.pexels.com/photo/panoramic-view-of-quito-ecuador-27135027/)
 - [quitoPuntaCana.webp](https://www.pexels.com/photo/quito-s-historic-center-with-panecillo-hill-27135030/)
+
+## Estilos de resort
+
+Imágenes creadas con inteligencia artificial en Canva. Las personas y los lugares no son reales ni corresponden a un hotel concreto.
+
+- resortAdultos.webp
+- resortFamiliar.webp
+- resortPareja.webp
+- resortPremium.webp
