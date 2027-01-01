@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Check } from '../components/Icons/index.jsx'
-import { Ambulance, AirplaneTilt, Headset, Heartbeat, Pill, Suitcase } from '../components/Icons/index.jsx'
+import ServiceLoopIcon from '../components/Art/ServiceLoopIcon.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import { IMAGES, smaller } from '../data/images.js'
 import Faq from '../components/Faq/Faq.jsx'
@@ -13,7 +13,7 @@ import { SEGURO } from '../data/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
-const ICONS = [Heartbeat, Pill, Ambulance, Suitcase, AirplaneTilt, Headset]
+const ICONS = ['medico', 'medicina', 'emergencia', 'equipaje', 'repatriacion', 'asistencia']
 // Explicación corta de cada cobertura (sin montos: dependen del plan y del proveedor)
 const COVER_LINES = [
   'Atención si te enfermas o tienes un accidente.',
@@ -61,16 +61,15 @@ export default function Seguros() {
             <figure className="cov2__photo">
               <SmartImage src={smaller(IMAGES.peoplePasaporte, 900).src} alt={IMAGES.peoplePasaporte.alt} className="cov2__img" loading="lazy" />
               <figcaption className="cov2__badge">
-                <Headset size={22} /> Asistencia a cualquier hora, según el plan
+                <ServiceLoopIcon name="asistencia" size={24} /> Asistencia a cualquier hora, según el plan
               </figcaption>
             </figure>
             <ul className="cov2__grid">
               {SEGURO.coverages.map((c, i) => {
-                const Icon = ICONS[i]
                 return (
                   <li key={c} className="cov2__item">
                     <span className="cov2__ic">
-                      <Icon size={30} />
+                      <ServiceLoopIcon name={ICONS[i]} size={32} />
                     </span>
                     <span>
                       <strong>{c}</strong>

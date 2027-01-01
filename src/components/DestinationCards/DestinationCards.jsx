@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { AirplaneTilt, ArrowRight, CaretLeft, CaretRight, Clock } from '../Icons/index.jsx'
+import { AirplaneTilt, ArrowRight, CaretLeft, CaretRight } from '../Icons/index.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
+import { splitTripDuration } from '../../lib/trip-duration.js'
 import { IMAGES, smaller } from '../../data/images.js'
 import './DestinationCards.css'
 
@@ -32,7 +33,10 @@ export default function DestinationCards({ paquetes }) {
             <Link to={`/paquetes/${p.slug}`} className="dc__card" aria-label={`${p.name}, ${p.duration}, desde ${p.price} dólares por persona`}>
               <SmartImage src={smaller(covers[p.code] ?? p.hero, 1000).src} alt="" className="dc__photo" loading="lazy" />
               <span className="dc__chip">
-                <Clock size={16} weight="bold" aria-hidden="true" /> {p.duration}
+                {splitTripDuration(p.duration) ? <span className="dc__duration" aria-hidden="true">
+                  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>{splitTripDuration(p.duration).days}</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>{splitTripDuration(p.duration).nights}</span>
+                </span> : p.duration}
               </span>
               <span className="dc__stub">
                 <span className="dc__route" aria-hidden="true">
