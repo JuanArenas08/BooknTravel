@@ -68,6 +68,7 @@ export const IMAGES = {
   resortFamiliar: localPhoto('resortFamiliar', 'Familia caminando de la mano por la playa'),
   resortPareja: localPhoto('resortPareja', 'Pareja caminando a la orilla del mar'),
   resortPremium: localPhoto('resortPremium', 'Suite con piscina privada frente al mar al anochecer'),
+  seguroSchengen: localPhoto('seguroSchengen', 'Pareja de viajeros subiendo de la mano por una calle empedrada'),
   permisosAeropuerto: localPhoto('permisosAeropuerto', 'Terminal de aeropuerto con aviones en la pista'),
   quitoPuntaCana: localPhoto('quitoPuntaCana', 'Quito'),
   quitoPanama: localPhoto('quitoPanama', 'Quito'),

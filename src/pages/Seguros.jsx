@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Check } from '../components/Icons/index.jsx'
+import { CalendarCheck, FileCheck2, Ambulance, MapTrifold } from '../components/Icons/index.jsx'
 import ServiceLoopIcon from '../components/Art/ServiceLoopIcon.jsx'
+import Counter from '../components/reactbits/Counter/Counter.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import { IMAGES, smaller } from '../data/images.js'
 import Faq from '../components/Faq/Faq.jsx'
@@ -14,6 +15,7 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 
 const ICONS = ['medico', 'medicina', 'emergencia', 'equipaje', 'repatriacion', 'asistencia']
+const SCHENGEN_ICONS = [MapTrifold, CalendarCheck, Ambulance, FileCheck2]
 // Explicación corta de cada cobertura (sin montos: dependen del plan y del proveedor)
 const COVER_LINES = [
   'Atención si te enfermas o tienes un accidente.',
@@ -87,7 +89,7 @@ export default function Seguros() {
         <div className="wrap schengen-offer">
           <div className="schengen-offer__summary">
             <h2 id="sch-title">Seguro de viaje Schengen</h2>
-            <p className="schengen-offer__lead">Prepara el seguro para tu solicitud de visa. Revisamos la póliza específica antes de emitirla y te ayudamos a elegir el plan para tus fechas.</p>
+            <p className="schengen-offer__lead">Te ayudamos a elegir el plan para tus fechas y revisamos la póliza antes de emitirla.</p>
             <p className="schengen-offer__price">
               <span>Desde</span><strong className="tabular">${SEGURO.dailyRate.toFixed(2)}</strong><span>por día y persona</span>
             </p>
@@ -95,10 +97,20 @@ export default function Seguros() {
             <p className="schengen-offer__terms">Tarifa referencial sujeta a disponibilidad y condiciones del plan contratado.</p>
           </div>
           <div className="schengen-offer__policy">
-            <h3>Qué debe incluir tu póliza</h3>
-            <ul>
-              {SEGURO.schengen.map(s => <li key={s}><Check size={18} aria-hidden="true" /><span>{s}</span></li>)}
-            </ul>
+            <SmartImage src={IMAGES.seguroSchengen.src} alt={IMAGES.seguroSchengen.alt} className="schengen-offer__photo" loading="lazy" />
+            <div className="schengen-offer__cover">
+              <h3>Qué debe incluir tu póliza</h3>
+              <p className="schengen-offer__minimum">
+                <Counter value={SEGURO.schengenMinimum} locale="es-EC" prefix="EUR " fontSize="var(--minimum-size)" fontWeight={600} tabular={false} />
+                <span>de cobertura médica mínima</span>
+              </p>
+              <ul>
+                {SEGURO.schengen.map((s, i) => {
+                  const Icon = SCHENGEN_ICONS[i]
+                  return <li key={s}><Icon size={32} /><span>{s}</span></li>
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
