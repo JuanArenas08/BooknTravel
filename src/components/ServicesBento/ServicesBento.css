@@ -77,3 +77,20 @@
 .offer__actions > .offer-consultation:last-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: 1 1 220px; min-height: 56px; padding: .75rem 1rem; margin-top: 1.5rem; border: 1px solid #ffffff70; border-radius: 12px; color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; }
 .offer-consultation strong { color: var(--yellow); font: 700 1.5rem var(--display-font); }
 .offer-consultation:hover { background: #ffffff12; }
+
+.offer-destination__flag { opacity: .32; }
+.offer--insurance .insurance-kicker { display: inline-flex; margin: 0 0 .8rem; padding: .45rem .8rem; border-radius: 2rem; background: #e3f2ed; color: #006a56; font-size: .8rem; font-weight: 700; }
+.offer--insurance .insurance-description { margin: .9rem 0 0; color: var(--muted); line-height: 1.5; }
+.insurance-rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; margin-top: 1.35rem; color: var(--blue-900); }
+.insurance-rate strong { font: 700 clamp(2.75rem,4vw,3.75rem)/1 var(--display-font); letter-spacing: -.05em; }
+.insurance-rate span { font-size: .9rem; }
+.insurance-question { margin: 1.4rem 0 0; color: var(--blue-900); font-weight: 700; }
+.offer--insurance .offer-duration { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; margin-top: .65rem; }
+.offer--insurance .offer-duration button { padding-inline: .4rem; font-weight: 600; }
+.offer--insurance .offer-estimate { margin-top: 1.15rem; padding: 1rem; align-items: center; border: 0; border-radius: 14px; color: #fff; background: var(--blue-900); }
+.offer--insurance .offer-estimate span { color: #e2ebf4; font-size: .9rem; line-height: 1.45; }
+.sb .offer--insurance .offer-estimate strong { color: var(--yellow); font-size: clamp(1.7rem,3vw,2.2rem); }
+.offer--insurance .offer__fine { margin: .8rem 0 0; }
+.offer--insurance .btn { align-self: stretch; margin-top: 1.25rem; justify-content: center; }
+.insurance-visas-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; align-self: stretch; min-height: 48px; margin-top: .5rem; padding: .65rem; border: 1px solid #9aadc0; border-radius: 2rem; color: var(--blue-900); font-weight: 600; text-align: center; text-decoration: none; }
+.insurance-visas-link:hover { background: var(--blue-50); }

@@ -194,3 +194,5 @@
   .faq-help { grid-template-columns: minmax(0,1fr); }
   .faq-help__img.smart-img { width: 100%; height: 160px; }
 }
+/* Acentos de color en las ilustraciones propias, sin alterar el movimiento de la barra. */
+.loop-art > :last-child { stroke: var(--loop-accent); stroke-width: 2; }
