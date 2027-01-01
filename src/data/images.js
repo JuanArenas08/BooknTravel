@@ -56,6 +56,7 @@ export function useImageFallback(event) {
 const localPhoto = (name, alt) => ({ src: baseUrl + 'photos/' + name + '.webp', alt, credit: 'Pexels' })
 
 export const IMAGES = {
+  permisosAeropuerto: localPhoto('permisosAeropuerto', 'Terminal de aeropuerto con aviones en la pista'),
   quitoPuntaCana: localPhoto('quitoPuntaCana', 'Quito'),
   quitoPanama: localPhoto('quitoPanama', 'Quito'),
   guayaquilPuntaCana: localPhoto('guayaquilPuntaCana', 'Guayaquil'),

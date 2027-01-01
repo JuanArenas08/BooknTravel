@@ -5,7 +5,6 @@ import './Arrival.css'
 const key = 'booktravel:arrival'
 
 function firstVisit() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   try {
     return !sessionStorage.getItem(key)
   } catch {
@@ -25,19 +24,14 @@ export default function Arrival() {
       // La navegación interna tampoco vuelve a montar este componente.
     }
     const dismiss = () => setVisible(false)
-    const timeout = window.setTimeout(dismiss, 600)
-    const events = ['keydown', 'wheel', 'pagehide']
-    events.forEach(name => window.addEventListener(name, dismiss))
-    return () => {
-      clearTimeout(timeout)
-      events.forEach(name => window.removeEventListener(name, dismiss))
-    }
+    const timeout = window.setTimeout(dismiss, 900)
+    return () => clearTimeout(timeout)
   }, [visible])
 
   if (!visible) return null
 
   return (
-    <div className="arrival" aria-hidden="true" onClick={() => setVisible(false)}>
+    <div className="arrival" aria-hidden="true">
       <div className="arrival__dawn" />
       <img className="arrival__mark" src={wordmark} alt="" fetchPriority="high" />
       <svg className="arrival__sky" viewBox="0 0 1000 180" fill="none">

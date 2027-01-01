@@ -1,4 +1,4 @@
-import { whatsappLink } from '../data/site.js'
+import { CONFIG, whatsappLink } from '../data/site.js'
 
 const LABELS = {
   name: 'Nombre', phone: 'Teléfono', email: 'Correo', visa: 'Servicio',
@@ -10,7 +10,7 @@ const LABELS = {
   resort: 'Tipo de resort', notes: 'Observaciones',
 }
 
-export function requestMessage(intro, values) {
+export function requestMessage(intro, values, sourceUrl) {
   const lines = Object.entries(LABELS).flatMap(([key, label]) => {
     const value = values[key]
     if (value === '' || value == null || value === false) return []
@@ -22,9 +22,16 @@ export function requestMessage(intro, values) {
       key === 'city' ? ({ GYE: 'Guayaquil', UIO: 'Quito' }[value] || value) : value
     return [`${label}: ${readable}`]
   })
-  return [intro, ...lines].join('\n')
+  return [intro, ...lines, ...(sourceUrl ? ['', `Solicitud desde: ${sourceUrl}`] : [])].join('\n')
 }
 
-export function openRequestInWhatsApp(intro, values) {
-  window.open(whatsappLink(requestMessage(intro, values)), '_blank', 'noopener,noreferrer')
+export function requestSource(pathname, sectionId) {
+  // Solo la ruta pública y el ancla del formulario. Nunca parámetros ni datos del visitante.
+  const path = '/' + String(pathname || '').split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, '')
+  const section = sectionId && /^[a-z0-9-]+$/i.test(sectionId) ? `#${sectionId}` : ''
+  return CONFIG.siteUrl.replace(/\/+$/, '') + path + section
+}
+
+export function openRequestInWhatsApp(intro, values, sourceUrl) {
+  window.open(whatsappLink(requestMessage(intro, values, sourceUrl)), '_blank', 'noopener,noreferrer')
 }

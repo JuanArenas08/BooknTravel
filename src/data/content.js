@@ -59,7 +59,6 @@ export const PERMISOS = [
   { title: 'RUC', detail: '0993394427001', status: 'Certificado disponible', pdf: 'documentos/ruc.pdf' },
   { title: 'Licencia anual para el funcionamiento de establecimientos (LAFE)', detail: 'Guayaquil · 2026', status: 'Licencia de 2026', pdf: 'documentos/licencia-funcionamiento-2026.pdf' },
   { title: 'Pago de tasa turística', detail: 'Comprobante municipal · 2026', status: 'Comprobante de 2026', pdf: 'documentos/pago-tasa-turistica-2026.pdf' },
-  { title: 'Patente municipal', detail: 'Guayaquil', status: 'Declarado por la agencia', pdf: '' },
   { title: 'Permiso del Cuerpo de Bomberos', detail: 'Guayaquil · 2026', status: 'Permiso de 2026', pdf: 'documentos/permiso-bomberos-2026.pdf' },
 ]
 

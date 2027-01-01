@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { CONFIG } from '../data/site.js'
-import { openRequestInWhatsApp } from './whatsapp-request.js'
+import { openRequestInWhatsApp, requestSource } from './whatsapp-request.js'
 
 export const PRIVACY_VERSION = 'borrador-2026-12'
 
@@ -152,7 +152,8 @@ export function useRequestForm({ service, initial, validate }) {
       root?.querySelector(`[name="${Object.keys(clean)[0]}"]`)?.focus()
       return false
     }
-    openRequestInWhatsApp(intro, values)
+    const section = root?.closest('section[id]')?.id
+    openRequestInWhatsApp(intro, values, requestSource(pathname, section))
     return true
   }
 
