@@ -23,7 +23,7 @@ export const SITE = {
   maps: 'https://maps.app.goo.gl/4ozU4UsxhgZfDWDYA',
   social: {
     instagram: 'https://www.instagram.com/bookandtravel.ec/',
-    facebook: 'https://www.facebook.com/bookandtravel.ec',
+    facebook: 'https://www.facebook.com/share/19WTjj7Yqo/',
     tiktok: 'https://www.tiktok.com/@bookandtravel.ec',
   },
 }

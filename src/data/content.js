@@ -55,11 +55,12 @@ export const NOSOTROS = {
 
 // Permisos (§12). `status` se muestra tal cual. `pdf` vacío = documento pendiente de subir.
 export const PERMISOS = [
-  { title: 'Registro de Turismo', detail: 'N.º 0993394427001.002.4012007 · Certificado emitido el 18/09/2026', status: 'Pendiente de inspección', pending: true, pdf: '' },
-  { title: 'RUC', detail: '0993394427001', status: 'Declarado por la agencia', pdf: '' },
-  { title: 'Licencia Única Anual de Funcionamiento (LUAF)', detail: 'Guayaquil', status: 'Declarado por la agencia', pdf: '' },
+  { title: 'Registro de Turismo', detail: 'N.º 0993394427001.002.4012007 · Certificado emitido el 18/09/2026', status: 'Trámite ratificado', pdf: 'documentos/registro-turismo.pdf' },
+  { title: 'RUC', detail: '0993394427001', status: 'Certificado disponible', pdf: 'documentos/ruc.pdf' },
+  { title: 'Licencia anual para el funcionamiento de establecimientos (LAFE)', detail: 'Guayaquil · 2026', status: 'Licencia de 2026', pdf: 'documentos/licencia-funcionamiento-2026.pdf' },
+  { title: 'Pago de tasa turística', detail: 'Comprobante municipal · 2026', status: 'Comprobante de 2026', pdf: 'documentos/pago-tasa-turistica-2026.pdf' },
   { title: 'Patente municipal', detail: 'Guayaquil', status: 'Declarado por la agencia', pdf: '' },
-  { title: 'Permiso del Cuerpo de Bomberos', detail: 'Guayaquil', status: 'Declarado por la agencia', pdf: '' },
+  { title: 'Permiso del Cuerpo de Bomberos', detail: 'Guayaquil · 2026', status: 'Permiso de 2026', pdf: 'documentos/permiso-bomberos-2026.pdf' },
 ]
 
 // Testimonios escritos reales y autorizados (§10). Vacío = el bloque se oculta.
