@@ -1,0 +1,12 @@
+.folder-coins text {
+  font-family: var(--display-font);
+}
+/* Las monedas caen una tras otra junto a la carpeta. */
+.folder-coins__coin {
+  animation: coin-drop 0.7s var(--ease) calc(0.2s + var(--coin) * 0.18s) backwards;
+}
+@keyframes coin-drop {
+  from {
+    transform: translateY(-130px);
+  }
+}

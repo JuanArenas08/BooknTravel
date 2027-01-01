@@ -94,3 +94,24 @@
   .offer--visa .offer-destinations { flex: 1; grid-auto-rows: 1fr; }
   .offer--visa .offer-destinations a { height: 100%; }
 }
+
+/* Tarifa del estudiante: dos barras a escala, así se ve la mitad. */
+.student-rate { --price-size: clamp(2rem,1.4rem + 2.4vw,2.75rem); display: grid; gap: .5rem; width: 100%; margin-top: 1.5rem; color: var(--blue-900); }
+.student-rate__visa { display: flex; align-items: center; gap: .75rem; margin-bottom: .25rem; font: 700 1.25rem/1.2 var(--display-font); }
+.student-rate__visa svg { flex: none; display: block; border-radius: 4px; }
+.student-rate__bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 48px; padding: .5rem 1rem; border-radius: 12px; background: #fff; font-size: .95rem; font-weight: 600; }
+.student-rate__bar del { font: 700 1.35rem/1 var(--display-font); }
+.student-rate__row { display: flex; align-items: center; gap: .75rem; font-size: .95rem; font-weight: 700; }
+.student-rate__bar--student { flex: none; justify-content: flex-end; min-height: 72px; background: var(--blue-900); color: var(--yellow); }
+.student-rate__price { font-family: var(--display-font); }
+
+/* Total del seguro con los días del viaje marcados en el calendario. */
+.insurance-estimate { --price-size: clamp(2rem,1.4rem + 2.4vw,2.75rem); width: 100%; margin-top: 1.5rem; color: var(--blue-900); }
+.insurance-estimate__total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+.insurance-estimate__total strong { display: block; font: 700 1.25rem/1.2 var(--display-font); }
+.insurance-estimate__total p span { color: var(--muted); font-size: .875rem; }
+.insurance-estimate__price { font-family: var(--display-font); }
+.insurance-estimate__days { display: grid; grid-template-columns: repeat(10,1fr); gap: .375rem; margin-top: .75rem; }
+.insurance-estimate__days span { height: 20px; border-radius: 6px; background: var(--blue-100); transition: background-color .2s linear calc(var(--day) * 12ms); }
+.insurance-estimate__days .is-trip { background: #a9dfcb; }
+@media (prefers-reduced-motion: reduce) { .insurance-estimate__days span { transition: none; } }
