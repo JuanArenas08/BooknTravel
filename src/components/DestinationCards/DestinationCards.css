@@ -48,6 +48,22 @@
   font-weight: 600;
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.5);
 }
+.dc__duration,
+.dc__duration-part {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.dc__duration {
+  gap: 0.5rem;
+}
+.dc__duration-part {
+  gap: 0.35rem;
+}
+.dc__duration-slash {
+  color: var(--muted);
+  font-weight: 400;
+}
 .dc__stub {
   flex: 1;
   display: flex;
@@ -162,6 +178,3 @@
     cursor: pointer;
   }
 }
-.dc__duration { display: grid; gap: .3rem; }
-.dc__duration > span { display: flex; align-items: center; gap: .4rem; white-space: nowrap; }
-.dc__duration svg { flex: 0 0 17px; width: 17px; height: 17px; fill: none; stroke: #a96900; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

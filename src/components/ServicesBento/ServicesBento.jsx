@@ -3,6 +3,7 @@ import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number
 import { motion, useReducedMotion } from 'motion/react'
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard.jsx'
 import GlareHover from '../reactbits/GlareHover/GlareHover.jsx'
+import StudentPassport from '../Art/StudentPassport.jsx'
 import TransferRoute from '../Art/TransferRoute.jsx'
 import Flag from '../Art/Flags.jsx'
 import { Link } from 'react-router-dom'
@@ -30,7 +31,10 @@ function StudentOffer() {
   const schengen = publishedVisas().find(v => v.slug === 'schengen')
   return (
     <article className="offer offer--student">
-      <p className="offer-saving">50<span>%</span></p>
+      <div className="offer-student-head">
+        <p className="offer-saving">50<span>%</span></p>
+        <StudentPassport />
+      </div>
       <h3>Tu asesoría de visa,<br />a mitad de precio.</h3>
       <p>Para estudiantes activos con certificado de matrícula vigente.</p>
       <dl className="offer-student-example"><dt>{schengen.name}</dt><dd><del>${schengen.general}</del><strong>${schengen.student}</strong></dd></dl>
