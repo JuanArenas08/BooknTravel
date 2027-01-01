@@ -91,9 +91,8 @@
 .offer--transfer .offer-cities { display: grid; grid-template-columns: repeat(3,auto); width: 100%; margin-top: .65rem; }
 .offer--transfer .offer-cities button { padding-inline: .4rem; font-weight: 600; }
 .offer--transfer .transfer-map { align-self: stretch; margin: 1.5rem calc(-1 * clamp(1.5rem,3vw,2.5rem)) 0; }
-.offer--transfer .price-summary { margin-top: 0; border-top: 0; }
+.offer--transfer .price-summary { margin-top: 0; margin-bottom: 1.25rem; border-top: 0; }
 .offer--transfer .btn { align-self: stretch; justify-content: center; margin-top: auto; text-align: center; white-space: normal; }
-.offer--transfer .offer__fine { margin-bottom: 1.25rem; }
 .offer--transfer .offer-transfer-link { align-self: center; margin-top: .5rem; }
 
 /* Resumen del precio en las tarjetas de estudiantes, seguro y traslado. */

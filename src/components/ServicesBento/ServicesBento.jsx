@@ -141,7 +141,6 @@ function AirportTransferOffer() {
         options={Object.keys(PICKUPS).map(name => ({ value: name, label: name }))} />
       <TransferRoute city={city} description={PICKUPS[city]} />
       <PriceSummary title={`Desde ${city}`} detail={PICKUPS[city]} label="Con tu paquete" price="$0" />
-      <p className="offer__fine">Mapa referencial. Incluido en paquetes con salida y regreso por Guayaquil. El asesor confirma la dirección y los horarios.</p>
       <Button href={whatsappLink(`¡Hola, Book&Travel! Me interesa un paquete con traslado de ida y vuelta desde mi domicilio en ${city} al aeropuerto de Guayaquil. Quiero consultar disponibilidad, recogida y horarios.`)}>Consultar traslado desde {city}</Button>
       <Link to="/paquetes" className="offer-transfer-link">Ver paquetes con traslado</Link>
     </article>
