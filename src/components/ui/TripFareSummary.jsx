@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
-import Chip from '@mui/material/Chip'
 import CountryFlag from './CountryFlag.jsx'
 import Button from '../Button/Button.jsx'
 import { FLIGHT_TIMES } from '../../data/flightTimes.js'
@@ -48,7 +47,6 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
               <option value="GYE">Guayaquil</option><option value="UIO">Quito</option>
             </select>
           </label>
-          {trip.code !== 'PTY' && <Chip label={trip.duration} size="small" />}
         </div>
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
           <Airport code={origin} name={origin === 'GYE' ? 'Guayaquil' : 'Quito'} flag="ec" />
