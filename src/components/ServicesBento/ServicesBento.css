@@ -28,14 +28,6 @@
 :is(.offer-duration, .offer-cities, .offer-visas) button[aria-pressed="true"] { background: var(--blue-900); color: white; border-color: var(--blue-900); }
 .offer--insurance .btn { margin-top: auto; }
 .offer--insurance .offer__fine { margin-bottom: 1.5rem; }
-.offer--transfer { padding: 0; overflow: hidden; }
-.offer-transfer-photo.smart-img { height: auto; aspect-ratio: 2.9; flex-shrink: 0; }
-.offer-transfer-body { padding: clamp(1.5rem,3vw,2.5rem); width: 100%; }
-.offer-transfer-body > p:not([class]) { margin-top: 1rem; line-height: 1.65; color: var(--muted); }
-.offer-transfer-selection { margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--r-sm); background: var(--blue-50); }
-.offer-transfer-selection h4 { font: 600 1.15rem var(--display-font); color: var(--blue-900); }
-.offer-transfer-selection p { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .5rem; }
-.offer-transfer-body > .btn { display: flex; margin-top: 1.25rem; white-space: normal; text-align: center; }
 .offer-transfer-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; font-weight: 500; margin-top: .75rem; }
 @media (min-width: 960px) {
  .sb { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
@@ -48,8 +40,6 @@
 .offer-cell .spotlight-card > .offer { flex: 1; border: 0; background: transparent; }
 .offer-cell > .glare-hover { display: flex; width: 100%; }
 .offer-cell .glare-hover > .offer { width: 100%; }
-.offer-transfer-selection { padding: 1rem 0 0; background: transparent; }
-.offer-transfer-selection .tr { margin-block: 2rem 1.5rem; }
 .sb .btn { min-height: 56px; font-size: 1rem; padding: 1rem 1.5rem; }
 .sb .offer-destinations strong { font-size: clamp(1.75rem,3vw,2.25rem); }
 
@@ -89,13 +79,23 @@
 .insurance-kicker { display: inline-flex; margin-bottom: .75rem; padding: .45rem .8rem; border-radius: 2rem; background: #e3f2ed; color: #006a56; font-size: .8rem; font-weight: 700; }
 .insurance-rate { --rate-size: clamp(2.9rem,6vw,4.25rem); display: grid; justify-items: start; gap: .3rem; color: var(--blue-900); font-size: .95rem; }
 .insurance-rate__price { font: 750 var(--rate-size)/1 var(--display-font); }
-/* Las visas ocupan el alto de la fila en lugar de dejar un vacío bajo la lista. */
+/* Las visas y el seguro ocupan el alto de la fila en lugar de dejar un vacío al final. */
 @media (min-width: 960px) {
   .offer--visa .offer-destinations { flex: 1; grid-auto-rows: 1fr; }
   .offer--visa .offer-destinations a { height: 100%; }
+  .offer--insurance .offer-head { flex: 1; }
 }
 
-/* Resumen del precio en las tarjetas de estudiantes y seguro. */
+/* Traslado: el mapa va de borde a borde de la tarjeta. */
+.offer--transfer { --highlight: #b5d7ea; }
+.offer--transfer .offer-cities { display: grid; grid-template-columns: repeat(3,auto); width: 100%; margin-top: .65rem; }
+.offer--transfer .offer-cities button { padding-inline: .4rem; font-weight: 600; }
+.offer--transfer .transfer-map { align-self: stretch; margin: 1.5rem calc(-1 * clamp(1.5rem,3vw,2.5rem)) 0; }
+.offer--transfer .price-summary { margin-top: 0; margin-bottom: 1.25rem; border-top: 0; }
+.offer--transfer .btn { align-self: stretch; justify-content: center; margin-top: auto; text-align: center; white-space: normal; }
+.offer--transfer .offer-transfer-link { align-self: center; margin-top: .5rem; }
+
+/* Resumen del precio en las tarjetas de estudiantes, seguro y traslado. */
 .price-summary { display: flex; align-items: center; gap: .875rem; width: 100%; margin-top: 1.5rem; padding-block: 1.125rem; border-block: 1px solid var(--line-strong); color: var(--blue-900); }
 .offer--student .price-summary { border-color: #eccb8c; }
 .price-summary__media { flex: none; }
