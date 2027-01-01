@@ -43,7 +43,7 @@ function SchengenQuote() {
             <p aria-live="polite" aria-atomic="true">
               <strong aria-hidden="true">${reduce ? total.toFixed(2) : <SlidingNumber number={total} decimalPlaces={2} />}</strong>
               <span className="sr-only">{formatUSD(total)}</span>
-              <span>Estimado por persona<br />para {days} días de viaje</span>
+              <span>Estimado por persona<br />para <b>{days} días</b> de viaje</span>
             </p>
             <Button to={'/seguros?dias=' + days} iconEnd={<ArrowRight />}>Cotizar mi seguro</Button>
             <small>Puedes ajustar los días y viajeros al cotizar.</small>

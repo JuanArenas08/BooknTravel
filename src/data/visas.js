@@ -123,14 +123,11 @@ export const VISAS = [
     ],
     includes: [
       'Evaluación de perfil',
-      'Orientación de requisitos',
-      'Formularios',
       'Agendamiento de cita',
-      'Revisión documental',
+      'Formularios',
       'Reservas aéreas y hoteleras, itinerario o circuito',
       'Organización completa de la carpeta (sin impresión)',
       'Preparación y seguimiento',
-      'Orientación sobre el seguro de viaje',
     ],
     excludes: [
       ['Tasas y citas', 'Tasas consulares y cargos de BLS por agendamiento o servicio, si corresponden.'],
