@@ -3,15 +3,8 @@ import { AlertCircle, Minus, Plus } from '../Icons/index.jsx'
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
 import Button from '../Button/Button.jsx'
 import { SEGURO } from '../../data/content.js'
+import { estimateTotal, formatUSD } from '../../lib/insurance.js'
 import './InsuranceCalculator.css'
-
-export const formatUSD = (n) => `$${n.toFixed(2)}`
-
-// Valor estimado = días × viajeros × 5.75 (§7.1). Se calcula en centavos para evitar
-// errores de coma flotante: 15 × 1 = $86.25 · 10 × 2 = $115.00.
-export function estimateTotal(days, travelers) {
-  return Math.round(days * travelers * Math.round(SEGURO.dailyRate * 100)) / 100
-}
 
 const INT = /^\d+$/
 function check(raw, label) {

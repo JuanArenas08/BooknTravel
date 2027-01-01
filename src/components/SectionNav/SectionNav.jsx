@@ -31,7 +31,7 @@ export default function SectionNav({ sections }) {
   }, [sections])
 
   return (
-    <nav className={`section-nav ${show ? 'is-on' : ''}`} aria-label="En esta página">
+    <nav className={`section-nav ${show ? 'is-on' : ''}`} aria-label="En esta página" inert={!show ? true : undefined}>
       <LineSidebar
         items={sections.map((s) => s.label)}
         active={active}
@@ -43,7 +43,10 @@ export default function SectionNav({ sections }) {
         maxShift={10}
         itemGap={14}
         fontSize={0.92}
-        onItemClick={(i) => document.getElementById(sections[i].id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        onItemClick={(i) => document.getElementById(sections[i].id)?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start',
+        })}
       />
     </nav>
   )

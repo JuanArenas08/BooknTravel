@@ -33,8 +33,19 @@
    step, with no CSS transitions to stagger. */
 .line-sidebar__item {
   position: relative;
+}
+
+.line-sidebar__button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
+.line-sidebar__button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 5px; }
 
 /* Widen the pointer target so items react a touch before the cursor arrives */
 .line-sidebar__item::before {
