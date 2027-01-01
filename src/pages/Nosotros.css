@@ -31,22 +31,19 @@
 .ab-founder .smart-img {
   border-radius: 28px;
   height: auto;
-  aspect-ratio: 1 / 1.1;
+  aspect-ratio: 4 / 5;
 }
+.ab-founder .smart-img img { object-position: center 70%; }
+.ab-founder .smart-img__preview { background-position: center 70%; }
 .ab-founder figcaption {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
   display: grid;
-  padding: 0.85rem 1.1rem;
-  border-radius: 16px;
-  background: var(--blue);
-  color: #fff;
-  box-shadow: var(--shadow);
+  gap: .25rem;
+  padding: 1rem .25rem 0;
+  color: var(--blue-900);
 }
 .ab-founder figcaption span {
   font-size: 0.88rem;
-  color: #c9d6e5;
+  color: var(--muted);
 }
 .ab-time {
   list-style: none;
