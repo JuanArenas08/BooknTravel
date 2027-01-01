@@ -1,8 +1,6 @@
 import VisaSignpost from '../Art/VisaSignpost.jsx'
 import Button from '../Button/Button.jsx'
-import { Buildings, HandCoins, Info, Receipt, WarningCircle } from '../Icons/index.jsx'
-import PriceTicket from '../PriceTicket/PriceTicket.jsx'
-import Counter from '../reactbits/Counter/Counter.jsx'
+import { Buildings, GraduationCap, HandCoins, Info, Receipt, UserFocus, WarningCircle } from '../Icons/index.jsx'
 import Highlight from '../ui/Highlight.jsx'
 import { CONSULTA } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
@@ -18,9 +16,10 @@ export default function VisaConsultation() {
           <p className="visa-eyebrow">Antes de empezar</p>
           <h2 id="consulta-title">¿No sabes qué <Highlight>trámite necesitas?</Highlight></h2>
           <p>Una consulta personalizada para analizar tu perfil laboral, económico, familiar y migratorio, y orientarte sobre requisitos, costos y opciones.</p>
-          <PriceTicket
-            title={<Counter tabular={false} value={CONSULTA.general} prefix="$" fontSize="var(--price-size)" fontWeight={750} />}
-            detail="Tarifa general" priceLabel="Estudiante" price={CONSULTA.student} />
+          <dl className="consultation-rates">
+            <div><dt><UserFocus size={28} />Tarifa general</dt><dd>${CONSULTA.general}</dd></div>
+            <div><dt><GraduationCap size={28} />Estudiante</dt><dd>${CONSULTA.student}</dd></div>
+          </dl>
           <Button href={whatsappLink('¡Hola, Book&Travel! Quiero agendar una consulta personalizada.')}>Agendar mi consulta</Button>
         </div>
         <div className="visa-consultation__conditions">

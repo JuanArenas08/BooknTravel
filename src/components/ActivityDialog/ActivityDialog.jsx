@@ -61,7 +61,7 @@ export default function ActivityDialog({ activity, onClose }) {
             </dl>
             <p className="activity__tip"><Info size={20} aria-hidden="true" />{shown.tip}</p>
           </div>
-          <div className="activity__stub">
+          <div className="activity__foot">
             <p>{shown.optional ? 'Actividad opcional, con costo adicional.' : 'La cotización es gratuita.'}</p>
             <Button href="#cotizar" size="sm" onClick={goToQuote}>Cotizar mi viaje</Button>
           </div>

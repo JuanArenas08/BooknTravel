@@ -16,7 +16,7 @@
 .destination-accordion .ag-panel,
 .destination-accordion .ag-panel__media { will-change: auto; }
 
-/* Pase del paquete: mismo talón perforado del resto de la web */
+/* Pase del paquete: mismo talón perforado que en el catálogo */
 .trip-pass { --notch: 10px; display: flex; margin-top: 1.5rem; color: var(--ink); }
 .trip-pass__info,
 .trip-pass__stub { padding: 1.75rem; }
