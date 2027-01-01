@@ -1,17 +1,24 @@
 import { useState } from 'react'
-import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
 import { motion, useReducedMotion } from 'motion/react'
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard.jsx'
 import GlareHover from '../reactbits/GlareHover/GlareHover.jsx'
+import InsuredLuggage from '../Art/InsuredLuggage.jsx'
 import StudentPassport from '../Art/StudentPassport.jsx'
 import TransferRoute from '../Art/TransferRoute.jsx'
 import Flag from '../Art/Flags.jsx'
 import { Link } from 'react-router-dom'
+import Counter from '../reactbits/Counter/Counter.jsx'
+import PriceTicket from '../PriceTicket/PriceTicket.jsx'
+import Highlight from '../ui/Highlight.jsx'
 import Button from '../Button/Button.jsx'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
 import { SEGURO } from '../../data/content.js'
+import { estimateTotal } from '../../lib/insurance.js'
 import './ServicesBento.css'
+
+// Borde ondulado del sello del descuento (14 ondas)
+const SEAL_PATH = 'M95.0 50.0A10.2 10.2 0 0190.5 69.5A10.2 10.2 0 0178.1 85.2A10.2 10.2 0 0160.0 93.9A10.2 10.2 0 0140.0 93.9A10.2 10.2 0 0121.9 85.2A10.2 10.2 0 019.5 69.5A10.2 10.2 0 015.0 50.0A10.2 10.2 0 019.5 30.5A10.2 10.2 0 0121.9 14.8A10.2 10.2 0 0140.0 6.1A10.2 10.2 0 0160.0 6.1A10.2 10.2 0 0178.1 14.8A10.2 10.2 0 0190.5 30.5A10.2 10.2 0 0195.0 50.0z'
 
 function VisaOffer() {
   return (
@@ -27,17 +34,53 @@ function VisaOffer() {
   )
 }
 
+/** Grupo de opciones en píldora: una sola queda elegida. */
+function ChoicePills({ label, labelledBy, className, options, value, onChange }) {
+  return (
+    <div className={className} role="group" aria-label={label} aria-labelledby={labelledBy}>
+      {options.map(option => (
+        <button type="button" key={option.value} aria-pressed={value === option.value} onClick={() => onChange(option.value)}>
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function PercentSeal() {
+  return (
+    <svg viewBox="0 0 100 100" className="offer-seal">
+      <path d={SEAL_PATH} fill="var(--yellow)" />
+      <circle cx="50" cy="50" r="38" fill="var(--blue-900)" />
+      <g fill="none" stroke="var(--yellow)" strokeWidth="7" strokeLinecap="round">
+        <path d="M65 33L35 67" />
+        <circle cx="37" cy="38" r="7.5" />
+        <circle cx="63" cy="62" r="7.5" />
+      </g>
+    </svg>
+  )
+}
+
 function StudentOffer() {
-  const schengen = publishedVisas().find(v => v.slug === 'schengen')
+  const visas = publishedVisas()
+  const [slug, setSlug] = useState('schengen')
+  const visa = visas.find(v => v.slug === slug)
   return (
     <article className="offer offer--student">
-      <div className="offer-student-head">
-        <p className="offer-saving">50<span>%</span></p>
+      <div className="offer-head">
+        <p className="offer-saving">
+          <span className="sr-only">50%</span>
+          <span className="offer-saving__figure" aria-hidden="true"><Counter tabular={false} value={50} fontSize="1em" /><PercentSeal /></span>
+        </p>
         <StudentPassport />
       </div>
-      <h3>Tu asesoría de visa,<br />a mitad de precio.</h3>
+      <h3>Tu asesoría de visa,<br /><Highlight>a mitad de precio.</Highlight></h3>
       <p>Para estudiantes activos con certificado de matrícula vigente.</p>
-      <dl className="offer-student-example"><dt>{schengen.name}</dt><dd><del>${schengen.general}</del><strong>${schengen.student}</strong></dd></dl>
+      <p className="offer-question" id="student-visa-question">¿Qué trámite necesitas?</p>
+      <ChoicePills className="offer-visas" labelledBy="student-visa-question" value={slug} onChange={setSlug}
+        options={visas.map(v => ({ value: v.slug, label: v.name }))} />
+      <PriceTicket media={<Flag code={visa.flag} width={54} />} title={visa.name}
+        detail={<>Tarifa general <del>${visa.general}</del></>} priceLabel="Estudiante" price={visa.student} />
       <p className="offer__fine">Aplica al estudiante. Tasas externas y acompañantes se pagan aparte.</p>
       <Button to="/visas#estudiantes" variant="secondary">Ver mi tarifa de estudiante</Button>
     </article>
@@ -46,18 +89,24 @@ function StudentOffer() {
 
 function InsuranceOffer() {
   const [days, setDays] = useState(7)
-  const total = Math.round(days * SEGURO.dailyRate * 100) / 100
   return (
     <article className="offer offer--insurance">
       <p className="insurance-kicker">Para tu visa Schengen</p>
-      <h3>Viaja con tranquilidad.</h3>
-      <p className="insurance-description">Seguro de viaje con certificado para tu solicitud y cobertura médica desde EUR 30.000.</p>
-      <div className="insurance-rate"><span>Desde</span><strong>${SEGURO.dailyRate.toFixed(2)}</strong><span>por día y persona</span></div>
-      <p className="insurance-question">¿Cuántos días viajas?</p>
-      <div className="offer-duration" role="group" aria-label="Duración del seguro">
-        {[7,15,30].map(d => <button type="button" key={d} aria-pressed={days === d} onClick={() => setDays(d)}>{d} días</button>)}
+      <div className="offer-head">
+        <p className="insurance-rate">
+          <span>Desde</span>
+          <Counter tabular={false} value={SEGURO.dailyRate} decimals={2} prefix="$" fontSize="var(--rate-size)" fontWeight={750} className="insurance-rate__price" />
+          <span>por día y persona</span>
+        </p>
+        <InsuredLuggage />
       </div>
-      <div className="offer-estimate" aria-live="polite"><span>Estimado para {days} días<br />por persona</span><strong aria-hidden="true">$<SlidingNumber number={total} decimalPlaces={2} /></strong><span className="sr-only">${total.toFixed(2)}</span></div>
+      <h3>Viaja con <Highlight>tranquilidad.</Highlight></h3>
+      <p className="insurance-description">Seguro de viaje con certificado para tu solicitud y cobertura médica desde EUR 30.000.</p>
+      <p className="offer-question" id="insurance-days-question">¿Cuántos días viajas?</p>
+      <ChoicePills className="offer-duration" labelledBy="insurance-days-question" value={days} onChange={setDays}
+        options={[7, 15, 30].map(d => ({ value: d, label: `${d} días` }))} />
+      <PriceTicket title={`${days} días de viaje`} detail="Estimado por persona" priceLabel="Total"
+        price={estimateTotal(days, 1)} decimals={2} />
       <p className="offer__fine">El asesor confirma el precio final según el plan.</p>
       <Button to={'/seguros?dias=' + days}>Cotizar mi seguro</Button>
       <Link className="insurance-visas-link" to="/visas">Ver todas las asesorías de visas <span aria-hidden="true">→</span></Link>
@@ -72,9 +121,8 @@ function AirportTransferOffer() {
       <div className="offer-transfer-body">
         <h3>Tu viaje empieza<br />en la puerta de casa.</h3>
         <p>Traslado al aeropuerto de Guayaquil y de regreso, sin costo adicional con tu paquete.</p>
-        <div className="offer-cities" role="group" aria-label="Ciudad de recogida">
-          {['Guayaquil','Durán','Samborondón'].map(value => <button type="button" key={value} aria-pressed={city === value} onClick={() => setCity(value)}>{value}</button>)}
-        </div>
+        <ChoicePills className="offer-cities" label="Ciudad de recogida" value={city} onChange={setCity}
+          options={['Guayaquil', 'Durán', 'Samborondón'].map(name => ({ value: name, label: name }))} />
         <div className="offer-transfer-selection" aria-live="polite">
           <h4>Recogida en {city}</h4>
           <TransferRoute city={city} />

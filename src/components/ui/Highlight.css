@@ -1,0 +1,8 @@
+.highlight {
+  color: inherit;
+  background: linear-gradient(var(--highlight, var(--yellow)), var(--highlight, var(--yellow))) no-repeat 0 82% / 0 42%;
+  transition: background-size 0.9s var(--ease) 0.2s;
+}
+.highlight.is-drawn {
+  background-size: 100% 42%;
+}

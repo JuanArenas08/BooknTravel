@@ -1,17 +1,3 @@
-.student-passport {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.student-passport__forearm,
-.student-passport__document,
-.student-passport__eyes {
-  animation-play-state: paused;
-}
-.student-passport.is-playing :is(.student-passport__forearm, .student-passport__document, .student-passport__eyes) {
-  animation-play-state: running;
-}
 /* El brazo gira desde el codo y el pasaporte desde la mano. */
 .student-passport__forearm {
   transform-origin: 181px 180px;

@@ -1,0 +1,9 @@
+.animated-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.animated-scene:not(.is-playing) * {
+  animation-play-state: paused;
+}
