@@ -69,7 +69,7 @@ export default function Header() {
           <ul className="nav__list">
             {NAV.map((item) => (
               <li key={item.to} className={`nav__item ${item.children ? 'has-sub' : ''}`} data-sub-open={sub === item.to}>
-                <NavLink to={item.to} end={item.end} className="nav__link">
+                <NavLink to={item.to} end={item.end} className="nav__link" onClick={() => { setOpen(false); setSub(null) }}>
                   {item.label}
                 </NavLink>
                 {item.children && (

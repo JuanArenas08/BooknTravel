@@ -338,14 +338,14 @@
   padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
   background: linear-gradient(var(--blue-50), #fff);
 }
-.crumbs--dark li {
-  color: var(--muted);
+.pkg-hero .crumbs--dark li {
+  color: #38516b;
 }
-.crumbs--dark a {
-  color: var(--blue);
+.pkg-hero .crumbs--dark a {
+  color: #183b60;
 }
-.crumbs--dark [aria-current] {
-  color: var(--ink);
+.pkg-hero .crumbs--dark [aria-current] {
+  color: #805400;
 }
 .pkg-hero__grid {
   display: grid;
@@ -393,7 +393,7 @@
 .pkg-gallery__copy p { max-width: 46ch; line-height: 1.5; }
 .pkg-gallery__copy p:first-child { display: flex; gap: .6rem; align-items: center; color: #fff; font-weight: 600; }
 .pkg-gallery__copy img { border-radius: 4px; }
-.pkg-gallery__duration { display: grid; gap: .5rem; justify-items: end; padding-bottom: .15rem; font-weight: 700; font-size: clamp(.875rem, 1.3vw, 1.125rem); font-variant-numeric: tabular-nums; }
+.pkg-gallery__duration { display: grid; gap: .5rem; justify-items: start; padding-bottom: .15rem; font-weight: 700; font-size: clamp(.875rem, 1.3vw, 1.125rem); font-variant-numeric: tabular-nums; }
 .pkg-gallery__duration span { display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
 .pkg-gallery__duration svg { flex: 0 0 24px; width: 24px; height: 24px; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {

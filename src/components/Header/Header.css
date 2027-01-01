@@ -163,7 +163,7 @@
   }
   .nav__item {
     display: grid;
-    grid-template-columns: 1fr 52px;
+    grid-template-columns: max-content 1fr;
     align-items: center;
     border-bottom: 1px solid var(--line);
   }
@@ -180,8 +180,12 @@
     text-decoration-thickness: 3px;
   }
   .nav__toggle {
-    width: 52px;
+    width: 100%;
     height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 1rem;
   }
   .nav__sub {
     grid-column: 1 / -1;
