@@ -95,23 +95,15 @@
   .offer--visa .offer-destinations a { height: 100%; }
 }
 
-/* Tarifa del estudiante: dos barras a escala, así se ve la mitad. */
-.student-rate { --price-size: clamp(2rem,1.4rem + 2.4vw,2.75rem); display: grid; gap: .5rem; width: 100%; margin-top: 1.5rem; color: var(--blue-900); }
-.student-rate__visa { display: flex; align-items: center; gap: .75rem; margin-bottom: .25rem; font: 700 1.25rem/1.2 var(--display-font); }
-.student-rate__visa svg { flex: none; display: block; border-radius: 4px; }
-.student-rate__bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 48px; padding: .5rem 1rem; border-radius: 12px; background: #fff; font-size: .95rem; font-weight: 600; }
-.student-rate__bar del { font: 700 1.35rem/1 var(--display-font); }
-.student-rate__row { display: flex; align-items: center; gap: .75rem; font-size: .95rem; font-weight: 700; }
-.student-rate__bar--student { flex: none; justify-content: flex-end; min-height: 72px; background: var(--blue-900); color: var(--yellow); }
-.student-rate__price { font: 750 var(--price-size)/1 var(--display-font); }
-
-/* Total del seguro con los días del viaje marcados en el calendario. */
-.insurance-estimate { --price-size: clamp(2rem,1.4rem + 2.4vw,2.75rem); width: 100%; margin-top: 1.5rem; color: var(--blue-900); }
-.insurance-estimate__total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
-.insurance-estimate__total strong { display: block; font: 700 1.25rem/1.2 var(--display-font); }
-.insurance-estimate__total p span { color: var(--muted); font-size: .875rem; }
-.insurance-estimate__price { font: 750 var(--price-size)/1 var(--display-font); }
-.insurance-estimate__days { display: grid; grid-template-columns: repeat(10,1fr); gap: .375rem; margin-top: .75rem; }
-.insurance-estimate__days span { height: 20px; border-radius: 6px; background: var(--blue-100); transition: background-color .2s linear calc(var(--day) * 12ms); }
-.insurance-estimate__days .is-trip { background: #a9dfcb; }
-@media (prefers-reduced-motion: reduce) { .insurance-estimate__days span { transition: none; } }
+/* Resumen del precio en las tarjetas de estudiantes y seguro. */
+.price-summary { display: flex; align-items: center; gap: .875rem; width: 100%; margin-top: 1.5rem; padding-block: 1.125rem; border-block: 1px solid var(--line-strong); color: var(--blue-900); }
+.offer--student .price-summary { border-color: #eccb8c; }
+.price-summary__media { flex: none; }
+.price-summary__media svg { display: block; border-radius: 4px; }
+.price-summary__text { flex: 1; min-width: 0; }
+.price-summary__text strong { display: block; font: 700 1.25rem/1.25 var(--display-font); letter-spacing: -.02em; }
+.price-summary__text > span { display: block; margin-top: .25rem; font-size: .9rem; line-height: 1.4; }
+.price-summary__amount { flex: none; text-align: right; }
+.price-summary__amount > span:first-child { display: block; font-size: .9rem; font-weight: 600; line-height: 1.4; }
+.price-summary__price { font: 750 clamp(2.25rem,1.5rem + 2.6vw,3.25rem)/1.05 var(--display-font); letter-spacing: -.04em; }
+@media (max-width: 400px) { .price-summary__media { display: none; } }
