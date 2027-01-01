@@ -60,37 +60,13 @@ function PercentSeal() {
   )
 }
 
-/** Las dos tarifas a escala: la barra del estudiante mide lo que paga respecto a la general. */
-function StudentRate({ visa }) {
+/** Resumen del precio: qué se paga a la izquierda y la cifra, grande, a la derecha. */
+function PriceSummary({ media, title, detail, label, price }) {
   return (
-    <div className="student-rate" aria-live="polite">
-      <p className="student-rate__visa"><Flag code={visa.flag} width={36} /><strong>{visa.name}</strong></p>
-      <p className="student-rate__bar"><span>Tarifa general</span><del>${visa.general}</del></p>
-      <p className="student-rate__row">
-        <span className="student-rate__bar student-rate__bar--student" style={{ width: `${(visa.student / visa.general) * 100}%` }}>
-          <PopNumber className="student-rate__price">{`$${visa.student}`}</PopNumber>
-        </span>
-        <span>Estudiante</span>
-      </p>
-    </div>
-  )
-}
-
-const MAX_DAYS = 30
-
-/** Total del seguro sobre un calendario de 30 días: se llenan los días que dura el viaje. */
-function InsuranceEstimate({ days }) {
-  return (
-    <div className="insurance-estimate">
-      <div className="insurance-estimate__total" aria-live="polite">
-        <p><strong>{days} días de viaje</strong><span>Estimado por persona</span></p>
-        <PopNumber className="insurance-estimate__price">{`$${estimateTotal(days, 1).toFixed(2)}`}</PopNumber>
-      </div>
-      <div className="insurance-estimate__days" aria-hidden="true">
-        {Array.from({ length: MAX_DAYS }, (_, i) => (
-          <span key={i} className={i < days ? 'is-trip' : undefined} style={{ '--day': i }} />
-        ))}
-      </div>
+    <div className="price-summary" aria-live="polite">
+      {media && <span className="price-summary__media">{media}</span>}
+      <p className="price-summary__text"><strong>{title}</strong><span>{detail}</span></p>
+      <p className="price-summary__amount"><span>{label}</span><PopNumber className="price-summary__price">{price}</PopNumber></p>
     </div>
   )
 }
@@ -113,7 +89,8 @@ function StudentOffer() {
       <p className="offer-question" id="student-visa-question">¿Qué trámite necesitas?</p>
       <ChoicePills className="offer-visas" labelledBy="student-visa-question" value={slug} onChange={setSlug}
         options={visas.map(v => ({ value: v.slug, label: v.name }))} />
-      <StudentRate visa={visa} />
+      <PriceSummary media={<Flag code={visa.flag} width={40} />} title={visa.name}
+        detail={<>Tarifa general <del>${visa.general}</del></>} label="Estudiante" price={`$${visa.student}`} />
       <p className="offer__fine">Aplica al estudiante. Tasas externas y acompañantes se pagan aparte.</p>
       <Button to="/visas#estudiantes" variant="secondary">Ver mi tarifa de estudiante</Button>
     </article>
@@ -138,7 +115,8 @@ function InsuranceOffer() {
       <p className="offer-question" id="insurance-days-question">¿Cuántos días viajas?</p>
       <ChoicePills className="offer-duration" labelledBy="insurance-days-question" value={days} onChange={setDays}
         options={[7, 15, 30].map(d => ({ value: d, label: `${d} días` }))} />
-      <InsuranceEstimate days={days} />
+      <PriceSummary title={`${days} días de viaje`} detail="Estimado por persona" label="Total"
+        price={`$${estimateTotal(days, 1).toFixed(2)}`} />
       <p className="offer__fine">El asesor confirma el precio final según el plan.</p>
       <Button to={'/seguros?dias=' + days}>Cotizar mi seguro</Button>
       <Link className="insurance-visas-link" to="/visas">Ver todas las asesorías de visas <span aria-hidden="true">→</span></Link>
