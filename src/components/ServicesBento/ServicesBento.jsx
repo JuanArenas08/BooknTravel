@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard.jsx'
 import GlareHover from '../reactbits/GlareHover/GlareHover.jsx'
 import TransferRoute from '../Art/TransferRoute.jsx'
+import Flag from '../Art/Flags.jsx'
 import { Link } from 'react-router-dom'
 import Button from '../Button/Button.jsx'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
@@ -16,10 +17,10 @@ function VisaOffer() {
       <h3>Asesoría para tu visa.</h3>
       <p>Revisamos tu perfil y preparamos contigo los requisitos de tu solicitud.</p>
       <ul className="offer-destinations">
-        {publishedVisas().map(v => <li key={v.slug}><Link to={'/visas/' + v.slug}><span>{v.name}</span><strong>${v.general}</strong></Link></li>)}
+        {publishedVisas().map(v => <li key={v.slug}><Link to={'/visas/' + v.slug}><span className="offer-destination__flag"><Flag code={v.flag} width={130} /></span><span className="offer-destination__name">{v.name}</span><strong>${v.general}</strong></Link></li>)}
       </ul>
       <p className="offer__fine">Honorarios por solicitante. Tasas externas aparte.</p>
-      <div className="offer__actions"><Button to="/visas">Elegir mi asesoría</Button><Link to="/visas#consulta">Consulta personalizada · ${CONSULTA.general}</Link></div>
+      <div className="offer__actions"><Button to="/visas">Elegir mi asesoría</Button><Link className="offer-consultation" to="/visas#consulta"><span>Consulta personalizada</span><strong>${CONSULTA.general}</strong></Link></div>
     </article>
   )
 }
