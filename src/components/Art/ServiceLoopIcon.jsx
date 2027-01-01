@@ -19,12 +19,12 @@ const drawings = {
   traslado: <><path d="M3 16V10l3-4h11l4 4v6H3Zm2-6h14M7 16v2m10-2v2M7 13h2m6 0h2"/><circle cx="7" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></>,
 }
 const colors = {
-  galapagos: ['#cce8da', '#08765b'], panama: ['#dce8f9', '#2360a1'], punta: ['#c8efe9', '#087d79'],
-  americana: ['#f9d8dd', '#a33343'], esta: ['#d5e9ff', '#205c9e'], schengen: ['#d9e2fc', '#284c9f'],
-  paquetes: ['#ffebc1', '#986105'], visas: ['#d9e2fc', '#284c9f'], medico: ['#f9d8dd', '#a33343'], medicina: ['#d5e9ff', '#205c9e'], emergencia: ['#ffe4ca', '#a85024'], equipaje: ['#ffebc1', '#986105'], repatriacion: ['#d9e2fc', '#284c9f'], asistencia: ['#d2ebe1', '#08705d'],
+  galapagos: ['#cce8da', '#08765b'], panama: ['#d6e4ef', '#003c6a'], punta: ['#c8efe9', '#087d79'],
+  americana: ['#f9d8dd', '#a33343'], esta: ['#d6e4ef', '#003c6a'], schengen: ['#d6e4ef', '#003c6a'],
+  paquetes: ['#ffebc1', '#986105'], visas: ['#d6e4ef', '#003c6a'], medico: ['#f9d8dd', '#a33343'], medicina: ['#d6e4ef', '#003c6a'], emergencia: ['#ffe4ca', '#a85024'], equipaje: ['#ffebc1', '#986105'], repatriacion: ['#d6e4ef', '#003c6a'], asistencia: ['#d2ebe1', '#08705d'],
   alemania: ['#ffe5b9', '#a45d0c'], seguro: ['#d2ebe1', '#08705d'], traslado: ['#ffebc1', '#986105'],
 }
 export default function ServiceLoopIcon({ name, size = 26 }) {
   const [background, accent] = colors[name] ?? ['#fcebc6', '#986105']
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#173454" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={background} stroke="none" /><g stroke={accent} style={{ '--loop-accent': accent }} className="loop-art">{drawings[name]}</g></svg>
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#003c6a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={background} stroke="none" /><g stroke={accent} style={{ '--loop-accent': accent }} className="loop-art">{drawings[name]}</g></svg>
 }

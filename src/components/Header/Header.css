@@ -8,7 +8,7 @@
 }
 .site-header.is-scrolled {
   border-color: var(--line);
-  box-shadow: 0 6px 20px -18px rgba(26, 43, 64, 0.5);
+  box-shadow: 0 6px 20px -18px rgba(0, 45, 80, 0.5);
 }
 .site-header__row {
   height: var(--header-h);

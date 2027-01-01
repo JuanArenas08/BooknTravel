@@ -245,7 +245,7 @@
   padding: 1.5rem;
   display: grid;
   gap: 1rem;
-  box-shadow: 0 24px 50px -24px rgba(10, 20, 35, 0.55);
+  box-shadow: 0 24px 50px -24px rgba(0, 45, 80, 0.55);
 }
 .fee-card__label {
   font-weight: 600;
@@ -342,7 +342,7 @@
   color: #38516b;
 }
 .pkg-hero .crumbs--dark a {
-  color: #183b60;
+  color: var(--blue);
 }
 .pkg-hero .crumbs--dark [aria-current] {
   color: #805400;
@@ -380,7 +380,7 @@
 .pkg-gallery::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(0deg, #04172ef5, #04172eaa 48%, transparent 98%);
+  background: linear-gradient(0deg, #003c6af5, #003c6ac4 48%, transparent 98%);
 }
 .pkg-gallery__copy--compact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; width: 100%; }
 .pkg-gallery__copy h1 {
@@ -434,7 +434,7 @@
   position: absolute;
   inset: 45% 0 0;
   z-index: 0;
-  background: linear-gradient(transparent, rgba(26, 43, 64, 0.85));
+  background: linear-gradient(transparent, rgba(0, 60, 106, 0.9));
   pointer-events: none;
 }
 .moment__cap {
@@ -927,7 +927,7 @@
 }
 .act:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 44px -32px rgba(26, 43, 64, 0.5);
+  box-shadow: 0 24px 44px -32px rgba(0, 45, 80, 0.5);
 }
 .act__photo {
   position: relative;
@@ -1215,7 +1215,7 @@
   background: #fff;
   color: var(--blue);
   font-weight: 600;
-  box-shadow: 0 14px 30px -18px rgba(26, 43, 64, 0.6);
+  box-shadow: 0 14px 30px -18px rgba(0, 45, 80, 0.6);
 }
 .cov2__grid {
   list-style: none;
@@ -1242,7 +1242,7 @@
 }
 .cov2__item:hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 36px -28px rgba(26, 43, 64, 0.55);
+  box-shadow: 0 20px 36px -28px rgba(0, 45, 80, 0.55);
 }
 .cov2__ic {
   flex: none;

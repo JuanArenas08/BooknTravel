@@ -1,4 +1,4 @@
-.visa-exclusions { display: grid; gap: 1.5rem clamp(2rem,5vw,4.5rem); align-items: center; margin-top: clamp(2.5rem,5vw,4.5rem); padding: clamp(1.25rem,3.6vw,3rem); background: #fff; color: var(--blue-900); border-radius: var(--r-lg); box-shadow: 0 8px 36px #11294808; }
+.visa-exclusions { display: grid; gap: 1.5rem clamp(2rem,5vw,4.5rem); align-items: center; margin-top: clamp(2.5rem,5vw,4.5rem); padding: clamp(1.25rem,3.6vw,3rem); background: #fff; color: var(--blue-900); border-radius: var(--r-lg); box-shadow: 0 8px 36px #003c6a08; }
 .visa-exclusions h3 { color: var(--blue-900); font: 700 clamp(1.75rem,1.3rem + 2vw,2.75rem)/1.1 var(--display-font); letter-spacing: -.04em; }
 .visa-exclusions .split-ticket { max-width: 290px; margin-top: 1.25rem; }
 .visa-exclusions dl { display: grid; gap: .9rem; margin: 0; }
@@ -20,7 +20,7 @@
 .extra-stub__icon { --ic-accent: #fff; position: absolute; inset: 0 auto 0 0; display: grid; place-items: center; width: var(--stub); }
 .extra-stub dt { font: 700 clamp(1.15rem,1rem + .7vw,1.45rem)/1.25 var(--display-font); letter-spacing: -.02em; overflow-wrap: break-word; }
 .extra-stub dd { margin: .3rem 0 0; color: var(--body); font-size: .975rem; line-height: 1.5; overflow-wrap: break-word; }
-.extra-stub a { display: inline-flex; align-items: center; min-height: 32px; color: #064e77; font-weight: 600; text-underline-offset: 4px; }
+.extra-stub a { display: inline-flex; align-items: center; min-height: 32px; color: var(--blue); font-weight: 600; text-underline-offset: 4px; }
 .visa-exclusions__note { border-top: 1px solid var(--line); color: var(--muted); padding-top: 1.25rem; font-size: .9rem; line-height: 1.6; }
 @media (min-width: 900px) {
   .visa-exclusions { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }

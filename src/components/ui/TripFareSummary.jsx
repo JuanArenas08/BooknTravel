@@ -20,10 +20,10 @@ function FlightArc() {
   return (
     <AnimatedScene className="fare-arc" viewBox="0 0 200 68" fill="none">
       <path d="M16 54 Q100 -22 184 54" stroke="#8297ab" strokeWidth="1.75" strokeDasharray="4 5" />
-      <circle cx="16" cy="54" r="4" fill="#183d62" />
-      <circle cx="184" cy="54" r="4" fill="#183d62" />
+      <circle cx="16" cy="54" r="4" fill="#003c6a" />
+      <circle cx="184" cy="54" r="4" fill="#003c6a" />
       <g className="fare-arc__plane">
-        <path fill="#102f51" stroke="var(--blue-50)" strokeWidth="2" strokeLinejoin="round"
+        <path fill="#003c6a" stroke="var(--blue-50)" strokeWidth="2" strokeLinejoin="round"
           d="M20 0Q19 -3 12 -3H5L-5 -16H-10L-5 -3L-13 -2L-16 -7H-20L-18 0L-20 7H-16L-13 2L-5 3L-10 16H-5L5 3H12Q19 3 20 0Z" />
       </g>
     </AnimatedScene>

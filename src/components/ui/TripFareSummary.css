@@ -20,7 +20,7 @@
   margin-top: 1.5rem;
 }
 .fare-airport { display: grid; justify-items: center; gap: .25rem; }
-.fare-airport img { border-radius: 4px; box-shadow: 0 0 0 1px #0e32541a, 0 2px 5px #0e32541a; }
+.fare-airport img { border-radius: 4px; box-shadow: 0 0 0 1px #003c6a1a, 0 2px 5px #003c6a1a; }
 .fare-airport strong { font: 750 1.5rem/1.2 var(--display-font); }
 .fare-airport span { font-size: .8125rem; color: var(--muted); }
 .fare-arc { width: 100%; max-width: 260px; justify-self: center; overflow: visible; }

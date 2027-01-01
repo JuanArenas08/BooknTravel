@@ -60,7 +60,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
-  box-shadow: 0 6px 14px -10px rgba(26, 43, 64, 0.5);
+  box-shadow: 0 6px 14px -10px rgba(0, 45, 80, 0.5);
 }
 .tr__label--tl {
   left: 22%;

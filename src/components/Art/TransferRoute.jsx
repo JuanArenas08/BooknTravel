@@ -62,7 +62,7 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
         <g transform="translate(590 60)">
           <ellipse cx="44" cy="124" rx="50" ry="6" fill="#003c6a" opacity=".08" />
           <rect x="54" y="8" width="16" height="70" rx="3" fill="#003c6a" />
-          <rect x="46" y="0" width="32" height="18" rx="5" fill="#5b7fa8" stroke="#003c6a" strokeWidth="3" />
+          <rect x="46" y="0" width="32" height="18" rx="5" fill="#4d7797" stroke="#003c6a" strokeWidth="3" />
           <path d="M0 120 V70 Q44 46 88 70 V120 Z" fill="#fff" stroke="#003c6a" strokeWidth="3" strokeLinejoin="round" />
           {[10, 28, 46, 64].map((x) => (
             <rect key={x} x={x} y="78" width="12" height="16" rx="2" fill="#bcd3ea" />

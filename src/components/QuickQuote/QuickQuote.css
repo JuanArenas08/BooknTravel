@@ -2,7 +2,7 @@
   background: #fff;
   color: var(--ink);
   border-radius: 28px;
-  box-shadow: 0 30px 70px -30px rgba(10, 20, 35, 0.55);
+  box-shadow: 0 30px 70px -30px rgba(0, 45, 80, 0.55);
   overflow: hidden;
 }
 .qq__tabs {

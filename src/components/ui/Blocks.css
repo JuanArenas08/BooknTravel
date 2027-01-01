@@ -15,7 +15,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #051932ee, #051932b8 40%, #05193208 92%);
+  background: linear-gradient(90deg, #003c6af2, #003c6ac7 40%, #003c6a08 92%);
 }
 .page-hero__background + .page-hero__grid {
   position: relative;
@@ -26,7 +26,7 @@
 }
 @media (max-width: 960px) {
   .page-hero__background::after {
-    background: linear-gradient(0deg, #051932ee, #051932aa 80%, #05193288);
+    background: linear-gradient(0deg, #003c6af2, #003c6ac4 80%, #003c6a99);
   }
   .page-hero__background img {
     object-position: 72% center;

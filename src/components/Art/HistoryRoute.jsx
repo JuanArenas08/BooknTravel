@@ -23,7 +23,7 @@ const ART = {
       <circle cx="101" cy="78" r="6" fill={Y} transform="rotate(8 90 67)" />
       <g className="hr-float">
         <path d="M60 22 L92 34 L60 46 L28 34 Z" fill={N} />
-        <path d="M44 40v10c4 4 10 5 16 5s12-1 16-5V40" fill="#3c5a80" />
+        <path d="M44 40v10c4 4 10 5 16 5s12-1 16-5V40" fill="#33638c" />
         <path d="M86 36v14" stroke={Y} strokeWidth="3" strokeLinecap="round" />
         <circle cx="86" cy="52" r="3.5" fill={Y} />
       </g>

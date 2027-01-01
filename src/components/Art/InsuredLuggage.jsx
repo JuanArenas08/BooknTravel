@@ -7,7 +7,7 @@ const YELLOW = '#f6b63c'
 const AMBER = '#e2a02a'
 const MINT = '#c9e8dc'
 const GREEN = '#006a56'
-const RAIN = '#5b7fa8'
+const RAIN = '#4d7797'
 const PAPER = '#fff'
 
 const DROPS = [[34, 14], [72, 2], [142, 0], [182, 16]]

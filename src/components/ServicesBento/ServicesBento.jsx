@@ -154,7 +154,7 @@ export default function ServicesBento() {
               borderRadius="24px" background="transparent">{card}</GlareHover>
           ) : (
             <SpotlightCard theme={kind === 'visa' ? 'dark' : 'light'} intensity={.15}
-              spotlightColor={kind === 'insurance' ? '#5b7fa8' : '#f6b63c'}
+              spotlightColor={kind === 'insurance' ? '#4d7797' : '#f6b63c'}
               style={{ '--spotlight-card-surface': kind === 'visa' ? 'var(--blue-900)' : '#ffffff' }}>
               {card}
             </SpotlightCard>
