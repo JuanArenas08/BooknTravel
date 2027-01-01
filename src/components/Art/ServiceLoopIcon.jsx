@@ -10,6 +10,12 @@ const drawings = {
   seguro: <><path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="M12 7v8m-4-4h8"/></>,
   traslado: <><path d="M3 16V10l3-4h11l4 4v6H3Zm2-6h14M7 16v2m10-2v2M7 13h2m6 0h2"/><circle cx="7" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></>,
 }
+const colors = {
+  galapagos: ['#cce8da', '#08765b'], panama: ['#dce8f9', '#2360a1'], punta: ['#c8efe9', '#087d79'],
+  americana: ['#f9d8dd', '#a33343'], esta: ['#d5e9ff', '#205c9e'], schengen: ['#d9e2fc', '#284c9f'],
+  alemania: ['#ffe5b9', '#a45d0c'], seguro: ['#d2ebe1', '#08705d'], traslado: ['#ffebc1', '#986105'],
+}
 export default function ServiceLoopIcon({ name, size = 26 }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f9c354" fillOpacity=".25" stroke="none" />{drawings[name]}</svg>
+  const [background, accent] = colors[name] ?? ['#fcebc6', '#986105']
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#173454" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={background} stroke="none" /><g style={{ '--loop-accent': accent }} className="loop-art">{drawings[name]}</g></svg>
 }

@@ -44,15 +44,18 @@ function InsuranceOffer() {
   const total = (Math.round(days * SEGURO.dailyRate * 100) / 100).toFixed(2)
   return (
     <article className="offer offer--insurance">
-      <h3>Seguro de viaje Schengen.</h3>
-      <p className="offer-daily-price"><strong>${SEGURO.dailyRate.toFixed(2)}</strong><span>por día y persona</span></p>
-      <p>Desde EUR 30.000 de cobertura médica y certificado para tu solicitud de visa.</p>
+      <p className="insurance-kicker">Para tu visa Schengen</p>
+      <h3>Viaja con tranquilidad.</h3>
+      <p className="insurance-description">Seguro de viaje con certificado para tu solicitud y cobertura médica desde EUR 30.000.</p>
+      <div className="insurance-rate"><span>Desde</span><strong>${SEGURO.dailyRate.toFixed(2)}</strong><span>por día y persona</span></div>
+      <p className="insurance-question">¿Cuántos días viajas?</p>
       <div className="offer-duration" role="group" aria-label="Duración del seguro">
         {[7,15,30].map(d => <button type="button" key={d} aria-pressed={days === d} onClick={() => setDays(d)}>{d} días</button>)}
       </div>
-      <div className="offer-estimate" aria-live="polite"><span>Estimado para una persona</span><strong>${total}</strong></div>
+      <div className="offer-estimate" aria-live="polite"><span>Estimado para {days} días<br />por persona</span><strong>${total}</strong></div>
       <p className="offer__fine">El asesor confirma el precio final según el plan.</p>
-      <Button to={'/seguros?dias=' + days} variant="secondary">Cotizar mi seguro</Button>
+      <Button to={'/seguros?dias=' + days}>Cotizar mi seguro</Button>
+      <Link className="insurance-visas-link" to="/visas">Ver todas las asesorías de visas <span aria-hidden="true">→</span></Link>
     </article>
   )
 }
