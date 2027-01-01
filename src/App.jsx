@@ -45,7 +45,7 @@ function Sparks({ children }) {
 export default function App() {
   useScrollRestore()
   const location = useLocation()
-  useEffect(() => trackPage(location.pathname), [location.pathname])
+  useEffect(() => trackPage(window.location.pathname), [location.pathname])
   const reduce = useReducedMotion()
   const fade = reduce
     ? {}
