@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { PAQUETES, getPaquete } from '../src/data/paquetes.js'
+import { ACTIVIDADES, getActividad } from '../src/data/actividades.js'
 import { VISAS, publishedVisas, getVisa } from '../src/data/visas.js'
 import { splitTripDuration } from '../src/lib/trip-duration.js'
 import { routes } from '../scripts/seo-plugin.js'
@@ -40,4 +41,21 @@ test('solo las visas publicadas aparecen en sus rutas y tienen datos de presenta
     assert.equal(v.student * 2, v.general, `${v.slug}: la interfaz anuncia 50% de descuento`)
   }
   assert.deepEqual(publishedVisas(), VISAS.filter(v => v.published))
+})
+
+test('cada actividad enlazada desde un paquete tiene su detalle completo', () => {
+  const used = new Set()
+  for (const p of PAQUETES) {
+    for (const item of [...(p.moments ?? []), ...(p.extras ?? [])]) {
+      if (!item.detail) continue
+      used.add(item.detail)
+      assert.ok(getActividad(item.detail), `${p.slug}: no existe la actividad ${item.detail}`)
+    }
+  }
+  for (const [id, a] of Object.entries(ACTIVIDADES)) {
+    assert.ok(used.has(id), `${id}: ningún paquete la usa`)
+    for (const field of ['about', 'facts', 'tips']) assert.ok(a[field]?.length, `${id}: falta ${field}`)
+    for (const fact of a.facts) assert.ok(fact.length === 2 && fact.every(Boolean), `${id}: dato incompleto`)
+  }
+  assert.equal(getActividad(undefined), null)
 })
