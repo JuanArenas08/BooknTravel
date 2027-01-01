@@ -2,7 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
-import { AlertCircle, ChevronRight, Luggage, ShieldCheck, Stamp } from '../Icons/index.jsx'
+import { AlertCircle, ChevronRight } from '../Icons/index.jsx'
+import ServiceLoopIcon from '../Art/ServiceLoopIcon.jsx'
 import { WhatsAppIcon } from '../ui/Icons.jsx'
 import DateField from '../DateField/DateField.jsx'
 import SquishSwitch from '../reactbits/SquishSwitch/SquishSwitch.jsx'
@@ -19,9 +20,9 @@ import './QuickQuote.css'
  * No vende ni reserva: arma un mensaje de WhatsApp para el asesor (documento maestro §1.3).
  */
 const TABS = [
-  { id: 'paquetes', label: 'Paquetes', icon: Luggage },
-  { id: 'visas', label: 'Visas', icon: Stamp },
-  { id: 'seguros', label: 'Seguros', icon: ShieldCheck },
+  { id: 'paquetes', label: 'Paquetes', icon: 'paquetes' },
+  { id: 'visas', label: 'Visas', icon: 'visas' },
+  { id: 'seguros', label: 'Seguros', icon: 'seguro' },
 ]
 
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1)
@@ -52,7 +53,6 @@ export default function QuickQuote({ trip, onTripChange, journey, setJourney }) 
     <div className="qq">
       <div className="qq__tabs" role="tablist" aria-label="¿Qué quieres cotizar?">
         {TABS.map((t, i) => {
-          const Icon = t.icon
           return (
             <button
               key={t.id}
@@ -66,7 +66,7 @@ export default function QuickQuote({ trip, onTripChange, journey, setJourney }) 
               onClick={() => go(t.id)}
               onKeyDown={(e) => onKey(e, i)}
             >
-              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+              <ServiceLoopIcon name={t.icon} size={22} />
               {t.label}
               {tab === t.id && !reduce && <motion.span layoutId={`${uid}-tabbar`} className="qq__tab-bar" />}
             </button>

@@ -94,3 +94,5 @@
 .offer--insurance .btn { align-self: stretch; margin-top: 1.25rem; justify-content: center; }
 .insurance-visas-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; align-self: stretch; min-height: 48px; margin-top: .5rem; padding: .65rem; border: 1px solid #9aadc0; border-radius: 2rem; color: var(--blue-900); font-weight: 600; text-align: center; text-decoration: none; }
 .insurance-visas-link:hover { background: var(--blue-50); }
+.offer--insurance .offer-estimate strong { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.offer--insurance .offer-estimate strong span { font-size: inherit; color: inherit; line-height: inherit; }
