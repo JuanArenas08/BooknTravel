@@ -246,7 +246,7 @@ const StarBorder = ({
 
     const drawTrail = (s, shape, head, length, sign, intensity, tip = true) => {
       if (length < 0.5 || intensity <= 0) return;
-      const steps = clamp(Math.ceil(length / 2), 2, 90);
+      const steps = clamp(Math.ceil(length / 4), 2, 60);
       pointAt(shape, head, point);
       let px = point.x;
       let py = point.y;

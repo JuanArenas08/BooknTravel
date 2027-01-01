@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { LOW_POWER } from '../../../lib/perf.js';
 import './Counter.css';
 
 const ROOT = 'counter';
@@ -133,7 +134,7 @@ function Counter({
   duration = 0.7,
   bounce = 0.2,
   stagger = 0.04,
-  motionBlur = true,
+  motionBlur = !LOW_POWER,
   intro = true,
   fade = 0.3,
   fontSize = 100,

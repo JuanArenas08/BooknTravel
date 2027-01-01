@@ -57,14 +57,16 @@ function Books() {
 function Passport() {
   return (
     <g className="student-passport__document">
-      <rect x="171" y="30" width="52" height="70" rx="6" fill={DEEP} />
-      <g fill="none" stroke={YELLOW} strokeWidth="2">
-        <circle cx="197" cy="61" r="13" />
-        <ellipse cx="197" cy="61" rx="5.5" ry="13" />
-        <path d="M184 61h26" />
+      <g className="student-passport__cover">
+        <rect x="171" y="30" width="52" height="70" rx="6" fill={DEEP} />
+        <g fill="none" stroke={YELLOW} strokeWidth="2">
+          <circle cx="197" cy="61" r="13" />
+          <ellipse cx="197" cy="61" rx="5.5" ry="13" />
+          <path d="M184 61h26" />
+        </g>
+        <text x="197" y="42" textAnchor="middle" fontSize="6.6" fontWeight="700" letterSpacing=".4" fill={YELLOW}>PASAPORTE</text>
+        <path d="M188 83h18" stroke={YELLOW} strokeWidth="2.5" strokeLinecap="round" />
       </g>
-      <text x="197" y="42" textAnchor="middle" fontSize="6.6" fontWeight="700" letterSpacing=".4" fill={YELLOW}>PASAPORTE</text>
-      <path d="M188 83h18" stroke={YELLOW} strokeWidth="2.5" strokeLinecap="round" />
     </g>
   )
 }

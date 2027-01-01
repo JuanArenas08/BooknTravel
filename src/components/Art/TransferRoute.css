@@ -4,18 +4,46 @@
   aspect-ratio: 680 / 240;
   margin-block: 1.6rem 1.2rem;
 }
-.tr__svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
+/* Todo el recorrido se mueve con transform: lo resuelve la tarjeta gráfica sin redibujar la página. */
 .tr__dash {
-  animation: tr-dash 1.6s linear infinite;
+  animation: tr-dash 0.8s linear infinite;
 }
 @keyframes tr-dash {
   to {
-    stroke-dashoffset: -44;
+    transform: translateX(calc(380px / 17));
+  }
+}
+.tr__bend {
+  transform-origin: 530px 120px;
+  animation: tr-bend 0.8s linear infinite;
+}
+@keyframes tr-bend {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(calc(-90deg + 360deg / 14));
+  }
+}
+/* Dos rectas de 380 y dos curvas de radio 50, a velocidad constante */
+.tr__car {
+  animation: tr-car 9s linear infinite;
+}
+@keyframes tr-car {
+  from {
+    transform: translate(150px, 120px) rotate(0deg) translateY(-50px);
+  }
+  35.377% {
+    transform: translate(530px, 120px) rotate(0deg) translateY(-50px);
+  }
+  50% {
+    transform: translate(530px, 120px) rotate(180deg) translateY(-50px);
+  }
+  85.377% {
+    transform: translate(150px, 120px) rotate(180deg) translateY(-50px);
+  }
+  to {
+    transform: translate(150px, 120px) rotate(360deg) translateY(-50px);
   }
 }
 .tr__label,
@@ -115,8 +143,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tr__dash,
+  .tr__bend,
+  .tr__car,
   .tr__plane {
     animation: none;
+  }
+  .tr__car {
+    transform: translate(220px, 70px);
   }
 }
 @media (max-width: 480px) {

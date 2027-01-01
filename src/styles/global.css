@@ -370,21 +370,6 @@ textarea {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-[data-lowpower='true'] .hr-float,
-[data-lowpower='true'] .va-shake,
-[data-lowpower='true'] .va-spark,
-[data-lowpower='true'] .va-scan,
-[data-lowpower='true'] .va-tag,
-[data-lowpower='true'] [class*='float'],
-[data-lowpower='true'] [class*='pulse'],
-[data-lowpower='true'] .tr__dash,
-[data-lowpower='true'] .tr__plane,
-[data-lowpower='true'] .flag--wave,
-[data-lowpower='true'] .route2__car,
-[data-lowpower='true'] .vd-family__letter,
-[data-lowpower='true'] .fc.is-loading .fc__track {
-  animation: none !important;
-}
 .night__text--static {
   color: #fff;
   margin: 0;

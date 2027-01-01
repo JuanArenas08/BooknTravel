@@ -2,6 +2,7 @@
 // El avión recorre la ruta una vez al entrar en pantalla (se omite con movimiento reducido).
 import { useEffect, useRef } from 'react'
 import useInView from '../../hooks/useInView.js'
+import AnimatedScene from './AnimatedScene.jsx'
 import './HistoryRoute.css'
 
 const N = '#003c6a'
@@ -95,10 +96,10 @@ export default function HistoryRoute({ stops }) {
         {stops.map((s, i) => (
           <li key={s.when} className="hr__stop" style={{ '--i': i }}>
             <div className="hr__art" aria-hidden="true">
-              <svg viewBox="0 0 120 100">
+              <AnimatedScene viewBox="0 0 120 100">
                 <circle cx="60" cy="56" r="44" fill="#eef3f9" />
                 {ART[s.art]}
-              </svg>
+              </AnimatedScene>
             </div>
             <div className="hr__ticket">
               <span className="hr__when">{s.when}</span>

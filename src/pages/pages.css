@@ -1083,9 +1083,6 @@
     animation: none;
   }
 }
-[data-lowpower='true'] .nf__plane {
-  animation: none;
-}
 .act:hover .act__img img {
   transform: scale(1.03);
 }

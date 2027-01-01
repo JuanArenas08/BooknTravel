@@ -22,9 +22,10 @@
   animation: scene-glint 3s ease-in-out infinite alternate;
 }
 .itinerary-scene__plane {
-  animation:
-    scene-takeoff 1.5s var(--ease) 0.2s backwards,
-    scene-hover 3s ease-in-out 1.7s infinite alternate;
+  animation: scene-takeoff 1.5s var(--ease) 0.2s backwards;
+}
+.itinerary-scene__hover {
+  animation: scene-hover 3s ease-in-out 1.7s infinite alternate;
 }
 .itinerary-scene__cloud {
   animation: scene-cloud 9s ease-in-out infinite alternate;

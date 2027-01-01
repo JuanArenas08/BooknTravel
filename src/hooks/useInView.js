@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 /**
  * true cuando el elemento entra en pantalla (una sola vez).
- * Si el navegador no tiene IntersectionObserver o el aviso no llega (iframes,
- * vistas previas), se activa solo tras `fallbackMs` para que nada quede vacío.
+ * Si el navegador no tiene IntersectionObserver o no envía su primer aviso
+ * (algunas vistas previas), se activa tras `fallbackMs` para que nada quede vacío.
  */
 export default function useInView({ threshold = 0.2, fallbackMs = 2500 } = {}) {
   const ref = useRef(null)
@@ -15,8 +15,11 @@ export default function useInView({ threshold = 0.2, fallbackMs = 2500 } = {}) {
       setInView(true)
       return
     }
+    const t = setTimeout(() => setInView(true), fallbackMs)
     const io = new IntersectionObserver(
       ([e]) => {
+        // El observador funciona: ya no hace falta el respaldo, que estrenaría la animación sin que nadie la vea.
+        clearTimeout(t)
         if (e.isIntersecting) {
           setInView(true)
           io.disconnect()
@@ -25,7 +28,6 @@ export default function useInView({ threshold = 0.2, fallbackMs = 2500 } = {}) {
       { threshold }
     )
     io.observe(el)
-    const t = setTimeout(() => setInView(true), fallbackMs)
     return () => {
       io.disconnect()
       clearTimeout(t)

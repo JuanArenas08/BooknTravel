@@ -16,35 +16,31 @@ function ProgressiveImage({
   const ref = useRef(null)
   const [state, setState] = useState('loading')
   const [local, setLocal] = useState(false)
+  const [near, setNear] = useState(() => loading !== 'lazy' || !('IntersectionObserver' in window))
   const preview = previews[(fallback || src)?.split('/').pop()]
   const canRetry = fallback && !local && fallback !== src
 
+  // Una foto lejana con loading="lazy" ni anima su brillo ni inicia la descarga de respaldo.
   useEffect(() => {
-    if (state !== 'loading' || !canRetry) return
-    // No iniciar la descarga de respaldo de una foto lejana con loading="lazy".
-    let timer
-    const start = () => { timer = setTimeout(() => setLocal(true), 3500) }
-    let observer
-    if (loading === 'lazy' && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect()
-          start()
-        }
-      }, { rootMargin: '200px' })
-      observer.observe(ref.current)
-    } else start()
-    return () => {
-      observer?.disconnect()
-      clearTimeout(timer)
-    }
-  }, [canRetry, state, loading])
+    if (near || state !== 'loading') return
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) setNear(true)
+    }, { rootMargin: '200px' })
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [near, state])
+
+  useEffect(() => {
+    if (!near || state !== 'loading' || !canRetry) return
+    const timer = setTimeout(() => setLocal(true), 3500)
+    return () => clearTimeout(timer)
+  }, [near, state, canRetry])
 
   return (
     <span className={`smart-img smart-img--${state} ${className}`} style={style}>
       {preview && <span className="smart-img__preview" aria-hidden="true" style={{ backgroundImage: 'url(' + preview + ')' }} />}
       {state === 'loading' && (
-        <Skeleton variant="rectangular" animation="wave" className="smart-img__skeleton" aria-hidden="true" />
+        <Skeleton variant="rectangular" animation={near ? 'wave' : false} className="smart-img__skeleton" aria-hidden="true" />
       )}
       <img
         ref={ref}

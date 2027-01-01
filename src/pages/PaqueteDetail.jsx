@@ -24,10 +24,10 @@ import NotFound from './NotFound.jsx'
 import './pages.css'
 
 function PackageGallery({ trip }) {
-  const { index, change, duration } = useTimedSlides(trip.gallery.length)
+  const { ref, index, change, duration } = useTimedSlides(trip.gallery.length)
   const tripLength = splitTripDuration(trip.duration)
   return (
-    <div className="pkg-gallery on-blue">
+    <div className="pkg-gallery on-blue" ref={ref}>
       {trip.gallery.map((photo, i) => (
         <SmartImage key={photo.src} src={photo.src} alt={photo.alt}
           aria-hidden={index !== i} fetchPriority={i === 0 ? 'high' : 'low'}
