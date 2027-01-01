@@ -17,7 +17,9 @@
 .offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: auto; padding-top: .5rem; }
 .offer__actions > a:last-child { margin-top: 1.5rem; font-size: .85rem; color: #e1e9f2; }
 .offer--student { background: var(--yellow-100); border-color: #e7d5af; }
-.offer-saving { font: 650 clamp(5rem,9vw,7rem)/1 var(--display-font); letter-spacing: -.065em; margin-bottom: 1.5rem; color: var(--blue-900); }
+.offer-student-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin-bottom: 1.5rem; }
+.offer-student-head .student-passport { flex: 0 1 230px; min-width: 0; }
+.offer-saving { font: 650 clamp(5rem,9vw,7rem)/1 var(--display-font); letter-spacing: -.065em; color: var(--blue-900); }
 .offer-saving > span { font-size: .55em; vertical-align: top; line-height: 1.7; }
 .offer--student > p:not([class]) { color: var(--body); }
 .offer-student-example { margin: 1.5rem 0 0; padding-block: 1.25rem; border-block: 1px solid #d9c69e; width: 100%; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
