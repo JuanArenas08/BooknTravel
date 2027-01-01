@@ -5,7 +5,7 @@ import { TextField, ChoiceGroup } from './Fields.jsx'
 import PhoneField from './PhoneField.jsx'
 import DateField from '../DateField/DateField.jsx'
 import { useRequestForm, isBlank, phoneProblem, dateProblem, isPositiveInt, isoToday, isoMax } from '../../lib/forms.js'
-import { formatUSD } from '../Calculator/InsuranceCalculator.jsx'
+import { formatUSD } from '../../lib/insurance.js'
 
 // Formulario de seguro (§7.1, lámina 10). Recibe la estimación de la calculadora
 // para no pedir dos veces el número de viajeros.

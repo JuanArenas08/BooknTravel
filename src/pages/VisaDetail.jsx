@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { estimateTotal, formatUSD } from '../components/Calculator/InsuranceCalculator.jsx'
+import { estimateTotal, formatUSD } from '../lib/insurance.js'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, ArrowRight } from '../components/Icons/index.jsx'
 import Button from '../components/Button/Button.jsx'

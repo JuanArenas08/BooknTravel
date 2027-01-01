@@ -9,7 +9,7 @@ import SquishSwitch from '../reactbits/SquishSwitch/SquishSwitch.jsx'
 import { PAQUETES } from '../../data/paquetes.js'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
-import { estimateTotal, formatUSD } from '../Calculator/InsuranceCalculator.jsx'
+import { estimateTotal, formatUSD } from '../../lib/insurance.js'
 import { dateProblem, formatDate, isoMax, isoToday } from '../../lib/forms.js'
 import './QuickQuote.css'
 

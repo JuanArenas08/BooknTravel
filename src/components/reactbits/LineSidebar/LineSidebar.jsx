@@ -56,17 +56,19 @@ const LineSidebar = ({
   const smoothingRef = useRef(smoothing);
   const [activeIndex, setActiveIndex] = useState(defaultActive);
 
-  activeRef.current = activeIndex;
   // Añadido: índice activo controlado desde fuera (sincroniza con el scroll)
   useEffect(() => {
     if (typeof active === 'number') setActiveIndex(active);
   }, [active]);
-  smoothingRef.current = smoothing;
+  useEffect(() => {
+    activeRef.current = activeIndex;
+    smoothingRef.current = smoothing;
+  }, [activeIndex, smoothing]);
 
   // Single rAF loop that eases every item's --effect toward its target using
   // frame-rate independent exponential smoothing, so color, shift and scale
   // all move together without staggering CSS transitions.
-  const runFrame = useCallback(now => {
+  const runFrame = useCallback(function animateFrame(now) {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
     lastRef.current = now;
     const tau = Math.max(smoothingRef.current, 1) / 1000;
@@ -87,7 +89,7 @@ const LineSidebar = ({
       if (!settled) moving = true;
     }
 
-    rafRef.current = moving ? requestAnimationFrame(runFrame) : null;
+    rafRef.current = moving ? requestAnimationFrame(animateFrame) : null;
   }, []);
 
   const startLoop = useCallback(() => {
@@ -168,14 +170,16 @@ const LineSidebar = ({
               itemRefs.current[index] = el;
             }}
             className="line-sidebar__item"
-            aria-current={activeIndex === index ? 'true' : undefined}
-            onClick={() => handleClick(index, label)}
           >
-            {showMarker && <span className="line-sidebar__marker" aria-hidden="true" />}
-            <span className="line-sidebar__label">
-              {showIndex && <span className="line-sidebar__index">{String(index + 1).padStart(2, '0')}</span>}
-              <span className="line-sidebar__text">{label}</span>
-            </span>
+            <button type="button" className="line-sidebar__button"
+              aria-current={activeIndex === index ? 'location' : undefined}
+              onClick={() => handleClick(index, label)}>
+              {showMarker && <span className="line-sidebar__marker" aria-hidden="true" />}
+              <span className="line-sidebar__label">
+                {showIndex && <span className="line-sidebar__index">{String(index + 1).padStart(2, '0')}</span>}
+                <span className="line-sidebar__text">{label}</span>
+              </span>
+            </button>
           </li>
         ))}
       </ul>
