@@ -64,3 +64,12 @@ Fotografías bajo la [licencia de Pexels](https://www.pexels.com/license/). Vers
 - [guayaquilPuntaCana.webp](https://www.pexels.com/photo/aerial-view-of-colorful-buildings-4815664/)
 - [quitoPanama.webp](https://www.pexels.com/photo/panoramic-view-of-quito-ecuador-27135027/)
 - [quitoPuntaCana.webp](https://www.pexels.com/photo/quito-s-historic-center-with-panecillo-hill-27135030/)
+
+## Estilos de resort
+
+[Licencia de Pexels](https://www.pexels.com/license/). Fotos recortadas y en WebP; no muestran un hotel concreto del paquete.
+
+- [resortAdultos.webp](https://www.pexels.com/photo/a-group-of-friends-having-a-pool-party-11185925/)
+- [resortFamiliar.webp](https://www.pexels.com/photo/happy-family-strolling-on-a-tropical-beach-33270801/)
+- [resortPareja.webp](https://www.pexels.com/photo/photo-of-a-couple-walking-on-shore-2549073/)
+- [resortPremium.webp](https://www.pexels.com/photo/luxurious-overwater-bungalow-with-infinity-pool-at-sunset-30037427/)

@@ -12,7 +12,7 @@ import useTimedSlides from '../hooks/useTimedSlides.js'
 import SlideControls from '../components/ui/SlideControls.jsx'
 import TripFareSummary from '../components/ui/TripFareSummary.jsx'
 import TripItinerary from '../components/TripItinerary/TripItinerary.jsx'
-import ResortScene from '../components/Art/ResortScene.jsx'
+import ResortStyles from '../components/ResortStyles/ResortStyles.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
 import { dateProblem } from '../lib/forms.js'
@@ -148,15 +148,7 @@ export default function PaqueteDetail() {
               <h2 id="resort-title">Elige un resort para tu forma de viajar</h2>
               <p>¿Viajas en familia, en pareja o con amigos? Compara los estilos y cuéntanos qué estancia buscas.</p>
             </div>
-            <ul className="resorts">
-              {p.resorts.map((r) => (
-                <li key={r.key}>
-                  <ResortScene name={r.key} />
-                  <h3>{r.name}</h3>
-                  <p>{r.text}</p>
-                </li>
-              ))}
-            </ul>
+            <ResortStyles resorts={p.resorts} />
             <div className="resort-selection__footer">
               <p>El hotel, las instalaciones y los servicios se confirman en tu cotización.</p>
               <Button href="#cotizar" variant="primary">Recomiéndame un resort</Button>
