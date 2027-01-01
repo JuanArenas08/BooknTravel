@@ -31,3 +31,5 @@ Los gastos separados se presentan en tarjetas compactas animadas; conserva las d
 En la oferta de asesorías del inicio, la bandera de cada tarjeta se toma de `flag` en el catálogo. Los accesos animados del inicio usan ilustraciones propias en `src/components/Art/ServiceLoopIcon.jsx`; al añadir un acceso nuevo, agregar allí su dibujo y revisar su enlace.
 
 La tarjeta de seguro del inicio calcula la estimación a partir de `SEGURO.dailyRate` y enlaza a las asesorías de visas; los colores de los iconos de accesos se configuran en `ServiceLoopIcon.jsx`.
+
+Las tarjetas de destinos muestran días y noches con iconos alineados a partir de `duration`; la oferta de seguro anima el estimado al cambiar los días. Los iconos propios del cotizador y las coberturas se mantienen en `ServiceLoopIcon.jsx`.

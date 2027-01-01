@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
 import { motion, useReducedMotion } from 'motion/react'
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard.jsx'
 import GlareHover from '../reactbits/GlareHover/GlareHover.jsx'
@@ -41,7 +42,7 @@ function StudentOffer() {
 
 function InsuranceOffer() {
   const [days, setDays] = useState(7)
-  const total = (Math.round(days * SEGURO.dailyRate * 100) / 100).toFixed(2)
+  const total = Math.round(days * SEGURO.dailyRate * 100) / 100
   return (
     <article className="offer offer--insurance">
       <p className="insurance-kicker">Para tu visa Schengen</p>
@@ -52,7 +53,7 @@ function InsuranceOffer() {
       <div className="offer-duration" role="group" aria-label="Duración del seguro">
         {[7,15,30].map(d => <button type="button" key={d} aria-pressed={days === d} onClick={() => setDays(d)}>{d} días</button>)}
       </div>
-      <div className="offer-estimate" aria-live="polite"><span>Estimado para {days} días<br />por persona</span><strong>${total}</strong></div>
+      <div className="offer-estimate" aria-live="polite"><span>Estimado para {days} días<br />por persona</span><strong aria-hidden="true">$<SlidingNumber number={total} decimalPlaces={2} /></strong><span className="sr-only">${total.toFixed(2)}</span></div>
       <p className="offer__fine">El asesor confirma el precio final según el plan.</p>
       <Button to={'/seguros?dias=' + days}>Cotizar mi seguro</Button>
       <Link className="insurance-visas-link" to="/visas">Ver todas las asesorías de visas <span aria-hidden="true">→</span></Link>
