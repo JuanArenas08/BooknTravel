@@ -13,9 +13,9 @@ export async function endIntro() {
     const arrival = (intro.getAnimations?.({ subtree: true }) ?? [])
       .filter((animation) => !animation.effect.target.closest('.intro-wait'))
     await Promise.race([Promise.allSettled(arrival.map((animation) => animation.finished)), wait(2500)])
-    await wait(150)
+    await wait(100)
     intro.classList.add('is-leaving')
-    await wait(950)
+    await wait(700)
   }
   intro.remove()
   document.documentElement.classList.remove('intro')
