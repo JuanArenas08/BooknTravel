@@ -30,7 +30,7 @@ export default function DestinationAccordion() {
       <AccordionGallery items={items} defaultIndex={0} onActiveChange={setActive}
         height={460} gap={16} radius={24} expandRatio={.5}
         tilt={0} parallax={0} grayscale={false} trigger="hover"
-        overlayColor="#14263b" ariaLabel="Selecciona el destino de tu próximo viaje" />
+        overlayColor="#003c6a" ariaLabel="Selecciona el destino de tu próximo viaje" />
       <div className="destination-accordion__footer">
         <p aria-live="polite"><strong>{trip.name} · {trip.duration}</strong><span>Tarifa referencial sujeta a fechas y disponibilidad.</span></p>
         <Button to={'/paquetes/' + trip.slug}>Ver paquete y cotizar<span className="sr-only"> {trip.name}</span></Button>

@@ -41,7 +41,7 @@ export default function PromoCountdown() {
           [s, 's'],
         ].map(([v, u]) => (
           <span key={u} className="promo__unit" aria-hidden="true">
-            <Counter value={v} minDigits={2} fontSize={28} fontWeight={700} textColor="#ecba53" />
+            <Counter value={v} minDigits={2} fontSize={28} fontWeight={700} textColor="#f6b63c" />
             <small>{u}</small>
           </span>
         ))}

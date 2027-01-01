@@ -1,6 +1,6 @@
 /* ==========================================================================
    Book&Travel · tokens y base
-   Marca (documento maestro §2): azul #2E4869, amarillo #ECBA53, blanco. Inter para lectura y Manrope para titulares.
+   Marca (documento maestro §2): azul #003C6A, amarillo #F6B63C, los del logo, blanco. Inter para lectura y Manrope para titulares.
    ========================================================================== */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/manrope';
@@ -8,13 +8,13 @@
 :root {
   color-scheme: light;
   --display-font: 'Manrope Variable', system-ui, sans-serif;
-  --blue: #233f60;
-  --blue-700: #243a55;
-  --blue-900: #091f38;
+  --blue: #003c6a;
+  --blue-700: #002d50;
+  --blue-900: #003c6a;
   --blue-100: #e6edf5;
   --blue-50: #f3f6f9;
-  --yellow: #f6bf50;
-  --yellow-600: #dea53a;
+  --yellow: #f6b63c;
+  --yellow-600: #e2a02a;
   --yellow-100: #fbf1da;
   --white: #ffffff;
   --ink: #10253d;

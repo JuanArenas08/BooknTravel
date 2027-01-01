@@ -79,7 +79,7 @@
 .ft__contact .bt-ic {
   color: var(--yellow);
   margin-top: 0.1rem;
-  --ic-accent: rgba(236, 186, 83, 0.35);
+  --ic-accent: rgba(246, 182, 60, 0.35);
 }
 .ft__social {
   list-style: none;

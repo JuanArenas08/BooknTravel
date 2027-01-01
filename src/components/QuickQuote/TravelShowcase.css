@@ -6,7 +6,7 @@
 .showcase__scene {
   position: relative;
   isolation: isolate;
-  background: #083952;
+  background: #003c6a;
   color: #fff;
   overflow: hidden;
   padding-bottom: var(--overlap);

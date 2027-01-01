@@ -32,7 +32,7 @@
   outline: none;
   transform-style: preserve-3d;
   transform-origin: center center;
-  background: #1a2b40;
+  background: #003c6a;
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
   will-change: flex-grow, transform;
   -webkit-tap-highlight-color: transparent;
@@ -141,7 +141,7 @@
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   background: var(--ag-accent);
-  color: #1a2b40;
+  color: #003c6a;
   font-weight: 600;
   font-size: 0.95rem;
   text-shadow: none;

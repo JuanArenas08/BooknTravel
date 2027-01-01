@@ -36,7 +36,7 @@
   width: 100%;
   height: 100%;
   transform: none;
-  background-color: rgba(46, 72, 105, .12);
+  background-color: rgba(0, 60, 106, .12);
 }
 .smart-img__preview + .smart-img__skeleton.MuiSkeleton-root {
   background-color: transparent;

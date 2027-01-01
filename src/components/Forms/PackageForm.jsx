@@ -53,7 +53,7 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
         step={step}
         onStepChange={setStep}
         theme="light"
-        accentColor="#2e4869"
+        accentColor="#003c6a"
         width="100%"
         frame={false}
         linear

@@ -174,7 +174,7 @@
   color: #fff;
 }
 .tcard--gold {
-  background: linear-gradient(150deg, #f3c869, #ecba53);
+  background: linear-gradient(150deg, #f9c766, #f6b63c);
   color: var(--blue-900);
 }
 .tcard__q {

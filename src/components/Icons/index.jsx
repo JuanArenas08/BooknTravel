@@ -12,7 +12,7 @@
 import { forwardRef } from 'react'
 import './icons.css'
 
-const ACCENT = 'var(--ic-accent, #ecba53)'
+const ACCENT = 'var(--ic-accent, #f6b63c)'
 
 function make(name, draw) {
   const Icon = forwardRef(function Icon(

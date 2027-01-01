@@ -35,7 +35,7 @@ export default function SectionNav({ sections }) {
       <LineSidebar
         items={sections.map((s) => s.label)}
         active={active}
-        accentColor="#2e4869"
+        accentColor="#003c6a"
         textColor="#566679"
         markerColor="#c3cfdc"
         showIndex={false}

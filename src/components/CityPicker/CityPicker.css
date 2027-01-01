@@ -35,7 +35,7 @@
   outline-color: var(--blue);
 }
 .city__card.is-on .city__shade {
-  background: linear-gradient(0deg, rgba(46, 72, 105, 0.92), rgba(46, 72, 105, 0.25));
+  background: linear-gradient(0deg, rgba(0, 60, 106, 0.92), rgba(0, 60, 106, 0.25));
 }
 .city__card.is-on .city__photo img,
 .city__card:hover .city__photo img {
