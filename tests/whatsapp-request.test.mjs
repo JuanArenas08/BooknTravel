@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { requestMessage, openRequestInWhatsApp } from '../src/lib/whatsapp-request.js'
+import { requestMessage, requestSource, openRequestInWhatsApp } from '../src/lib/whatsapp-request.js'
 
 test('prepara todos los datos relevantes del formulario por pasos', () => {
   const message = requestMessage('Consulta de viaje', {
@@ -34,4 +34,20 @@ test('incluye infantes y omite edades de niños que ya no viajan', () => {
   assert.match(message, /Adultos: 1/)
   assert.match(message, /Infantes \(0 a 1 año\): 2/)
   assert.doesNotMatch(message, /Edades de los niños|Niños \(2 a 11 años\)/)
+})
+
+test('añade la página pública y la sección sin parámetros personales', () => {
+  const paths = [
+    ['/paquetes/galapagos-elemental?fecha=2028-03-12', 'cotizar', '/paquetes/galapagos-elemental#cotizar'],
+    ['/visas/esta#contenido', 'solicitud', '/visas/esta#solicitud'],
+    ['/visas/esta/', 'solicitud', '/visas/esta#solicitud'],
+    ['/seguros', 'cotizacion', '/seguros#cotizacion'],
+    ['/visas', 'solicitud', '/visas#solicitud'],
+  ]
+  for (const [path, section, expected] of paths) {
+    const url = requestSource(path, section)
+    assert.equal(url, 'https://juanarenas08.github.io/BooknTravel' + expected)
+    assert.ok(requestMessage('Hola', { name: 'Ana' }, url).endsWith(`Solicitud desde: ${url}`))
+  }
+  assert.equal(requestSource('/visas?nombre=Ana', 'no válido'), 'https://juanarenas08.github.io/BooknTravel/visas')
 })

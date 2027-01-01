@@ -6,12 +6,12 @@
   place-items: center;
   overflow: hidden;
   background: #061a31;
-  animation: arrival-reveal .19s .39s cubic-bezier(.4,0,.22,1) forwards;
+  animation: arrival-reveal .26s .59s cubic-bezier(.4,0,.22,1) forwards;
 }
 .arrival__mark {
   width: min(70vw, 510px);
   position: relative;
-  animation: arrival-focus .22s cubic-bezier(.18,.74,.24,1) both;
+  animation: arrival-focus .34s cubic-bezier(.18,.74,.24,1) both;
 }
 .arrival__sky, .arrival__dawn {
   position: absolute;
@@ -19,7 +19,7 @@
   width: min(132vw, 1380px);
   max-width: none;
   color: #ffcf77;
-  animation: arrival-horizon .54s ease-in-out both;
+  animation: arrival-horizon .79s ease-in-out both;
 }
 .arrival__dawn {
   aspect-ratio: 1000/180;
@@ -29,12 +29,12 @@
 .arrival__sky { overflow: visible; }
 .arrival__trail {
   stroke-dasharray: 1;
-  animation: arrival-trail .47s .01s cubic-bezier(.32,.12,.55,.95) both;
+  animation: arrival-trail .70s .01s cubic-bezier(.32,.12,.55,.95) both;
 }
 .arrival__flight {
   offset-path: path('M0 157 Q500 -80 1000 157');
   offset-anchor: 0 0;
-  animation: arrival-flight .47s .01s cubic-bezier(.32,.12,.55,.95) both;
+  animation: arrival-flight .70s .01s cubic-bezier(.32,.12,.55,.95) both;
 }
 @keyframes arrival-focus {
   from { opacity: 0; transform: translateY(4px) scale(.985); }
@@ -50,5 +50,8 @@
   to { opacity: 0; visibility: hidden; transform: scale(1.02); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arrival { display: none; }
+  .arrival { animation-duration: .26s !important; }
+  .arrival__mark { animation-duration: .34s !important; }
+  .arrival__sky, .arrival__dawn { animation-duration: .79s !important; }
+  .arrival__trail, .arrival__flight { animation-duration: .70s !important; }
 }

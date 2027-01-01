@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
 import { AlertCircle, ChevronRight, Luggage, ShieldCheck, Stamp } from '../Icons/index.jsx'
@@ -9,6 +9,7 @@ import SquishSwitch from '../reactbits/SquishSwitch/SquishSwitch.jsx'
 import { PAQUETES } from '../../data/paquetes.js'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
+import { requestMessage, requestSource } from '../../lib/whatsapp-request.js'
 import { estimateTotal, formatUSD } from '../../lib/insurance.js'
 import { dateProblem, formatDate, isoMax, isoToday } from '../../lib/forms.js'
 import './QuickQuote.css'
@@ -148,6 +149,8 @@ function Swap({ k, children, className }) {
 }
 
 function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to, toLabel, blocked, journey }) {
+  const { pathname } = useLocation()
+  const message = requestMessage(wa, {}, requestSource(pathname, 'cotizar'))
   return (
     <div className="qq__result">
       <div className="qq__price">
@@ -178,7 +181,7 @@ function Result({ label, value, decimals, srValue, note, noteKey, badge, wa, to,
       <div className="qq__actions">
         <a
           className="qq__cta"
-          href={blocked ? undefined : whatsappLink(wa)}
+          href={blocked ? undefined : whatsappLink(message)}
           target="_blank"
           rel="noopener noreferrer"
           aria-disabled={blocked || undefined}
