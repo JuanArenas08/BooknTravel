@@ -46,10 +46,10 @@ export const PAQUETES = [
     excludesNote: 'Los valores de INGALA, entrada al Parque Nacional y Lobito te los confirma el asesor al cotizar.',
     itineraryPhoto: IMAGES.galapagosRuta,
     itinerary: [
-      ['Día 1', 'Llegada a Baltra y traslado al hotel. Parte alta de Santa Cruz: tortugas gigantes y túneles de lava. Almuerzo y cena.'],
-      ['Día 2', 'Tortuga Bay y Estación Científica Charles Darwin. Comidas incluidas.'],
-      ['Día 3', 'Las Grietas y Playa de los Alemanes. Comidas incluidas.'],
-      ['Día 4', 'Desayuno y traslado al aeropuerto.'],
+      { day: 'Día 1', scene: 'tortuga', title: 'Parte alta de Santa Cruz', text: 'Llegada a Baltra y traslado al hotel. Tortugas gigantes y túneles de lava.', meals: 'Almuerzo y cena' },
+      { day: 'Día 2', scene: 'playa', title: 'Tortuga Bay y Estación Científica Charles Darwin', meals: 'Comidas incluidas' },
+      { day: 'Día 3', scene: 'grietas', title: 'Las Grietas y Playa de los Alemanes', meals: 'Comidas incluidas' },
+      { day: 'Día 4', scene: 'vuelo', title: 'Traslado al aeropuerto', meals: 'Desayuno' },
     ],
     itineraryNote: 'El orden puede cambiar por operación o clima.',
     extras: [

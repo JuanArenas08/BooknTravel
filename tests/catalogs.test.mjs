@@ -22,6 +22,7 @@ test('los paquetes tienen datos necesarios para sus páginas y rutas únicas', (
     for (const image of [p.hero, ...p.gallery, ...p.catalog]) assert.ok(image?.src && image?.alt, `${p.slug}: falta imagen o texto alternativo`)
     if (p.homeTransfer) assert.ok(p.transferPhoto?.src, `${p.slug}: falta foto de traslado`)
     if (p.itinerary) assert.ok(p.itineraryPhoto?.src, `${p.slug}: falta foto de itinerario`)
+    for (const stop of p.itinerary ?? []) assert.ok(stop.day && stop.title, `${p.slug}: parada de itinerario incompleta`)
     assert.ok(routes().includes(`/paquetes/${p.slug}`))
   }
 })

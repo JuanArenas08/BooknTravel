@@ -1,0 +1,16 @@
+.split-ticket text {
+  font-family: var(--display-font);
+}
+.split-ticket__stub {
+  transform: translate(12px, 3px) rotate(7deg);
+  transform-origin: 152px 112px;
+  animation: ticket-tear 6s var(--ease) 0.5s infinite backwards;
+}
+@keyframes ticket-tear {
+  0%, 100% {
+    transform: none;
+  }
+  14%, 86% {
+    transform: translate(12px, 3px) rotate(7deg);
+  }
+}

@@ -10,6 +10,7 @@ import PayInSteps from '../components/ui/PayInSteps.jsx'
 import useTimedSlides from '../hooks/useTimedSlides.js'
 import SlideControls from '../components/ui/SlideControls.jsx'
 import TripFareSummary from '../components/ui/TripFareSummary.jsx'
+import TripItinerary from '../components/TripItinerary/TripItinerary.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
 import { dateProblem } from '../lib/forms.js'
@@ -131,26 +132,7 @@ export default function PaqueteDetail() {
         </div>
       </section>
 
-      {p.itinerary && (
-        <section className="section itinerary-section" aria-labelledby="itin-title">
-          <div className="wrap itinerary-section__layout">
-            <div className="itinerary-section__intro">
-              <p className="itinerary-section__label">{p.place} · {p.duration}</p>
-              <h2 id="itin-title">Un viaje,<br />día a día.</h2>
-              <p className="itinerary-section__note">Itinerario base. {p.itineraryNote}</p>
-              <SmartImage src={p.itineraryPhoto.src} alt="" className="itinerary-section__photo" loading="lazy" />
-            </div>
-            <ol className="itinerary">
-              {p.itinerary.map(([day, text], index) => (
-                <li key={day}>
-                  <span className="itinerary__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <div><h3 className="itinerary__day">{day}</h3><p>{text}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+      {p.itinerary && <TripItinerary trip={p} />}
 
       {p.resorts && (
         <section className="section section--tint resort-selection" aria-labelledby="resort-title">

@@ -1,8 +1,8 @@
 import Button from '../Button/Button.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
 import Paper from '@mui/material/Paper'
-import { motion } from 'motion/react'
-import { CalendarDays, FileText, ShieldCheck } from '../Icons/index.jsx'
+import VisaChecklist from './VisaChecklist.jsx'
+import VisaExclusions from './VisaExclusions.jsx'
 import './VisaPresentation.css'
 
 export function VisaFee({ visa }) {
@@ -74,30 +74,10 @@ export function VisaServices({ visa }) {
             </div>
           </div>
           <div className="visa-services__included">
-            <h3>Tu asesoría incluye</h3>
-            <ol className="visa-service-list">
-              {visa.includes.map((text, i) => (
-                <Paper component="li" elevation={0} key={text} className="visa-service-card">
-                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <p>{text}</p>
-                </Paper>
-              ))}
-            </ol>
+            <VisaChecklist visa={visa} />
           </div>
         </div>
-        <aside className="visa-exclusions" aria-labelledby="extras-title">
-          <h3 id="extras-title">¿Qué se paga por separado?</h3>
-          <dl>
-            {visa.excludes.map(([label, details], index) => {
-              const Icon = /seguro/i.test(label) ? ShieldCheck : /document|foto|impresi/i.test(label) ? FileText : CalendarDays
-              return <motion.div key={label} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .35, delay: index * .06 }}>
-                <dt><span className="visa-exclusions__icon"><Icon size={26} /></span>{label}</dt>
-                <dd>{details}{label === 'Seguro de viaje' && visa.insurance && <> <a href="#seguro">Calcular mi seguro</a></>}</dd>
-              </motion.div>
-            })}
-          </dl>
-          {visa.note && <p className="visa-exclusions__note">{visa.note}</p>}
-        </aside>
+        <VisaExclusions visa={visa} />
         <p className="visa-services__decision">La aprobación y los plazos dependen de la autoridad. La asesoría no garantiza el resultado.</p>
       </div>
     </section>

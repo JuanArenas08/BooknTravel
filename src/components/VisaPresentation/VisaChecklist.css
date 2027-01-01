@@ -1,0 +1,12 @@
+.visa-folder { padding: clamp(.6rem,1.2vw,.85rem); border-radius: var(--r-lg); background: var(--blue-900); }
+.visa-folder__tab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(.9rem,2vw,1.25rem) clamp(.6rem,1.6vw,1rem) clamp(1.1rem,2.2vw,1.5rem); }
+.visa-folder__tab h3 { color: #fff; font: 700 clamp(1.5rem,1.15rem + 1.6vw,2.2rem)/1.12 var(--display-font); letter-spacing: -.035em; }
+.visa-folder__tab .flag { flex: none; border-radius: 6px; box-shadow: 0 0 0 2px #fff; }
+.visa-folder ul { list-style: none; margin: 0; padding: .35rem clamp(.75rem,1.8vw,1.25rem); border-radius: 14px; background: #fff; }
+.visa-folder li { display: flex; align-items: center; gap: .9rem; padding-block: .7rem; }
+.visa-folder li + li { border-top: 1px solid var(--line); }
+.visa-folder__icon { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 12px; background: var(--yellow-100); color: var(--blue-900); }
+.visa-folder li p { flex: 1; min-width: 0; color: var(--blue-900); font: 650 clamp(1rem,.95rem + .25vw,1.125rem)/1.35 var(--display-font); overflow-wrap: break-word; }
+.visa-folder__check { flex: none; width: 1.75rem; height: 1.75rem; fill: #006a56; transition: transform .5s var(--ease), opacity .2s; transition-delay: calc(.15s + var(--row) * .09s); }
+.visa-folder__check path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.visa-folder:not(.is-checked) .visa-folder__check { opacity: 0; transform: scale(1.8) rotate(-25deg); }

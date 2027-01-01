@@ -11,11 +11,11 @@ export const CONSULTA = {
   summary:
     'Evaluamos tu perfil laboral, económico, familiar y migratorio, y te damos un análisis orientativo de viabilidad, requisitos, costos y recomendaciones.',
   points: [
-    'Presencial en nuestra oficina o virtual.',
-    'Pago previo con factura. Sin duración fija: resolvemos tus dudas.',
-    'Si contratas la asesoría completa para el mismo solicitante dentro del mismo mes calendario, te descontamos lo que pagaste por la consulta.',
-    'No reembolsable una vez realizada, sin perjuicio de tus derechos legales.',
-    'La información general sobre visas no tiene costo.',
+    { key: 'descuento', lead: 'Te descontamos lo que pagaste por la consulta', text: 'Si contratas la asesoría completa para el mismo solicitante dentro del mismo mes calendario.' },
+    { key: 'modalidad', lead: 'Presencial o virtual', text: 'En nuestra oficina o a distancia.' },
+    { key: 'pago', lead: 'Pago previo con factura', text: 'Sin duración fija: resolvemos tus dudas.' },
+    { key: 'reembolso', lead: 'No reembolsable una vez realizada', text: 'Sin perjuicio de tus derechos legales.' },
+    { key: 'informacion', lead: 'La información general sobre visas', text: 'No tiene costo.' },
   ],
 }
 
