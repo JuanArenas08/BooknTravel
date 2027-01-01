@@ -48,7 +48,7 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
               <option value="GYE">Guayaquil</option><option value="UIO">Quito</option>
             </select>
           </label>
-          <Chip label={trip.duration} size="small" />
+          {trip.code !== 'PTY' && <Chip label={trip.duration} size="small" />}
         </div>
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
           <Airport code={origin} name={origin === 'GYE' ? 'Guayaquil' : 'Quito'} flag="ec" />
