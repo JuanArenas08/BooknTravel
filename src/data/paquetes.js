@@ -23,9 +23,9 @@ export const PAQUETES = [
     highlights: ['Vuelos', 'Comidas completas', 'Guía naturalista'],
     people: IMAGES.peopleGalapagos,
     moments: [
-      { img: IMAGES.gpsTortuga, title: 'Tortugas gigantes', text: 'Parte alta de Santa Cruz y túneles de lava.' },
-      { img: IMAGES.gpsIguanas, title: 'Tortuga Bay', text: 'Arena blanca y fauna a pocos pasos.' },
-      { title: 'Las Grietas', text: 'Agua cristalina entre paredes de roca volcánica.' },
+      { img: IMAGES.gpsTortuga, title: 'Tortugas gigantes', detail: 'tortugas-gigantes', text: 'Parte alta de Santa Cruz y túneles de lava.' },
+      { img: IMAGES.gpsIguanas, title: 'Tortuga Bay', detail: 'tortuga-bay', text: 'Arena blanca y fauna a pocos pasos.' },
+      { title: 'Las Grietas', detail: 'las-grietas', scene: 'grietas', text: 'Agua cristalina entre paredes de roca volcánica.' },
     ],
     includes: [
       'Vuelos ida y retorno',
@@ -53,7 +53,7 @@ export const PAQUETES = [
     ],
     itineraryNote: 'El orden puede cambiar por operación o clima.',
     extras: [
-      { name: 'Tour de Bahía', img: IMAGES.gpsLobo, text: 'Snorkel, fauna, Playa de los Perros, Canal del Amor, navegación y fotografías.' },
+      { name: 'Tour de Bahía', detail: 'tour-bahia', img: IMAGES.gpsLobo, text: 'Snorkel, fauna, Playa de los Perros, Canal del Amor, navegación y fotografías.' },
     ],
     faq: [
       ['¿Por qué se llama Elemental?', 'Porque incluye lo esencial para conocer Santa Cruz. No es un plan todo incluido: hay pagos locales aparte.'],
@@ -80,10 +80,10 @@ export const PAQUETES = [
     gallery: [IMAGES.panamaNoche, IMAGES.panamaHistorico, IMAGES.panamaCosta, IMAGES.panamaAerea],
     paymentPhoto: IMAGES.panamaPago,
     moments: [
-      { img: IMAGES.ptyPaseo, title: 'City Tour panorámico', text: 'La ciudad moderna frente al Pacífico.' },
-      { img: IMAGES.ptyCanal, title: 'Canal de Panamá', text: 'Visita incluida; la entrada se paga aparte.' },
-      { img: IMAGES.ptyPlaza, title: 'Casco Viejo', text: 'Calles coloniales, plazas y miradores.' },
-      { img: IMAGES.gunaYala, title: 'San Blas (opcional)', text: 'Islas de arena blanca en el Caribe.' },
+      { img: IMAGES.ptyPaseo, title: 'City Tour panorámico', detail: 'city-tour-panama', text: 'La ciudad moderna frente al Pacífico.' },
+      { img: IMAGES.ptyCanal, title: 'Canal de Panamá', detail: 'canal-de-panama', text: 'Visita incluida; la entrada se paga aparte.' },
+      { img: IMAGES.ptyPlaza, title: 'Casco Viejo', detail: 'casco-viejo', text: 'Calles coloniales, plazas y miradores.' },
+      { img: IMAGES.gunaYala, title: 'San Blas (opcional)', detail: 'san-blas', text: 'Islas de arena blanca en el Caribe.' },
     ],
     // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
     highlights: ['Vuelos', 'Desayunos', 'City Tour y compras'],
@@ -110,8 +110,8 @@ export const PAQUETES = [
     ],
     excludesNote: 'Las entradas al Canal y a la Zona Libre, los almuerzos y las cenas se pagan aparte.',
     extras: [
-      { name: 'Full Day San Blas', img: IMAGES.ptySanBlas, text: 'Playas caribeñas, arena blanca y aguas cristalinas.' },
-      { name: 'Isla de los Monos', img: IMAGES.actMonos, text: 'Navegación por el lago Gatún y observación de fauna.' },
+      { name: 'Full Day San Blas', detail: 'san-blas', img: IMAGES.ptySanBlas, text: 'Playas caribeñas, arena blanca y aguas cristalinas.' },
+      { name: 'Isla de los Monos', detail: 'isla-de-los-monos', img: IMAGES.actMonos, text: 'Navegación por el lago Gatún y observación de fauna.' },
     ],
     faq: [
       ['¿Cuánto equipaje incluye?', 'Artículo personal y equipaje de mano de 10 kg.'],
@@ -137,9 +137,9 @@ export const PAQUETES = [
     gallery: [IMAGES.puntaResort, IMAGES.puntaPiscina, IMAGES.puntaAtardecer],
     paymentPhoto: IMAGES.puntaPago,
     moments: [
-      { img: IMAGES.pujPalmas, title: 'Playas del Caribe', text: 'Agua turquesa y arena blanca.' },
-      { img: IMAGES.pujReposeras, title: 'Resort todo incluido', text: 'Comidas, bebidas y piscinas según plan.' },
-      { img: IMAGES.pujPlaya, title: 'Excursiones', text: 'Saona, Catalina o buggies como opcionales.' },
+      { img: IMAGES.pujPalmas, title: 'Playas del Caribe', detail: 'playas-punta-cana', text: 'Agua turquesa y arena blanca.' },
+      { img: IMAGES.pujReposeras, title: 'Resort todo incluido', detail: 'resort-todo-incluido', text: 'Comidas, bebidas y piscinas según plan.' },
+      { img: IMAGES.pujPlaya, title: 'Excursiones', detail: 'excursiones-punta-cana', text: 'Saona, Catalina o buggies como opcionales.' },
     ],
     // Lo más importante del paquete, en pocas palabras (tarjetas del catálogo)
     highlights: ['Vuelos', 'Todo incluido', 'Resort a tu estilo'],
@@ -171,12 +171,12 @@ export const PAQUETES = [
       { key: 'premium', name: 'Premium', img: IMAGES.resortPremium, text: 'Para quienes priorizan confort y exclusividad. Comparamos las opciones y te detallamos qué servicios incluye cada resort antes de reservar.' },
     ],
     extras: [
-      { name: 'Isla Saona', img: IMAGES.pujSaona, text: 'Playas de arena blanca, piscinas naturales y paisajes caribeños.' },
-      { name: 'Isla Catalina', img: IMAGES.actCatalina, text: 'Aguas cristalinas, arrecifes y snorkel.' },
-      { name: 'Buggies', img: IMAGES.actBuggies, text: 'Adrenalina por caminos rurales y paisajes tropicales.' },
-      { name: 'La Hacienda Park', img: IMAGES.pujCaballos, text: 'Buggies, cabalgatas, tirolesas, Quick Jump, telesilla y safari cultural, según programa.' },
-      { name: 'Coco Bongo', img: IMAGES.actShow, text: 'Música, espectáculos, acrobacias y entretenimiento en vivo.' },
-      { name: 'Full Day Santo Domingo', img: IMAGES.pujCapital, text: 'Historia, cultura y arquitectura de la Zona Colonial.' },
+      { name: 'Isla Saona', detail: 'isla-saona', img: IMAGES.pujSaona, text: 'Playas de arena blanca, piscinas naturales y paisajes caribeños.' },
+      { name: 'Isla Catalina', detail: 'isla-catalina', img: IMAGES.actCatalina, text: 'Aguas cristalinas, arrecifes y snorkel.' },
+      { name: 'Buggies', detail: 'buggies', img: IMAGES.actBuggies, text: 'Adrenalina por caminos rurales y paisajes tropicales.' },
+      { name: 'La Hacienda Park', detail: 'la-hacienda-park', img: IMAGES.pujCaballos, text: 'Buggies, cabalgatas, tirolesas, Quick Jump, telesilla y safari cultural, según programa.' },
+      { name: 'Coco Bongo', detail: 'coco-bongo', img: IMAGES.actShow, text: 'Música, espectáculos, acrobacias y entretenimiento en vivo.' },
+      { name: 'Full Day Santo Domingo', detail: 'santo-domingo', img: IMAGES.pujCapital, text: 'Historia, cultura y arquitectura de la Zona Colonial.' },
     ],
     faq: [
       ['¿Necesito visa?', 'Los ecuatorianos en turismo de corta estancia no la necesitan actualmente, sujeto a los requisitos migratorios vigentes. Te lo confirmamos al cotizar.'],
