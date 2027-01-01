@@ -45,11 +45,12 @@
   box-shadow: 0 8px 36px #11294808;
 }
 .visa-exclusions h3 { font: 600 clamp(1.625rem,3vw,2.5rem)/1.12 var(--display-font); letter-spacing: -.04em; }
-.visa-exclusions dl { margin: 1.75rem 0 0; }
-.visa-exclusions dl > div { display: grid; gap: .375rem; padding-block: 1.2rem; border-top: 1px solid var(--line); }
-.visa-exclusions dl > div:last-child { padding-bottom: 0; }
-.visa-exclusions dt { font: 600 1.125rem/1.45 var(--display-font); }
-.visa-exclusions dd { margin: 0; color: var(--muted); line-height: 1.6; max-width: 65ch; }
+.visa-exclusions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 1.25rem 0 0; }
+.visa-exclusions dl > div { min-width: 0; padding: .85rem; border-radius: 14px; background: var(--blue-50); }
+.visa-exclusions dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.visa-exclusions dt { font: 600 .95rem/1.3 var(--display-font); overflow-wrap: anywhere; }
+.visa-exclusions__icon { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-bottom: .5rem; border-radius: 10px; background: var(--yellow-100); }
+.visa-exclusions dd { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.45; overflow-wrap: break-word; }
 .visa-exclusions a { display: block; width: fit-content; margin-top: .5rem; color: #064e77; font-weight: 600; text-underline-offset: 4px; }
 .visa-exclusions__note { border-top: 1px solid var(--line); color: var(--muted); margin-top: 1.5rem; padding-top: 1.25rem; font-size: .9rem; line-height: 1.6; }
 .visa-services__decision { color: var(--muted); font-size: .8rem; margin-top: 1.25rem; }
@@ -64,7 +65,8 @@
   .visa-facts-row--two { grid-template-columns: 1fr 1fr; }
   .visa-facts-row--two .visa-fact:last-child { grid-column: auto; }
   .visa-facts-row .visa-fact--featured.MuiPaper-root { grid-column: auto; }
-  .visa-exclusions dl > div { grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .visa-exclusions dl { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .visa-exclusions dl > div:last-child:nth-child(odd) { grid-column: auto; }
 }
 @media (min-width: 1000px) {
   .visa-services__layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5rem; }
