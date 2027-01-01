@@ -4,10 +4,10 @@ import { PageHero } from '../components/ui/Blocks.jsx'
 import { IMAGES } from '../data/images.js'
 import Button from '../components/Button/Button.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
+import VisaConsultation from '../components/VisaConsultation/VisaConsultation.jsx'
 import VisaPicker from '../components/VisaPicker/VisaPicker.jsx'
 import { VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
 import { CONSULTA, publishedVisas } from '../data/visas.js'
-import { whatsappLink } from '../data/site.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
 import './visa-hub.css'
@@ -71,15 +71,7 @@ export default function Visas() {
         </div>
       </section>
 
-      <section className="section" id="consulta" aria-labelledby="consulta-title">
-        <div className="wrap visa-consultation">
-          <div><p className="visa-eyebrow">Antes de empezar</p><h2 id="consulta-title">¿No sabes qué trámite necesitas?</h2><p>Una consulta personalizada para analizar tu perfil laboral, económico, familiar y migratorio, y orientarte sobre requisitos, costos y opciones.</p>
-            <div className="visa-consultation__price"><p><strong>${CONSULTA.general}</strong> general</p><p><strong>${CONSULTA.student}</strong> estudiante</p></div>
-            <p className="visa-hub-fine">Atención en oficina o virtual.</p><Button href={whatsappLink('¡Hola, Book&Travel! Quiero agendar una consulta personalizada.')}>Agendar mi consulta</Button>
-          </div>
-          <div className="visa-consultation__conditions"><h3>Qué debes saber</h3><ul>{CONSULTA.points.map(point => <li key={point}>{point}</li>)}</ul><p>La información general sobre visas no tiene costo.</p></div>
-        </div>
-      </section>
+      <VisaConsultation />
 
       <VisaProcess />
       <section className="section section--tint visa-request" id="solicitud" aria-label="Formulario de asesoría">

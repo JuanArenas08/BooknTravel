@@ -1,0 +1,89 @@
+.itinerary-scene__tortoise {
+  animation: scene-stroll 7s ease-in-out infinite alternate;
+}
+.itinerary-scene__neck {
+  transform-origin: 82px 76px;
+  animation: scene-nod 3.5s ease-in-out infinite alternate;
+}
+.itinerary-scene__sun {
+  animation: scene-rise 1.2s var(--ease) 0.15s backwards;
+}
+.itinerary-scene__wave {
+  animation: scene-wave 5s linear infinite;
+}
+.itinerary-scene__wave--near {
+  animation-duration: 3.6s;
+  animation-direction: reverse;
+}
+.itinerary-scene__swimmer {
+  animation: scene-bob 2.6s ease-in-out infinite alternate;
+}
+.itinerary-scene__glint {
+  animation: scene-glint 3s ease-in-out infinite alternate;
+}
+.itinerary-scene__plane {
+  animation:
+    scene-takeoff 1.5s var(--ease) 0.2s backwards,
+    scene-hover 3s ease-in-out 1.7s infinite alternate;
+}
+.itinerary-scene__cloud {
+  animation: scene-cloud 9s ease-in-out infinite alternate;
+}
+@keyframes scene-stroll {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+@keyframes scene-nod {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes scene-rise {
+  from {
+    transform: translateY(34px);
+  }
+}
+/* Un periodo completo de la ola: el bucle no salta. */
+@keyframes scene-wave {
+  to {
+    transform: translateX(-40px);
+  }
+}
+@keyframes scene-bob {
+  from {
+    transform: translateY(3px);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes scene-glint {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+@keyframes scene-takeoff {
+  from {
+    transform: translate(-58px, 34px);
+  }
+}
+@keyframes scene-hover {
+  to {
+    transform: translate(3px, -4px);
+  }
+}
+@keyframes scene-cloud {
+  to {
+    transform: translateX(14px);
+  }
+}

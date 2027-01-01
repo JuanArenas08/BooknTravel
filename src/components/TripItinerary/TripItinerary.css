@@ -1,0 +1,55 @@
+.itinerary-section { background: var(--blue-50); }
+.itinerary-section__layout { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+.itinerary-section__intro { display: grid; align-content: start; }
+.itinerary-section__photo.smart-img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--r); margin-top: 2rem; }
+.itinerary-section__label { color: var(--muted); font-size: .9rem; font-weight: 600; margin-bottom: 1rem; }
+.itinerary-section__intro h2 { color: var(--blue-900); font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.08; letter-spacing: -.035em; }
+.itinerary-section__note { color: var(--muted); margin-top: 1rem; max-width: 30rem; }
+
+.itinerary {
+  --scene: clamp(5.25rem, 3.5rem + 7vw, 8.5rem);
+  --stop-gap: clamp(2.25rem, 4vw, 3.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.itinerary li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--scene) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+}
+.itinerary li + li { margin-top: var(--stop-gap); }
+/* Ruta entre paradas: de centro a centro, por detrás de las viñetas. */
+.itinerary li:not(:last-child)::before,
+.itinerary li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--scene) / 2 - 2px);
+  height: calc(100% + var(--stop-gap));
+}
+.itinerary li:not(:last-child)::before { border-left: 4px dotted #9aadc0; }
+.itinerary li:not(:last-child)::after { width: 4px; background: var(--yellow-600); transform-origin: top; }
+.itinerary .itinerary-scene { position: relative; z-index: 1; }
+.itinerary h3 { display: grid; justify-items: start; gap: .6rem; color: var(--blue-900); font: 700 clamp(1.2rem, 1rem + .9vw, 1.6rem)/1.25 var(--display-font); letter-spacing: -.02em; }
+.itinerary__day { padding: .3rem .8rem; border-radius: 2rem; background: var(--blue-900); color: #fff; font: 700 .9rem/1.4 var(--font); letter-spacing: 0; }
+.itinerary__stop > p { margin-top: .5rem; color: var(--body); line-height: 1.55; }
+.itinerary__stop > .itinerary__meals { display: flex; align-items: center; gap: .5rem; margin-top: .7rem; color: var(--blue-900); font-size: .95rem; font-weight: 600; }
+
+/* La línea crece con el desplazamiento, sin JavaScript. Donde no hay soporte queda completa. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .itinerary li:not(:last-child)::after {
+      animation: itinerary-route linear both;
+      animation-timeline: view();
+      animation-range: entry 100% exit 0%;
+    }
+  }
+}
+@keyframes itinerary-route { from { transform: scaleY(0); } }
+
+@media (min-width: 900px) {
+  .itinerary-section__layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; }
+}

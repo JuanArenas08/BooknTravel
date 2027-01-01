@@ -44,19 +44,4 @@
   .visa-rates th a { align-items: start; justify-content: center; flex-direction: column; gap: .5rem; }
   .visa-rates .btn { width: 100%; }
 }
-.visa-consultation { display: grid; gap: 3rem; align-items: start; }
-.visa-consultation h2 { font-size: clamp(2rem,4vw,3.5rem); color: var(--blue-900); letter-spacing: -.04em; line-height: 1.1; }
-.visa-consultation h2 + p { color: var(--muted); margin-top: 1.5rem; }
-.visa-consultation__price { display: flex; gap: 2rem; margin-top: 1.5rem; }
-.visa-consultation__price p { font-size: .8rem; color: var(--muted); }
-.visa-consultation__price strong { font: 600 2.5rem var(--display-font); color: var(--blue-900); }
-.visa-consultation .btn { margin-top: 1.5rem; }
-.visa-consultation__conditions { padding: clamp(1.5rem,3vw,2.5rem); background: var(--blue-50); border-radius: var(--r-lg); }
-.visa-consultation__conditions h3 { font-size: 1.25rem; color: var(--blue-900); }
-.visa-consultation__conditions ul { padding-left: 1.15rem; margin-block: 1.5rem; }
-.visa-consultation__conditions li { padding-left: .5rem; margin-bottom: 1rem; color: var(--muted); font-size: .9rem; }
-.visa-consultation__conditions > p { color: var(--blue); padding-top: 1.25rem; border-top: 1px solid var(--line-strong); font-size: .85rem; }
 @media (min-width: 700px) { .visa-offerings { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (min-width: 1000px) {
-  .visa-consultation { grid-template-columns: 1fr 1.2fr; gap: 5rem; }
-}
