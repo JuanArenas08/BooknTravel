@@ -29,3 +29,5 @@ La lista de servicios Schengen presenta las seis etapas comerciales seleccionada
 Los gastos separados se presentan en tarjetas compactas animadas; conserva las descripciones y condiciones específicas de cada servicio. La cotización de seguro mantiene el símbolo y las cifras juntos en móvil.
 
 En la oferta de asesorías del inicio, la bandera de cada tarjeta se toma de `flag` en el catálogo. Los accesos animados del inicio usan ilustraciones propias en `src/components/Art/ServiceLoopIcon.jsx`; al añadir un acceso nuevo, agregar allí su dibujo y revisar su enlace.
+
+La tarjeta de seguro del inicio calcula la estimación a partir de `SEGURO.dailyRate` y enlaza a las asesorías de visas; los colores de los iconos de accesos se configuran en `ServiceLoopIcon.jsx`.
