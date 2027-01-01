@@ -40,7 +40,7 @@ export default function IncludedServices({ includes }) {
       <div role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + selected}
         tabIndex={0} className="service-groups">
         {groups.map(({ title, items }, index) => selected === 0 || selected === index + 1 ? (
-          <Accordion key={title} defaultExpanded disableGutters elevation={0}
+          <Accordion key={title} disableGutters elevation={0}
             className="service-group" slotProps={{ heading: { component: 'h4' } }}>
             <AccordionSummary
               id={id + index + '-title'} aria-controls={id + index + '-content'}

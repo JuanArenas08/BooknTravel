@@ -1,5 +1,6 @@
 import Button from '../Button/Button.jsx'
 import SmartImage from '../ui/SmartImage.jsx'
+import Paper from '@mui/material/Paper'
 import './VisaPresentation.css'
 
 export function VisaFee({ visa }) {
@@ -20,9 +21,18 @@ export function VisaFacts({ visa }) {
   return (
     <section className="visa-facts-section" id="datos" aria-labelledby="datos-title">
       <div className="wrap">
-        <h2 id="datos-title" className="sr-only">Datos clave de {visa.name}</h2>
-        <dl className="visa-facts-row">
-          {visa.facts.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        <div className="visa-facts-section__heading">
+          <p>Antes de comenzar</p>
+          <h2 id="datos-title">Lo que debes saber</h2>
+        </div>
+        <dl className={`visa-facts-row${visa.facts.length === 2 ? ' visa-facts-row--two' : ''}`}>
+          {visa.facts.map((fact, index) => (
+            <Paper component="div" elevation={0} key={fact.label}
+              className={`visa-fact${index === 0 ? ' visa-fact--featured' : ''}`}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </Paper>
+          ))}
         </dl>
         <p className="visa-facts-section__note">Referencias generales. La autoridad determina las condiciones y los plazos.</p>
       </div>
@@ -61,9 +71,17 @@ export function VisaServices({ visa }) {
               <p className="visa-services__price-note">Tasas externas aparte. Tarifa de estudiante con matrícula vigente.</p>
             </div>
           </div>
-          <ol className="visa-service-list">
-            {visa.includes.map((text,i) => <li key={text}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{text}</h3></li>)}
-          </ol>
+          <div className="visa-services__included">
+            <h3>Tu asesoría incluye</h3>
+            <ol className="visa-service-list">
+              {visa.includes.map((text, i) => (
+                <Paper component="li" elevation={0} key={text} className="visa-service-card">
+                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <p>{text}</p>
+                </Paper>
+              ))}
+            </ol>
+          </div>
         </div>
         <aside className="visa-exclusions" aria-labelledby="extras-title">
           <h3 id="extras-title">¿Qué se paga por separado?</h3>
@@ -99,7 +117,13 @@ export function VisaProcess({ visa }) {
           <p>Desde tu primera consulta hasta el seguimiento de la solicitud.</p>
         </div>
         <ol className="visa-process__steps">
-          {steps.map(([title,text],i) => <li key={title}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{text}</p></li>)}
+          {steps.map(([title, text], i) => (
+            <Paper component="li" elevation={0} className="visa-process__card" key={title}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Paper>
+          ))}
         </ol>
         <Button href="#solicitud" variant="primary">Empezar mi consulta</Button>
       </div>
