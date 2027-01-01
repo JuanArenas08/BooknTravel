@@ -54,8 +54,13 @@ test('cada actividad enlazada desde un paquete tiene su detalle completo', () =>
   }
   for (const [id, a] of Object.entries(ACTIVIDADES)) {
     assert.ok(used.has(id), `${id}: ningún paquete la usa`)
-    for (const field of ['about', 'facts', 'tips']) assert.ok(a[field]?.length, `${id}: falta ${field}`)
-    for (const fact of a.facts) assert.ok(fact.length === 2 && fact.every(Boolean), `${id}: dato incompleto`)
+    for (const field of ['about', 'tip']) assert.ok(a[field], `${id}: falta ${field}`)
+    assert.ok(a.about.length <= 110, `${id}: la descripción es muy larga`)
+    assert.ok(a.tip.length <= 80, `${id}: el consejo es muy largo`)
+    assert.equal(a.facts.length, 3, `${id}: deben ser tres datos`)
+    for (const [label, text] of a.facts) assert.ok(label && text && text.length <= 70, `${id}: dato incompleto o muy largo`)
+    assert.ok(a.photos.length >= 2, `${id}: faltan fotos`)
+    for (const photo of a.photos) assert.ok(photo?.src && photo.alt, `${id}: falta una foto o su pie`)
   }
   assert.equal(getActividad(undefined), null)
 })
