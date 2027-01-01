@@ -1,0 +1,15 @@
+/* La cifra se lee desde el primer momento; solo crece un instante, sin recalcular la página. */
+.pop-number {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pop-number.is-popping {
+    animation: number-pop 0.4s var(--ease);
+  }
+}
+@keyframes number-pop {
+  from { transform: scale(0.82); }
+}

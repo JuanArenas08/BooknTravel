@@ -87,6 +87,10 @@
 .crumbs [aria-current] {
   color: var(--yellow);
 }
+/* Sobre fondo claro */
+.crumbs--dark :is(li, a, [aria-current]) {
+  color: var(--blue);
+}
 
 /* ---------- Franja de confianza ---------- */
 .trust {

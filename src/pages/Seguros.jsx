@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CalendarCheck, FileCheck2, Ambulance, MapTrifold } from '../components/Icons/index.jsx'
 import ServiceLoopIcon from '../components/Art/ServiceLoopIcon.jsx'
-import Counter from '../components/reactbits/Counter/Counter.jsx'
+import PopNumber from '../components/ui/PopNumber.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
 import { IMAGES, smaller } from '../data/images.js'
 import Faq from '../components/Faq/Faq.jsx'
@@ -101,7 +101,7 @@ export default function Seguros() {
             <div className="schengen-offer__cover">
               <h3>Qué debe incluir tu póliza</h3>
               <p className="schengen-offer__minimum">
-                <Counter value={SEGURO.schengenMinimum} locale="es-EC" prefix="EUR " fontSize="var(--minimum-size)" fontWeight={600} tabular={false} />
+                <PopNumber className="schengen-offer__figure">{`EUR ${SEGURO.schengenMinimum.toLocaleString('es-EC')}`}</PopNumber>
                 <span>de cobertura médica mínima</span>
               </p>
               <ul>

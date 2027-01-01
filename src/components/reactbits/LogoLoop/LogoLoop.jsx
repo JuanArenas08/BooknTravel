@@ -703,6 +703,8 @@ const createEngine = (root, track, config, setLayout) => {
     st.drag = null;
     if (!d.active) return;
     root.removeAttribute('data-dragging');
+    // Tras arrastrar, la cinta retoma su marcha aunque el cursor siga encima.
+    st.hovered = false;
     try {
       root.releasePointerCapture(e.pointerId);
     } catch {}
@@ -729,6 +731,10 @@ const createEngine = (root, track, config, setLayout) => {
 
   const onUp = e => endDrag(e, false);
   const onCancel = e => endDrag(e, true);
+  // Al tocar con el dedo, el enlace pierde la captura cuando la cinta la toma: ese aviso sube hasta aquí y no termina el arrastre.
+  const onLostCapture = e => {
+    if (e.target === root) endDrag(e, true);
+  };
 
   const onClick = e => {
     if (performance.now() < st.suppressUntil) {
@@ -794,7 +800,7 @@ const createEngine = (root, track, config, setLayout) => {
   root.addEventListener('pointermove', onMove);
   root.addEventListener('pointerup', onUp);
   root.addEventListener('pointercancel', onCancel);
-  root.addEventListener('lostpointercapture', onCancel);
+  root.addEventListener('lostpointercapture', onLostCapture);
   root.addEventListener('click', onClick, true);
   root.addEventListener('dragstart', onDragStart);
   root.addEventListener('focusin', onFocusIn);
@@ -860,7 +866,7 @@ const createEngine = (root, track, config, setLayout) => {
     root.removeEventListener('pointermove', onMove);
     root.removeEventListener('pointerup', onUp);
     root.removeEventListener('pointercancel', onCancel);
-    root.removeEventListener('lostpointercapture', onCancel);
+    root.removeEventListener('lostpointercapture', onLostCapture);
     root.removeEventListener('click', onClick, true);
     root.removeEventListener('dragstart', onDragStart);
     root.removeEventListener('focusin', onFocusIn);

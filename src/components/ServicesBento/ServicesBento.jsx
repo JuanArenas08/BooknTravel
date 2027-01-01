@@ -7,8 +7,8 @@ import StudentPassport from '../Art/StudentPassport.jsx'
 import TransferRoute from '../Art/TransferRoute.jsx'
 import Flag from '../Art/Flags.jsx'
 import { Link } from 'react-router-dom'
-import Counter from '../reactbits/Counter/Counter.jsx'
 import Highlight from '../ui/Highlight.jsx'
+import PopNumber from '../ui/PopNumber.jsx'
 import Button from '../Button/Button.jsx'
 import { CONSULTA, publishedVisas } from '../../data/visas.js'
 import { whatsappLink } from '../../data/site.js'
@@ -68,7 +68,7 @@ function StudentRate({ visa }) {
       <p className="student-rate__bar"><span>Tarifa general</span><del>${visa.general}</del></p>
       <p className="student-rate__row">
         <span className="student-rate__bar student-rate__bar--student" style={{ width: `${(visa.student / visa.general) * 100}%` }}>
-          <Counter tabular={false} value={visa.student} prefix="$" fontSize="var(--price-size)" fontWeight={750} className="student-rate__price" />
+          <PopNumber className="student-rate__price">{`$${visa.student}`}</PopNumber>
         </span>
         <span>Estudiante</span>
       </p>
@@ -84,7 +84,7 @@ function InsuranceEstimate({ days }) {
     <div className="insurance-estimate">
       <div className="insurance-estimate__total" aria-live="polite">
         <p><strong>{days} días de viaje</strong><span>Estimado por persona</span></p>
-        <Counter tabular={false} value={estimateTotal(days, 1)} decimals={2} prefix="$" fontSize="var(--price-size)" fontWeight={750} className="insurance-estimate__price" />
+        <PopNumber className="insurance-estimate__price">{`$${estimateTotal(days, 1).toFixed(2)}`}</PopNumber>
       </div>
       <div className="insurance-estimate__days" aria-hidden="true">
         {Array.from({ length: MAX_DAYS }, (_, i) => (
@@ -104,7 +104,7 @@ function StudentOffer() {
       <div className="offer-head">
         <p className="offer-saving">
           <span className="sr-only">50%</span>
-          <span className="offer-saving__figure" aria-hidden="true"><Counter tabular={false} value={50} fontSize="1em" /><PercentSeal /></span>
+          <span className="offer-saving__figure" aria-hidden="true"><PopNumber>50</PopNumber><PercentSeal /></span>
         </p>
         <StudentPassport />
       </div>
@@ -128,7 +128,7 @@ function InsuranceOffer() {
       <div className="offer-head">
         <p className="insurance-rate">
           <span>Desde</span>
-          <Counter tabular={false} value={SEGURO.dailyRate} decimals={2} prefix="$" fontSize="var(--rate-size)" fontWeight={750} className="insurance-rate__price" />
+          <PopNumber className="insurance-rate__price">{`$${SEGURO.dailyRate.toFixed(2)}`}</PopNumber>
           <span>por día y persona</span>
         </p>
         <InsuredLuggage />
