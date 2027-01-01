@@ -27,3 +27,5 @@ Ejecutar `npm test`, `npm run lint` y `npm run build`. Las pruebas de catálogo 
 La lista de servicios Schengen presenta las seis etapas comerciales seleccionadas por la agencia y su orden se mantiene en `includes`. El cálculo de seguro compartido por Schengen y Alemania mantiene el importe junto a la duración también en móvil.
 
 Los gastos separados se presentan en tarjetas compactas animadas; conserva las descripciones y condiciones específicas de cada servicio. La cotización de seguro mantiene el símbolo y las cifras juntos en móvil.
+
+En la oferta de asesorías del inicio, la bandera de cada tarjeta se toma de `flag` en el catálogo. Los accesos animados del inicio usan ilustraciones propias en `src/components/Art/ServiceLoopIcon.jsx`; al añadir un acceso nuevo, agregar allí su dibujo y revisar su enlace.
