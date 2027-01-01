@@ -10,6 +10,7 @@ import TravelerCounter from '../TravelerCounter/TravelerCounter.jsx'
 import { WhatsAppIcon } from '../ui/Icons.jsx'
 import { whatsappLink, CONFIG } from '../../data/site.js'
 import { useRequestForm, isBlank, phoneProblem, dateProblem, isoToday, isoMax } from '../../lib/forms.js'
+import { childAgesProblem } from '../../lib/travelerAges.js'
 import './Forms.css'
 
 // Cotización de paquete en 3 pasos con el Stepper de React Bits (§6.4, lámina 09).
@@ -20,15 +21,15 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
   const [step, setStep] = useState(1)
   const form = useRequestForm({
     service: `paquete:${paquete.slug}`,
-    initial: { name: '', phone: '', city: preferredOrigin, date: initialDate, adults: initialTravelers, kids: 0, kidsAges: '', extras: [], resort: '', notes: '' },
+    initial: { name: '', phone: '', city: preferredOrigin, date: initialDate, adults: initialTravelers, kids: 0, infants: 0, kidsAges: '', extras: [], resort: '', notes: '' },
     validate: (v) => ({
       name: isBlank(v.name) && 'Escribe tu nombre.',
       phone: phoneProblem(v.phone),
       city: isBlank(v.city) && 'Elige tu ciudad de salida.',
       date: dateProblem(v.date),
-      adults: v.adults + v.kids < 1 && 'Agrega al menos un viajero.',
-      kidsAges: v.kids > 0 && isBlank(v.kidsAges) && 'Indícanos las edades de los niños.',
-      guardian: v.kids > 0 && !v.guardian && 'Para incluir menores, confirma que eres su madre, padre o representante legal.',
+      adults: (v.adults + v.kids + v.infants < 1 ? 'Agrega al menos un viajero.' : v.infants > 0 && v.adults < 1 ? 'Agrega al menos un adulto para viajar con infantes.' : null),
+      kidsAges: childAgesProblem(v.kidsAges, v.kids),
+      guardian: (v.kids > 0 || v.infants > 0) && !v.guardian && 'Para incluir menores, confirma que eres su madre, padre o representante legal.',
       resort: hasResorts && isBlank(v.resort) && 'Elige un tipo de resort o «Necesito asesoramiento».',
     }),
   })
@@ -88,9 +89,9 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
             </div>
             <div className="span-2">
               <span className="field__label" style={{ display: 'block', marginBottom: '0.4rem' }}>
-                Confirma cuántos adultos y niños viajan
+                Confirma cuántos adultos, niños e infantes viajan
               </span>
-              <TravelerCounter adults={values.adults} kids={values.kids} onAdults={(n) => set('adults', n)} onKids={(n) => set('kids', n)} error={errors.adults} />
+              <TravelerCounter adults={values.adults} kids={values.kids} infants={values.infants} onAdults={(n) => set('adults', n)} onKids={(n) => set('kids', n)} onInfants={(n) => set('infants', n)} error={errors.adults} />
             </div>
             {values.kids > 0 && (
               <div className="span-2">
@@ -125,7 +126,7 @@ export default function PackageForm({ paquete, preferredOrigin = '', onOriginCha
               <PhoneField value={values.phone} error={errors.phone} onChange={(v) => set('phone', v)} />
             </div>
           </div>
-          <Consents form={form} minors={values.kids > 0} />
+          <Consents form={form} minors={values.kids > 0 || values.infants > 0} />
           {status === 'error' && <SendError problem={form.problem} />}
         </Step>
       </Stepper>
