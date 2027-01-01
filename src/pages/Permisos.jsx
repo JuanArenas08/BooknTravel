@@ -1,6 +1,7 @@
 import { FileText } from '../components/Icons/index.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { PERMISOS } from '../data/content.js'
+import { IMAGES } from '../data/images.js'
 import { SITE } from '../data/site.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import './pages.css'
@@ -14,6 +15,7 @@ export default function Permisos() {
   return (
     <>
       <PageHero
+        background={IMAGES.permisosAeropuerto}
         crumbs={[{ label: 'Nosotros', to: '/nosotros' }, { label: 'Registros y permisos' }]}
         title="¡Viaja con una agencia de confianza!"
         lead="En Book&Travel trabajamos con responsabilidad, transparencia y compromiso. Contamos con documentación y registros que respaldan nuestra actividad turística, para brindarte mayor seguridad al contratar nuestros servicios."
