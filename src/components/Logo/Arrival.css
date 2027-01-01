@@ -50,5 +50,8 @@
   to { opacity: 0; visibility: hidden; transform: scale(1.02); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arrival { display: none; }
+  .arrival { animation-duration: .26s !important; }
+  .arrival__mark { animation-duration: .34s !important; }
+  .arrival__sky, .arrival__dawn { animation-duration: .79s !important; }
+  .arrival__trail, .arrival__flight { animation-duration: .70s !important; }
 }
