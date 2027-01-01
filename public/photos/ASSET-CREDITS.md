@@ -73,3 +73,9 @@ Fotografías bajo la [licencia de Pexels](https://www.pexels.com/license/). Vers
 - [resortFamiliar.webp](https://www.pexels.com/photo/happy-family-strolling-on-a-tropical-beach-33270801/)
 - [resortPareja.webp](https://www.pexels.com/photo/photo-of-a-couple-walking-on-shore-2549073/)
 - [resortPremium.webp](https://www.pexels.com/photo/luxurious-overwater-bungalow-with-infinity-pool-at-sunset-30037427/)
+
+## Seguro Schengen
+
+[Licencia de Pexels](https://www.pexels.com/license/). Foto en WebP.
+
+- [seguroSchengen.webp](https://www.pexels.com/photo/man-and-woman-walking-on-the-street-6181074/)

@@ -11,8 +11,9 @@ export const SEGURO = {
     'Repatriación sanitaria o funeraria',
     'Asistencia 24/7',
   ],
+  // Cobertura médica mínima que exige la visa Schengen, en euros
+  schengenMinimum: 30000,
   schengen: [
-    'Cobertura médica mínima de EUR 30.000',
     'Válido en todo el espacio Schengen',
     'Durante toda tu estancia prevista',
     'Asistencia médica y repatriación',
