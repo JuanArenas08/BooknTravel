@@ -135,17 +135,6 @@
   opacity: 0.92;
   line-height: 1.45;
 }
-.ag-panel__price {
-  justify-self: start;
-  margin-top: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: var(--ag-accent);
-  color: #003c6a;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-shadow: none;
-}
 .ag-panel__peek {
   position: absolute;
   left: 50%;

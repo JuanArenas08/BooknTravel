@@ -101,8 +101,8 @@ export default function Home() {
       <section className="night on-blue night--destinations" aria-labelledby="night-title">
         <div className="wrap night__inner">
           <h2 id="night-title">¿Qué harás al aterrizar?</h2>
-          <p className="night__lead">Descubre actividades en cada destino y consulta cuáles se pagan aparte.</p>
-          <Defer minHeight={540}><DestinationAccordion /></Defer>
+          <p className="night__lead">Una experiencia en cada destino, qué cubre tu paquete y qué se paga aparte.</p>
+          <Defer minHeight={720}><DestinationAccordion /></Defer>
         </div>
       </section>
 
