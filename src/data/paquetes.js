@@ -25,7 +25,7 @@ export const PAQUETES = [
     moments: [
       { img: IMAGES.gpsTortuga, title: 'Tortugas gigantes', detail: 'tortugas-gigantes', text: 'Parte alta de Santa Cruz y túneles de lava.' },
       { img: IMAGES.gpsIguanas, title: 'Tortuga Bay', detail: 'tortuga-bay', text: 'Arena blanca y fauna a pocos pasos.' },
-      { title: 'Las Grietas', detail: 'las-grietas', scene: 'grietas', text: 'Agua cristalina entre paredes de roca volcánica.' },
+      { img: IMAGES.gpsGrietas, title: 'Las Grietas', detail: 'las-grietas', text: 'Agua cristalina entre paredes de roca volcánica.' },
     ],
     includes: [
       'Vuelos ida y retorno',

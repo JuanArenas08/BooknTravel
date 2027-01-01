@@ -53,6 +53,14 @@ export function useImageFallback(event) {
   }
 }
 
+// Fotos de Wikimedia Commons: se cargan desde allí y su licencia exige mostrar el crédito junto a la foto.
+const commonsPhoto = (file, alt, author, license) => ({
+  src: `https://thumb.wikimedia.org/wikipedia/commons/thumb/${file}/960px-${file.split('/').pop()}`,
+  alt,
+  credit: `Foto: ${author}, Wikimedia Commons`,
+  commons: { author, license, page: `https://commons.wikimedia.org/wiki/File:${file.split('/').pop()}` },
+})
+
 const localPhoto = (name, alt) => ({ src: baseUrl + 'photos/' + name + '.webp', alt, credit: 'Pexels' })
 
 export const IMAGES = {
@@ -75,6 +83,14 @@ export const IMAGES = {
   pujOcaso: localPhoto('pujOcaso', 'Atardecer en la playa de Bávaro'),
   pujHotel: localPhoto('pujHotel', 'Vista aérea de un resort entre palmeras'),
   gpsTortuga: localPhoto('gpsTortuga', 'Tortuga gigante con el cuello extendido'),
+  gpsGrietas: commonsPhoto(
+    '1/17/Las_Grietas%2C_isla_Santa_Cruz%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-26%2C_DD_81.JPG',
+    'Las Grietas, en la isla Santa Cruz', 'Diego Delso, delso.photo', 'by-sa/4.0',
+  ),
+  gpsGrietasCamino: commonsPhoto(
+    'f/f5/Camino_de_Las_Grietas%2C_isla_Santa_Cruz%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-26%2C_DD_59.JPG',
+    'El camino hacia Las Grietas', 'Diego Delso, delso.photo', 'by-sa/4.0',
+  ),
   gpsIguanas: localPhoto('gpsIguanas', 'Iguanas marinas en una playa de Galápagos'),
   gpsLobo: localPhoto('gpsLobo', 'Cría de lobo marino entre las rocas'),
   ptyPaseo: localPhoto('ptyPaseo', 'Rascacielos de Panamá vistos desde el paseo costero'),
@@ -84,7 +100,7 @@ export const IMAGES = {
   pujPalmas: localPhoto('pujPalmas', 'Palmeras a orillas del Caribe'),
   pujReposeras: localPhoto('pujReposeras', 'Tumbonas de un resort frente al mar'),
   pujPlaya: localPhoto('pujPlaya', 'Última luz del día en Punta Cana'),
-  pujCaballos: localPhoto('pujCaballos', 'Cabalgata junto al mar'),
+  pujCaballos: { ...localPhoto('pujCaballos', 'Cabalgata junto al mar'), stock: true },
   pujSaona: localPhoto('pujSaona', 'Costa tropical de La Altagracia'),
   pujCapital: localPhoto('pujCapital', 'Arquitectura histórica de Santo Domingo'),
   gpsTraslado: localPhoto('gpsTraslado', 'Avión visto desde un vehículo en el aeropuerto'),
@@ -111,6 +127,34 @@ export const IMAGES = {
   operaParis: localPhoto('operaParis', 'Ópera de París al anochecer'),
   munich: localPhoto('munich', 'Plaza de Marienplatz en Múnich'),
   berlinCentro: localPhoto('berlinCentro', 'Catedral de Berlín y torre de televisión iluminadas'),
+  // Galerías de los pop-ups de actividades. stock: la foto ilustra la actividad, pero no es del lugar exacto.
+  actTortugasCampo: localPhoto('actTortugasCampo', 'Tortugas gigantes en su ambiente'),
+  actTortugaRostro: localPhoto('actTortugaRostro', 'Tortuga gigante de cerca'),
+  actPlayaMangle: localPhoto('actPlayaMangle', 'Iguanas en una playa con manglar, en Galápagos'),
+  actIguanaArena: localPhoto('actIguanaArena', 'Iguana marina sobre arena blanca, en Santa Cruz'),
+  actLoboAgua: localPhoto('actLoboAgua', 'Lobo marino entre las rocas'),
+  actIguanasLava: localPhoto('actIguanasLava', 'Iguanas marinas sobre la lava'),
+  actCostaLava: { ...localPhoto('actCostaLava', 'Costa de lava y manglar en Galápagos'), stock: true },
+  actMiraflores: localPhoto('actMiraflores', 'Esclusas de Miraflores'),
+  actEsclusas: localPhoto('actEsclusas', 'Barcos dentro de las esclusas'),
+  actCabanasGuna: localPhoto('actCabanasGuna', 'Cabañas frente al mar en Guna Yala'),
+  actIslaGuna: localPhoto('actIslaGuna', 'Isla de palmeras en Guna Yala'),
+  actTiti: localPhoto('actTiti', 'Mono tití en la selva de Panamá'),
+  actAullador: localPhoto('actAullador', 'Mono aullador en la selva de Panamá'),
+  actTucan: localPhoto('actTucan', 'Tucán en la selva de Panamá'),
+  actPiscinaPalmas: localPhoto('actPiscinaPalmas', 'Piscina de un resort en Punta Cana'),
+  actPalmasAltagracia: localPhoto('actPalmasAltagracia', 'Playa de La Altagracia, la provincia de Isla Saona'),
+  actBayahibe: localPhoto('actBayahibe', 'Costa de Bayahíbe, desde donde salen las lanchas'),
+  actSnorkel: { ...localPhoto('actSnorkel', 'Snorkel sobre un arrecife'), stock: true },
+  actBuggyPlaya: { ...localPhoto('actBuggyPlaya', 'Buggies junto al mar'), stock: true },
+  actCenote: { ...localPhoto('actCenote', 'Poza natural para nadar'), stock: true },
+  actTirolesa: { ...localPhoto('actTirolesa', 'Tirolesa entre los árboles'), stock: true },
+  actTirolesaSelva: { ...localPhoto('actTirolesaSelva', 'Tirolesa sobre la selva'), stock: true },
+  actTelas: { ...localPhoto('actTelas', 'Acróbata en telas'), stock: true },
+  actTrapecio: { ...localPhoto('actTrapecio', 'Acrobacia en las alturas'), stock: true },
+  actCalleColonial: localPhoto('actCalleColonial', 'Calle de la Zona Colonial'),
+  actOzama: localPhoto('actOzama', 'Fortaleza Ozama'),
+  actIglesiaColonial: localPhoto('actIglesiaColonial', 'Iglesia colonial en Santo Domingo'),
   galapagosTortuga: {
     src: photo('galapagosTortuga', 'v2zzn6tyOOc'),
     alt: 'Tortuga gigante de Galápagos caminando sobre tierra volcánica',
@@ -196,6 +240,7 @@ export const IMAGES = {
     src: photo('actMonos', '3sgqcVjApzg'),
     alt: 'Mono capuchino de cara blanca sobre una rama',
     credit: 'Foto: Unsplash',
+    stock: true,
   },
   actSaona: {
     src: photo('actSaona', '0aDTe0v8zfE'),
@@ -206,11 +251,13 @@ export const IMAGES = {
     src: photo('actCatalina', '7AmBaTymwJg'),
     alt: 'Arrecife de coral con peces de colores bajo el agua',
     credit: 'Foto: Unsplash',
+    stock: true,
   },
   actBuggies: {
     src: photo('actBuggies', '5hgAAie4Pd8'),
     alt: 'Dos personas con casco conduciendo un buggy rojo',
     credit: 'Foto: Unsplash',
+    stock: true,
   },
   actHacienda: {
     src: photo('actHacienda', 'mHMAfhfwXFw'),
@@ -221,6 +268,7 @@ export const IMAGES = {
     src: photo('actShow', '9oS1vdjLAZA'),
     alt: 'Artistas sobre un escenario con luces rojas y azules',
     credit: 'Foto: Unsplash',
+    stock: true,
   },
   actSantoDomingo: {
     src: photo('actSantoDomingo', '8v8-m2HmAKk'),

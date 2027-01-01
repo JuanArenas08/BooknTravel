@@ -6,6 +6,7 @@ import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
 import ActivityDialog, { ActivityTrigger } from '../components/ActivityDialog/ActivityDialog.jsx'
+import CommonsCredit from '../components/ui/CommonsCredit.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
 import useTimedSlides from '../hooks/useTimedSlides.js'
@@ -73,7 +74,7 @@ export default function PaqueteDetail() {
   })
   if (!p) return <NotFound />
 
-  const openActivity = ({ img, scene, detail }, title) => setActivity({ title, img, scene, ...getActividad(detail) })
+  const openActivity = ({ img, detail }, title) => setActivity({ title, img, ...getActividad(detail) })
 
   return (
     <>
@@ -124,6 +125,9 @@ export default function PaqueteDetail() {
                 </li>
               ))}
             </ul>
+            {p.moments.filter((m) => m.img?.commons).map((m) => (
+              <p key={m.title} className="moments__credit">{m.title}: <CommonsCredit photo={m.img} /></p>
+            ))}
           </div>
         </section>
       )}

@@ -1,9 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { smaller } from '../../data/images.js'
-import ItineraryScene from '../Art/ItineraryScene.jsx'
 import Button from '../Button/Button.jsx'
-import { Check, ChevronRight, X } from '../Icons/index.jsx'
-import SmartImage from '../ui/SmartImage.jsx'
+import { ChevronRight, Info, X } from '../Icons/index.jsx'
+import ActivityGallery from './ActivityGallery.jsx'
 import './ActivityDialog.css'
 
 /** Botón «Ver detalles». Su zona de clic cubre toda la tarjeta, que debe tener position: relative. */
@@ -17,7 +15,7 @@ export function ActivityTrigger({ name, onOpen }) {
 
 /**
  * Pop-up con el detalle de una actividad.
- * activity: { title, img, scene } de la tarjeta más la entrada de data/actividades.js, o null si está cerrado.
+ * activity: { title, img } de la tarjeta más la entrada de data/actividades.js, o null si está cerrado.
  */
 export default function ActivityDialog({ activity, onClose }) {
   const dialog = useRef(null)
@@ -51,26 +49,17 @@ export default function ActivityDialog({ activity, onClose }) {
           <button type="button" className="activity__close" onClick={close} aria-label="Cerrar">
             <X size={20} aria-hidden="true" />
           </button>
-          <div className="activity__media">
-            {shown.img
-              ? <SmartImage src={smaller(shown.img, 900).src} alt={shown.img.alt} />
-              : shown.scene && <ItineraryScene name={shown.scene} />}
-          </div>
+          <ActivityGallery key={shown.title} title={shown.title}
+            photos={shown.img ? [shown.img, ...shown.photos] : shown.photos} />
           <div className="activity__body" ref={body}>
             <h2 id={titleId} ref={heading} tabIndex={-1}>{shown.title}</h2>
-            {shown.about.map((text) => <p key={text}>{text}</p>)}
-
-            <h3>Datos que te van a gustar</h3>
+            <p>{shown.about}</p>
             <dl className="activity__facts">
               {shown.facts.map(([label, text]) => (
                 <div key={label}><dt>{label}</dt><dd>{text}</dd></div>
               ))}
             </dl>
-
-            <h3>Antes de ir</h3>
-            <ul className="activity__tips">
-              {shown.tips.map((tip) => <li key={tip}><Check size={18} aria-hidden="true" />{tip}</li>)}
-            </ul>
+            <p className="activity__tip"><Info size={20} aria-hidden="true" />{shown.tip}</p>
           </div>
           <div className="activity__stub">
             <p>{shown.optional ? 'Actividad opcional, con costo adicional.' : 'La cotización es gratuita.'}</p>
