@@ -66,7 +66,6 @@ export const formatDate = (v) => (v ? v.split('-').reverse().join('/') : '')
  * - Evita envíos duplicados mientras está enviando.
  */
 // --- Protección contra abuso y conexiones inestables ---
-const MIN_FILL_MS = 3000 // menos de 3 s llenando el formulario = probable bot
 const LIMIT = { max: 3, windowMs: 10 * 60 * 1000 } // 3 envíos cada 10 minutos por navegador
 const RATE_KEY = 'bt-form-sends'
 
@@ -86,25 +85,19 @@ function rememberSend() {
   }
 }
 
-/** fetch con tiempo límite y un reintento si la red falla (no si el servidor responde error). */
-async function postWithRetry(url, body, { timeoutMs = 12000, retries = 1 } = {}) {
-  for (let attempt = 0; ; attempt++) {
-    const ctrl = new AbortController()
-    const t = setTimeout(() => ctrl.abort(), timeoutMs)
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body,
-        signal: ctrl.signal,
-      })
-      clearTimeout(t)
-      return res
-    } catch (err) {
-      clearTimeout(t)
-      if (attempt >= retries) throw err
-      await new Promise((r) => setTimeout(r, 1500))
-    }
+/** Sin reintento automático: el servidor pudo recibir la solicitud antes del fallo. */
+async function postRequest(url, body, timeoutMs = 12000) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body,
+      signal: ctrl.signal,
+    })
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -115,7 +108,6 @@ function minimize(values) {
 
 export function useRequestForm({ service, initial, validate }) {
   const { pathname } = useLocation()
-  const [startedAt] = useState(() => Date.now())
   const [problem, setProblem] = useState(null) // offline | limit | server
   const [values, setValues] = useState({ ...initial, privacy: false, marketing: false, website: '' })
   const [errors, setErrors] = useState({})
@@ -177,9 +169,9 @@ export function useRequestForm({ service, initial, validate }) {
       root?.querySelector(`[name="${Object.keys(clean)[0]}"]`)?.focus()
       return
     }
-    // Honeypot y trampa de tiempo: los bots llenan el campo oculto o envían al instante
-    if (values.website || Date.now() - startedAt < MIN_FILL_MS) {
-      setStatus('success')
+    if (values.website) {
+      setProblem('server')
+      setStatus('error')
       return
     }
     if (recentSends().length >= LIMIT.max) {
@@ -202,7 +194,7 @@ export function useRequestForm({ service, initial, validate }) {
       sentAt: new Date().toISOString(),
     }
     try {
-      const res = await postWithRetry(CONFIG.formEndpoint, JSON.stringify(payload))
+      const res = await postRequest(CONFIG.formEndpoint, JSON.stringify(payload))
       if (!res.ok) {
         setProblem(res.status === 429 ? 'limit' : 'server')
         setStatus('error')

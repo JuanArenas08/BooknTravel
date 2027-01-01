@@ -157,8 +157,8 @@ export const REEMBOLSOS = [
 export const COOKIES = [
   ['Qué guardamos sin pedirte permiso', 'Solo lo necesario para que la web funcione: tu elección sobre cookies (en el almacenamiento de tu navegador) y un contador temporal que evita envíos repetidos de formularios. También guardamos en esta pestaña si ya viste la animación de bienvenida. No sirve para identificarte.'],
   ['Analítica (opcional)', 'Si la agencia activa la medición de visitas, solo se carga después de que pulses «Aceptar analítica». Sirve para saber qué páginas se visitan y mejorar la web. Si eliges «Solo necesarias», no se carga.'],
-  ['Publicidad', 'Esta web no usa cookies publicitarias ni de seguimiento entre sitios.'],
-  ['Contenido de terceros', 'Las fotos de destinos se alojan en el sitio o se cargan desde Unsplash con respaldo local. El mapa integrado se carga desde Google Maps cuando aparece en pantalla. Los enlaces de WhatsApp, Google Maps y redes sociales abren esos servicios, que tienen sus propias políticas.'],
+  ['Publicidad', 'La agencia no activa publicidad en esta web. Los servicios externos, como Google Maps, tienen sus propias políticas y pueden tratar datos de conexión.'],
+  ['Contenido de terceros', 'Las fotos pueden cargarse desde Unsplash o Wikimedia, con copias locales de respaldo. El mapa integrado se carga desde Google Maps cuando aparece en pantalla. Estos proveedores reciben datos de conexión y tienen sus propias políticas. Los enlaces de WhatsApp y redes sociales abren servicios externos.'],
   ['Cambiar tu elección', 'Puedes cambiarla en cualquier momento con el enlace «Configurar cookies» del pie de página.'],
 ]
 
