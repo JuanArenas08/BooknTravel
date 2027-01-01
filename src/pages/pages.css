@@ -339,13 +339,13 @@
   background: linear-gradient(var(--blue-50), #fff);
 }
 .pkg-hero .crumbs--dark li {
-  color: #38516b;
+  color: #003c6a;
 }
 .pkg-hero .crumbs--dark a {
   color: var(--blue);
 }
 .pkg-hero .crumbs--dark [aria-current] {
-  color: #805400;
+  color: var(--blue);
 }
 .pkg-hero__grid {
   display: grid;
@@ -454,7 +454,7 @@
 }
 .moment__cap span {
   font-size: 0.92rem;
-  color: #dce5f0;
+  color: #e0e8ed;
 }
 @media (max-width: 600px) {
   .moments {
@@ -1087,7 +1087,7 @@
   text-decoration: none;
 }
 .nf__links a:hover {
-  background: #fdf3dc;
+  background: #fdf0d8;
 }
 @media (prefers-reduced-motion: reduce) {
   .nf__plane {
@@ -1164,11 +1164,11 @@
 }
 .home-ride__text p {
   margin: 0;
-  color: #dce5f0;
+  color: #e0e8ed;
   max-width: 44ch;
 }
 .home-ride__text .fine {
-  color: #b9c8da;
+  color: #e0e8ed;
 }
 .home-ride__tag {
   justify-self: start;
@@ -1266,7 +1266,7 @@
   color: var(--blue);
 }
 .cov2__item:nth-child(3n + 1) .cov2__ic {
-  background: #fdf3dc;
+  background: #fdf0d8;
 }
 .cov2__item strong {
   display: block;

@@ -5,7 +5,7 @@ import './ValueArt.css'
 
 const N = '#003c6a'
 const Y = '#f6b63c'
-const L = '#dce7f3'
+const L = '#d9e2e9'
 const S = '#f2c9a8'
 
 const ART = {

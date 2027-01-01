@@ -48,7 +48,7 @@
 .trip-pass__price span { white-space: nowrap; }
 .trip-pass__price strong { font: 700 2.5rem/1 var(--display-font); letter-spacing: -.04em; color: var(--blue); }
 .trip-pass :focus-visible { outline-color: var(--blue); }
-.destination-accordion__terms { margin-top: 1rem; color: #c9d6e5; font-size: .875rem; }
+.destination-accordion__terms { margin-top: 1rem; color: #e0e8ed; font-size: .875rem; }
 
 @media (max-width: 860px) {
   .trip-pass { flex-direction: column; }

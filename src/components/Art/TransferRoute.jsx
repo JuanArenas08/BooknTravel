@@ -28,7 +28,7 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
     <div className="tr" role="img" aria-label={`Recorrido del traslado desde ${city}: de tu casa al aeropuerto de Guayaquil y regreso a tu casa`}>
       <AnimatedScene viewBox="0 0 680 240">
         {/* carretera */}
-        <path d={LOOP} fill="none" stroke="#dfe6ef" strokeWidth="30" strokeLinejoin="round" />
+        <path d={LOOP} fill="none" stroke="#d9e2e9" strokeWidth="30" strokeLinejoin="round" />
         <LaneHalf />
         <g transform="rotate(180 340 120)"><LaneHalf /></g>
         {/* césped central con árboles */}
@@ -41,10 +41,10 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
         ))}
         {/* flechas de sentido */}
         {[260, 420].map((x) => (
-          <path key={x} d={`M${x} 64 l8 6 l-8 6`} fill="none" stroke="#9fb0c4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path key={x} d={`M${x} 64 l8 6 l-8 6`} fill="none" stroke="#99b1c3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         ))}
         {[420, 260].map((x) => (
-          <path key={x} d={`M${x} 164 l-8 6 l8 6`} fill="none" stroke="#9fb0c4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path key={x} d={`M${x} 164 l-8 6 l8 6`} fill="none" stroke="#99b1c3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         ))}
 
         {/* casa */}
@@ -53,8 +53,8 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
           <rect x="8" y="34" width="64" height="44" rx="4" fill="#fff" stroke="#003c6a" strokeWidth="3" />
           <path d="M0 38 L40 4 L80 38" fill="#f6b63c" stroke="#003c6a" strokeWidth="3" strokeLinejoin="round" />
           <rect x="32" y="52" width="16" height="26" rx="2" fill="#003c6a" />
-          <rect x="15" y="46" width="12" height="12" rx="2" fill="#bcd3ea" />
-          <rect x="53" y="46" width="12" height="12" rx="2" fill="#bcd3ea" />
+          <rect x="15" y="46" width="12" height="12" rx="2" fill="#bfceda" />
+          <rect x="53" y="46" width="12" height="12" rx="2" fill="#bfceda" />
           <rect x="56" y="10" width="8" height="18" fill="#003c6a" />
         </g>
 
@@ -65,7 +65,7 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
           <rect x="46" y="0" width="32" height="18" rx="5" fill="#4d7797" stroke="#003c6a" strokeWidth="3" />
           <path d="M0 120 V70 Q44 46 88 70 V120 Z" fill="#fff" stroke="#003c6a" strokeWidth="3" strokeLinejoin="round" />
           {[10, 28, 46, 64].map((x) => (
-            <rect key={x} x={x} y="78" width="12" height="16" rx="2" fill="#bcd3ea" />
+            <rect key={x} x={x} y="78" width="12" height="16" rx="2" fill="#bfceda" />
           ))}
           <rect x="34" y="100" width="20" height="20" fill="#003c6a" />
           <text x="44" y="70" textAnchor="middle" fontSize="12" fontWeight="700" fill="#003c6a" fontFamily="Inter Variable, sans-serif">GYE</text>
@@ -78,7 +78,7 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
 
         {/* auto (vista desde arriba) */}
         <g className="tr__car">
-          <rect x="-16" y="-9" width="32" height="18" rx="6" fill="#f6b63c" stroke="#a67a1e" strokeWidth="1.5" />
+          <rect x="-16" y="-9" width="32" height="18" rx="6" fill="#f6b63c" stroke="#eeab2c" strokeWidth="1.5" />
           <rect x="-4" y="-7" width="9" height="14" rx="2" fill="#003c6a" opacity=".85" />
           <rect x="-13" y="-6" width="5" height="12" rx="2" fill="#003c6a" opacity=".55" />
           <circle cx="15" cy="-5" r="1.6" fill="#fff" />

@@ -23,7 +23,7 @@
 }
 .promo__head small {
   display: block;
-  color: #c9d6e5;
+  color: #e0e8ed;
 }
 .promo__clock {
   display: flex;
@@ -36,6 +36,6 @@
 }
 .promo__unit small {
   font-size: 0.72rem;
-  color: #c9d6e5;
+  color: #e0e8ed;
   margin-top: 0.2rem;
 }

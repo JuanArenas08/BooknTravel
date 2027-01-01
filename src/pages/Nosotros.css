@@ -120,7 +120,7 @@
   box-shadow: var(--shadow);
 }
 .ab-quote svg {
-  color: var(--yellow-600);
+  color: var(--yellow);
 }
 .ab-quote p {
   font-family: var(--display-font);

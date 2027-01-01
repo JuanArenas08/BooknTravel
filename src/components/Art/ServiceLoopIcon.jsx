@@ -21,10 +21,10 @@ const drawings = {
 const colors = {
   galapagos: ['#cce8da', '#08765b'], panama: ['#d6e4ef', '#003c6a'], punta: ['#c8efe9', '#087d79'],
   americana: ['#f9d8dd', '#a33343'], esta: ['#d6e4ef', '#003c6a'], schengen: ['#d6e4ef', '#003c6a'],
-  paquetes: ['#ffebc1', '#986105'], visas: ['#d6e4ef', '#003c6a'], medico: ['#f9d8dd', '#a33343'], medicina: ['#d6e4ef', '#003c6a'], emergencia: ['#ffe4ca', '#a85024'], equipaje: ['#ffebc1', '#986105'], repatriacion: ['#d6e4ef', '#003c6a'], asistencia: ['#d2ebe1', '#08705d'],
-  alemania: ['#ffe5b9', '#a45d0c'], seguro: ['#d2ebe1', '#08705d'], traslado: ['#ffebc1', '#986105'],
+  paquetes: ['#fbdb9e', '#003c6a'], visas: ['#d6e4ef', '#003c6a'], medico: ['#f9d8dd', '#a33343'], medicina: ['#d6e4ef', '#003c6a'], emergencia: ['#ffe4ca', '#a85024'], equipaje: ['#fbdb9e', '#003c6a'], repatriacion: ['#d6e4ef', '#003c6a'], asistencia: ['#d2ebe1', '#08705d'],
+  alemania: ['#fbdb9e', '#003c6a'], seguro: ['#d2ebe1', '#08705d'], traslado: ['#fbdb9e', '#003c6a'],
 }
 export default function ServiceLoopIcon({ name, size = 26 }) {
-  const [background, accent] = colors[name] ?? ['#fcebc6', '#986105']
+  const [background, accent] = colors[name] ?? ['#fbdb9e', '#003c6a']
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#003c6a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={background} stroke="none" /><g stroke={accent} style={{ '--loop-accent': accent }} className="loop-art">{drawings[name]}</g></svg>
 }

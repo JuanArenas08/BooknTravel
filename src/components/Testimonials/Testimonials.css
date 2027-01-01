@@ -148,7 +148,7 @@
 }
 .testi2__demo {
   font-size: 0.85rem;
-  color: #7a5a14;
+  color: var(--blue);
   background: var(--yellow-100);
   border: 1px dashed var(--yellow-600);
   border-radius: 12px;
@@ -174,7 +174,7 @@
   color: #fff;
 }
 .tcard--gold {
-  background: linear-gradient(150deg, #f9c766, #f6b63c);
+  background: linear-gradient(150deg, #f6b63c, #f6b63c);
   color: var(--blue-900);
 }
 .tcard__q {
@@ -378,7 +378,7 @@
   align-items: center;
 }
 a.tc__service:hover {
-  background: #fdf3dc;
+  background: #fdf0d8;
 }
 .testi3__notes {
   margin-top: 1.25rem;
@@ -387,8 +387,8 @@ a.tc__service:hover {
 }
 .testi3__demo {
   font-size: 0.85rem;
-  color: #8a5d0c;
-  background: #fdf3dc;
+  color: var(--blue);
+  background: #fdf0d8;
   border-radius: 12px;
   padding: 0.6rem 0.9rem;
   justify-self: start;

@@ -62,7 +62,7 @@
 }
 .price-ticket__text span {
   font-size: 0.875rem;
-  color: #cbd6e2;
+  color: #e0e8ed;
 }
 @media (max-width: 400px) {
   .price-ticket__media {

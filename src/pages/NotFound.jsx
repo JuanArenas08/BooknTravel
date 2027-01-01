@@ -8,7 +8,7 @@ function LostPlane() {
   return (
     <svg className="nf__art" viewBox="0 0 360 220" aria-hidden="true">
       <circle cx="180" cy="120" r="96" fill="#eef3f9" />
-      <path className="nf__loop" d="M70 150 C40 60 170 20 210 80 S330 170 290 100 S210 40 180 120" fill="none" stroke="#c3cfdc" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
+      <path className="nf__loop" d="M70 150 C40 60 170 20 210 80 S330 170 290 100 S210 40 180 120" fill="none" stroke="#bfceda" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
       <g className="nf__plane" transform="translate(186 112) rotate(-28)">
         <path d="M21 4.2c-.7-.7-2-.6-2.9.2l-3.6 3.3-8.3-2.4-1.7 1.7 6.6 3.9-3.1 3.4-2.6-.5-1.2 1.2 3.2 1.9 1.9 3.2 1.2-1.2-.5-2.6 3.4-3.1 3.9 6.6 1.7-1.7-2.4-8.3 3.3-3.6c.8-.9.9-2.2.2-2.9z" transform="translate(-30 -30) scale(2.5)" fill="#003c6a" />
       </g>

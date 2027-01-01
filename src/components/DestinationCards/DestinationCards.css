@@ -85,7 +85,7 @@
   color: var(--muted);
 }
 .dc__route svg {
-  color: var(--yellow-600);
+  color: var(--yellow);
 }
 .dc__name {
   font-family: var(--display-font);

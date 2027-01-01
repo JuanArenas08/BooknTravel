@@ -36,8 +36,8 @@ export default function SectionNav({ sections }) {
         items={sections.map((s) => s.label)}
         active={active}
         accentColor="#003c6a"
-        textColor="#566679"
-        markerColor="#c3cfdc"
+        textColor="#265980"
+        markerColor="#bfceda"
         showIndex={false}
         markerLength={22}
         maxShift={10}

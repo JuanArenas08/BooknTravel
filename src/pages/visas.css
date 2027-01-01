@@ -67,7 +67,7 @@
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(246, 182, 60, 0.22), transparent 60%),
     linear-gradient(160deg, var(--blue), var(--blue-900));
-  color: #dce5f0;
+  color: #e0e8ed;
   overflow: hidden;
 }
 .cons__ticket::after {
@@ -206,7 +206,7 @@
 .cons__result svg {
   flex: none;
   margin-top: 3px;
-  color: #9a6b12;
+  color: var(--blue);
 }
 .cons__terms {
   list-style: none;

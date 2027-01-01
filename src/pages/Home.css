@@ -44,8 +44,8 @@
 }
 .status--pending {
   background: var(--yellow-100);
-  color: #7a5410;
-  border: 1px solid #ecd39b;
+  color: var(--blue);
+  border: 1px solid #fbdb9e;
 }
 
 /* ---------- Banda oscura ---------- */
@@ -69,7 +69,7 @@
   margin: 1.25rem auto 0;
   max-width: 36rem;
   text-align: center;
-  color: #c9d6e5;
+  color: #e0e8ed;
   font-size: var(--lead);
 }
 .night__carousel {

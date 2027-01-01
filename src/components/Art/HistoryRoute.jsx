@@ -7,7 +7,7 @@ import './HistoryRoute.css'
 
 const N = '#003c6a'
 const Y = '#f6b63c'
-const L = '#dce7f3'
+const L = '#d9e2e9'
 const W = '#fff'
 
 const ART = {
@@ -78,7 +78,7 @@ export default function HistoryRoute({ stops }) {
   return (
     <div className={`hr ${inView ? 'is-in' : ''}`} ref={ref}>
       <svg className="hr__route" viewBox="0 0 1000 184" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-        <path d={PATH} fill="none" stroke="#c3cfdc" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
+        <path d={PATH} fill="none" stroke="#bfceda" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
         <path className="hr__trail" d={PATH} pathLength="1" fill="none" stroke={Y} strokeWidth="4" strokeLinecap="round" />
         {[167, 500, 833].map((x) => (
           <g key={x}>
