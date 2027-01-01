@@ -8,7 +8,7 @@
 .visa-fee-card__prices > div:last-child { background: var(--yellow-100); }
 .visa-fee-card__prices span { font-size: .85rem; }
 .visa-fee-card__prices strong { font: 600 clamp(2.4rem,4vw,3.4rem)/1 var(--display-font); letter-spacing: -.04em; }
-.visa-fee-card__prices small { font-size: .75rem; color: #765211; }
+.visa-fee-card__prices small { font-size: .75rem; color: var(--blue); }
 .visa-fee-card__terms { font-size: .8rem; line-height: 1.7; color: var(--muted); padding-block: 1.25rem; }
 .visa-facts-section { padding-block: clamp(2.5rem,5vw,4rem); background: #fff; }
 .visa-facts-section__heading { margin-bottom: 1.5rem; }

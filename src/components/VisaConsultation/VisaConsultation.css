@@ -19,7 +19,7 @@
 .consultation-point p { color: var(--muted); font-size: .925rem; line-height: 1.5; }
 .consultation-point strong { display: block; color: var(--blue-900); font: 700 1rem/1.35 var(--display-font); margin-bottom: .2rem; }
 .consultation-point--descuento { align-items: center; padding: 1.1rem; border-radius: var(--r); background: var(--blue-900); }
-.consultation-point--descuento p { color: #dae6f4; }
+.consultation-point--descuento p { color: #e0e8ed; }
 .consultation-point--descuento strong { color: var(--yellow); font-size: clamp(1.1rem,1rem + .5vw,1.3rem); }
 @media (min-width: 560px) {
   .visa-consultation__conditions ul { grid-template-columns: repeat(2,minmax(0,1fr)); }

@@ -19,7 +19,7 @@ function Airport({ code, name, flag }) {
 function FlightArc() {
   return (
     <AnimatedScene className="fare-arc" viewBox="0 0 200 68" fill="none">
-      <path d="M16 54 Q100 -22 184 54" stroke="#8297ab" strokeWidth="1.75" strokeDasharray="4 5" />
+      <path d="M16 54 Q100 -22 184 54" stroke="#80a0b5" strokeWidth="1.75" strokeDasharray="4 5" />
       <circle cx="16" cy="54" r="4" fill="#003c6a" />
       <circle cx="184" cy="54" r="4" fill="#003c6a" />
       <g className="fare-arc__plane">

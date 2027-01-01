@@ -60,11 +60,11 @@
   position: absolute;
   top: 0;
   bottom: 1.2rem;
-  border-left: 1px dashed #dfe6ee;
+  border-left: 1px dashed #d9e2e9;
 }
 .fc__grid span:first-child {
   border-left-style: solid;
-  border-color: #c9d4e0;
+  border-color: #bfceda;
 }
 .fc__grid em {
   position: absolute;
@@ -127,8 +127,8 @@
   margin-left: auto;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #8a5d0c;
-  background: #fdf3dc;
+  color: var(--blue);
+  background: #fdf0d8;
   border-radius: 999px;
   padding: 0.15rem 0.55rem;
   opacity: 0;
@@ -175,7 +175,7 @@
   color: var(--blue);
 }
 .fc__bar--stu .fc__val {
-  color: #8a5d0c;
+  color: var(--blue);
   font-size: 0.92rem;
 }
 

@@ -4,15 +4,15 @@ description: Sistema visual de la web de Book&Travel, agencia de viajes de Guaya
 colors:
   blue: "#003C6A"
   blue-700: "#002D50"
-  blue-50: "#F3F6FA"
+  blue-50: "#F2F5F8"
   yellow: "#F6B63C"
-  yellow-100: "#FBF1DA"
-  ink: "#1F2F42"
-  muted: "#566679"
-  line: "#DCE3EC"
+  yellow-100: "#FDF0D8"
+  ink: "#003C6A"
+  muted: "#265980"
+  line: "#D9E2E9"
   white: "#FFFFFF"
   blue-900: "#003C6A"
-  yellow-600: "#E2A02A"
+  yellow-600: "#EEAB2C"
 typography:
   family: Poppins (400, 500, 600, 700), autoalojada con @fontsource
   base: 17px / 1.6

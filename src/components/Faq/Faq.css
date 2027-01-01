@@ -72,7 +72,7 @@
   transition: transform 0.3s var(--ease), background-color 0.25s;
 }
 .faq__trigger:hover .faq__icon {
-  background: #fdf3dc;
+  background: #fdf0d8;
 }
 .faq__trigger[data-state='open'] .faq__icon {
   transform: rotate(45deg);

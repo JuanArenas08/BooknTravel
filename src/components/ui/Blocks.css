@@ -1,7 +1,7 @@
 /* ---------- Encabezado de páginas internas ---------- */
 .page-hero {
   background: var(--blue);
-  color: #dce5f0;
+  color: #e0e8ed;
   padding-block: clamp(3.5rem, 8vw, 6.5rem);
   position: relative;
   overflow: hidden;
@@ -75,7 +75,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: #b9c8da;
+  color: #e0e8ed;
 }
 .crumbs a {
   color: #fff;
@@ -150,7 +150,7 @@
   border-radius: var(--r-lg); border-top: 5px solid var(--yellow);
 }
 .inc-exc__col--out h3 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.25rem); }
-.inc-exc__col--out .inc-exc__header > p { color: #dce5f0; }
+.inc-exc__col--out .inc-exc__header > p { color: #e0e8ed; }
 .inc-exc__col--out .inc-exc__header .inc-exc__eyebrow { color: var(--yellow); }
 .inc-exc__list { list-style: none; margin: 0; padding: 0; }
 .inc-exc__col--out .inc-exc__list li {
@@ -163,7 +163,7 @@
 }
 .inc-exc__note {
   margin-top: 1rem; padding: 1.25rem; background: #ffffff0d;
-  border-radius: var(--r-sm); color: #dce5f0; font-size: .875rem; line-height: 1.6;
+  border-radius: var(--r-sm); color: #e0e8ed; font-size: .875rem; line-height: 1.6;
 }
 .inc-exc__consult {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -214,7 +214,7 @@
 /* ---------- Cierre ---------- */
 .closing {
   background: var(--blue-700);
-  color: #dce5f0;
+  color: #e0e8ed;
   padding-block: clamp(3rem, 6vw, 4.5rem);
 }
 .closing h2 {

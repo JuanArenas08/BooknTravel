@@ -11,17 +11,17 @@
   --blue: #003c6a;
   --blue-700: #002d50;
   --blue-900: #003c6a;
-  --blue-100: #e6edf5;
-  --blue-50: #f3f6f9;
+  --blue-100: #e6ecf0;
+  --blue-50: #f2f5f8;
   --yellow: #f6b63c;
-  --yellow-600: #e2a02a;
-  --yellow-100: #fbf1da;
+  --yellow-600: #eeab2c;
+  --yellow-100: #fdf0d8;
   --white: #ffffff;
-  --ink: #002d50;
-  --body: #34455a;
-  --muted: #566679;
-  --line: #dce3ec;
-  --line-strong: #c3cfdc;
+  --ink: #003c6a;
+  --body: #003c6a;
+  --muted: #265980;
+  --line: #d9e2e9;
+  --line-strong: #bfceda;
   --danger: #b3261e;
   --danger-bg: #fdecea;
   --ok: #1f6b45;
@@ -299,11 +299,11 @@ h2 {
 }
 .on-blue .section-head p,
 .on-blue .lead {
-  color: #c9d6e5;
+  color: #e0e8ed;
 }
 .section--dark {
   background: var(--blue-900);
-  color: #c9d6e5;
+  color: #e0e8ed;
 }
 .section--dark h2,
 .section--dark h3 {

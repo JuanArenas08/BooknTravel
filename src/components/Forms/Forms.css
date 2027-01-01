@@ -70,7 +70,7 @@ select.field__control {
   padding-right: 2.6rem;
 }
 .field__control::placeholder {
-  color: #74818f;
+  color: #477294;
 }
 .field__control:hover {
   border-color: var(--blue);

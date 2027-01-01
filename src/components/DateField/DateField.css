@@ -43,7 +43,7 @@
   --rdp-day_button-height: 38px;
   --rdp-day_button-width: 38px;
   --rdp-selected-border: 2px solid var(--blue);
-  --rdp-today-color: var(--yellow-600);
+  --rdp-today-color: var(--blue);
   font-family: var(--font);
   font-size: 0.92rem;
   margin: 0;

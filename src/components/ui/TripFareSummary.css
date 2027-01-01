@@ -27,7 +27,7 @@
 .fare-summary__price { border-top: 1px dashed var(--line-strong); padding: clamp(1.25rem, 3vw, 2rem); background: var(--blue-900); color: #fff; }
 .fare-summary__price p { font-size: .8rem; line-height: 1.4; }
 .fare-summary__price strong { display: inline-block; color: var(--yellow); font: 700 clamp(2.75rem, 4vw, 3.75rem) var(--display-font); letter-spacing: -.04em; margin-inline: .4rem; }
-.fare-summary__price p > span { display: block; color: #dae5f1; }
+.fare-summary__price p > span { display: block; color: #e0e8ed; }
 @media (max-width: 380px) {
   .fare-route { gap: .5rem; }
   .fare-route strong { font-size: 1.125rem; }
@@ -43,7 +43,7 @@
 .fare-flight-time > a { display: inline-block; padding-top: .5rem; font-size: .75rem; }
 .fare-summary__price { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
 .fare-summary__price .btn { width: 100%; }
-.fare-summary__price .fare-summary__conditions { font-size: .875rem; color: #dae5f1; line-height: 1.5; }
+.fare-summary__price .fare-summary__conditions { font-size: .875rem; color: #e0e8ed; line-height: 1.5; }
 
 .fare-summary__price .fare-summary__extras { font-size: .9375rem; line-height: 1.5; }
 .fare-summary__price .btn { min-height: 56px; }

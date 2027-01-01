@@ -287,7 +287,7 @@ function VisasTab({ uid }) {
               ariaLabel="Soy estudiante con matrícula vigente"
               width={60}
               height={32}
-              trackColor="#c3cfdc"
+              trackColor="#bfceda"
               trackOnColor="#003c6a"
               thumbColor="#ffffff"
               thumbOnColor="#f6b63c"
