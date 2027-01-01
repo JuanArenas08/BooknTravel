@@ -5,6 +5,7 @@ import SectionNav from '../components/SectionNav/SectionNav.jsx'
 import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import PackageForm from '../components/Forms/PackageForm.jsx'
+import ActivityDialog, { ActivityTrigger } from '../components/ActivityDialog/ActivityDialog.jsx'
 import { IncludeExclude, Pending } from '../components/ui/Blocks.jsx'
 import PayInSteps from '../components/ui/PayInSteps.jsx'
 import useTimedSlides from '../hooks/useTimedSlides.js'
@@ -15,6 +16,7 @@ import ResortScene from '../components/Art/ResortScene.jsx'
 import TripPostcard from '../components/TripPostcard/TripPostcard.jsx'
 import { postcards } from '../data/postcards.js'
 import { dateProblem } from '../lib/forms.js'
+import { getActividad } from '../data/actividades.js'
 import { getPaquete } from '../data/paquetes.js'
 import { smaller } from '../data/images.js'
 import CountryFlag from '../components/ui/CountryFlag.jsx'
@@ -63,12 +65,15 @@ export default function PaqueteDetail() {
   const p = getPaquete(slug)
   const journey = useLocation().state?.journey
   const [origin, setOrigin] = useState(journey?.city === 'Quito' ? 'UIO' : 'GYE')
+  const [activity, setActivity] = useState(null)
   const date = journey?.date && !dateProblem(journey.date) ? journey.date : ''
   usePageMeta({
     title: p ? `${p.name} desde $${p.price} | Book&Travel` : 'Página no encontrada | Book&Travel',
     description: p ? `${p.name}: ${p.duration}, salidas desde Guayaquil o Quito. Desde $${p.price} por persona.` : '',
   })
   if (!p) return <NotFound />
+
+  const openActivity = ({ img, scene, detail }, title) => setActivity({ title, img, scene, ...getActividad(detail) })
 
   return (
     <>
@@ -114,6 +119,7 @@ export default function PaqueteDetail() {
                   <span className="moment__cap">
                     <strong>{m.title}</strong>
                     <span>{m.text}</span>
+                    {getActividad(m.detail) && <ActivityTrigger name={m.title} onOpen={() => openActivity(m, m.title)} />}
                   </span>
                 </li>
               ))}
@@ -177,6 +183,7 @@ export default function PaqueteDetail() {
                     <div className="act__body">
                       <h3>{x.name}</h3>
                       <p>{x.text}</p>
+                      {getActividad(x.detail) && <ActivityTrigger name={x.name} onOpen={() => openActivity(x, x.name)} />}
                       <a
                         href="#cotizar"
                         className="act__cta"
@@ -233,6 +240,8 @@ export default function PaqueteDetail() {
           </div>
         </section>
       )}
+
+      <ActivityDialog activity={activity} onClose={() => setActivity(null)} />
     </>
   )
 }

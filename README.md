@@ -22,6 +22,7 @@ src/
     site.js        contacto, redes, horarios, CONFIG (formularios y marcadores)
     visas.js       tarifas y detalle de cada visa (published:false oculta Canadá)
     paquetes.js    paquetes, inclusiones, itinerario y opcionales
+    actividades.js detalle de cada actividad (pop-up); se enlaza con `detail` en paquetes.js
     content.js     seguros, FAQ de inicio, nosotros, permisos, testimonios, legales
     images.js      fotos (Unsplash por ahora)
   components/  ← piezas reutilizables, cada una con su .jsx y .css
