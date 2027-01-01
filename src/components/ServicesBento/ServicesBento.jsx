@@ -124,23 +124,26 @@ function InsuranceOffer() {
   )
 }
 
+const PICKUPS = {
+  Guayaquil: 'Sin salir de la ciudad',
+  Durán: 'Cruzas los ríos Babahoyo y Daule',
+  Samborondón: 'Cruzas el río Daule',
+}
+
 function AirportTransferOffer() {
   const [city, setCity] = useState('Guayaquil')
   return (
     <article className="offer offer--transfer" id="traslado">
-      <div className="offer-transfer-body">
-        <h3>Tu viaje empieza<br />en la puerta de casa.</h3>
-        <p>Traslado al aeropuerto de Guayaquil y de regreso, sin costo adicional con tu paquete.</p>
-        <ChoicePills className="offer-cities" label="Ciudad de recogida" value={city} onChange={setCity}
-          options={['Guayaquil', 'Durán', 'Samborondón'].map(name => ({ value: name, label: name }))} />
-        <div className="offer-transfer-selection" aria-live="polite">
-          <h4>Recogida en {city}</h4>
-          <TransferRoute city={city} />
-        </div>
-        <p className="offer__fine">Incluido en paquetes con salida y regreso por Guayaquil. El asesor confirma la dirección y los horarios.</p>
-        <Button href={whatsappLink(`¡Hola, Book&Travel! Me interesa un paquete con traslado de ida y vuelta desde mi domicilio en ${city} al aeropuerto de Guayaquil. Quiero consultar disponibilidad, recogida y horarios.`)}>Consultar traslado desde {city}</Button>
-        <Link to="/paquetes" className="offer-transfer-link">Ver paquetes con traslado</Link>
-      </div>
+      <h3>Tu viaje empieza<br /><Highlight>en la puerta de casa.</Highlight></h3>
+      <p>Traslado al aeropuerto de Guayaquil y de regreso, sin costo adicional con tu paquete.</p>
+      <p className="offer-question" id="pickup-city-question">¿Dónde te recogemos?</p>
+      <ChoicePills className="offer-cities" labelledBy="pickup-city-question" value={city} onChange={setCity}
+        options={Object.keys(PICKUPS).map(name => ({ value: name, label: name }))} />
+      <TransferRoute city={city} description={PICKUPS[city]} />
+      <PriceSummary title={`Desde ${city}`} detail={PICKUPS[city]} label="Con tu paquete" price="$0" />
+      <p className="offer__fine">Mapa referencial. Incluido en paquetes con salida y regreso por Guayaquil. El asesor confirma la dirección y los horarios.</p>
+      <Button href={whatsappLink(`¡Hola, Book&Travel! Me interesa un paquete con traslado de ida y vuelta desde mi domicilio en ${city} al aeropuerto de Guayaquil. Quiero consultar disponibilidad, recogida y horarios.`)}>Consultar traslado desde {city}</Button>
+      <Link to="/paquetes" className="offer-transfer-link">Ver paquetes con traslado</Link>
     </article>
   )
 }
