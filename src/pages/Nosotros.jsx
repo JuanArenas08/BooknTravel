@@ -7,7 +7,6 @@ import OfficeMap from '../components/OfficeMap/OfficeMap.jsx'
 import Button from '../components/Button/Button.jsx'
 import AgencyPurpose from '../components/AgencyPurpose/AgencyPurpose.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
-import { IMAGES } from '../data/images.js'
 import { NOSOTROS } from '../data/content.js'
 import { SITE } from '../data/site.js'
 import HistoryRoute from '../components/Art/HistoryRoute.jsx'
@@ -59,10 +58,10 @@ export default function Nosotros() {
             </div>
           </div>
           <figure className="ab-founder">
-            <SmartImage src={IMAGES.guayaquil.src} alt={IMAGES.guayaquil.alt} fetchPriority="high" />
+            <SmartImage src={import.meta.env.BASE_URL + 'photos/genesis-espinoza.webp'} alt="Lic. Génesis Espinoza, fundadora de Book&Travel" fetchPriority="high" />
             <figcaption>
-              <strong>Guayaquil, Ecuador</strong>
-              <span>Sede de Book&Travel desde 2024</span>
+              <strong>Lic. Génesis Espinoza</strong>
+              <span>Fundadora de Book&Travel</span>
             </figcaption>
           </figure>
         </div>
