@@ -11,7 +11,7 @@ import ClickSpark from './components/reactbits/ClickSpark/ClickSpark.jsx'
 import { COARSE_POINTER, LOW_POWER } from './lib/perf.js'
 import PageSkeleton from './components/ui/PageSkeleton.jsx'
 import useScrollRestore from './hooks/useScrollRestore.js'
-import Arrival from './components/Logo/Arrival.jsx'
+import { endIntro } from './lib/intro.js'
 import Home from './pages/Home.jsx'
 
 // Cada página se descarga por separado; mientras llega se muestra un Skeleton (MUI).
@@ -44,6 +44,7 @@ function Sparks({ children }) {
 // Rutas del documento maestro §3. /visas/canada responde 404 mientras esté sin publicar.
 export default function App() {
   useScrollRestore()
+  useEffect(() => { endIntro() }, [])
   const location = useLocation()
   useEffect(() => trackPage(window.location.pathname), [location.pathname])
   const reduce = useReducedMotion()
@@ -56,7 +57,6 @@ export default function App() {
       <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>
         Saltar al contenido
       </a>
-      <Arrival />
       <TopBar />
       <Header />
       <Sparks>
