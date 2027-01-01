@@ -1,5 +1,5 @@
 // Adaptado de React Bits (MIT + Commons Clause), https://reactbits.dev/components/accordion-gallery
-// Cambios: enlaces con React Router, leyenda con título, datos y precio, y vista móvil apilada.
+// Cambios: enlaces con React Router, leyenda con título, datos y nota, y vista móvil apilada.
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { Link } from 'react-router-dom';
@@ -234,7 +234,7 @@ const AccordionGallery = ({
                   {item.kicker && <span className="ag-panel__meta">{item.kicker}</span>}
                   <span className="ag-panel__title">{item.label}</span>
                   {item.caption && <span className="ag-panel__caption">{item.caption}</span>}
-                  {item.price && <span className="ag-panel__price">{item.price}</span>}
+                  {item.note && <span className="ag-panel__note">{item.note}</span>}
                 </span>
               </span>
             )}
