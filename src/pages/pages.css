@@ -382,15 +382,20 @@
   z-index: -1;
   background: linear-gradient(0deg, #04172ef5, #04172eaa 48%, transparent 98%);
 }
+.pkg-gallery__copy--compact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; width: 100%; }
 .pkg-gallery__copy h1 {
   color: white;
   font-size: clamp(2.125rem,4.6vw,4.5rem);
   line-height: 1.05;
   margin: .75rem 0 1rem;
 }
+.pkg-gallery__copy--compact h1 { margin-bottom: 0; }
 .pkg-gallery__copy p { max-width: 46ch; line-height: 1.5; }
 .pkg-gallery__copy p:first-child { display: flex; gap: .6rem; align-items: center; color: #fff; font-weight: 600; }
 .pkg-gallery__copy img { border-radius: 4px; }
+.pkg-gallery__duration { display: grid; gap: .5rem; justify-items: end; padding-bottom: .15rem; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.pkg-gallery__duration span { display: flex; align-items: center; gap: .35rem; }
+.pkg-gallery__duration svg { width: 24px; height: 24px; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
   .pkg-gallery__photo { transition: opacity .65s ease; }
   .pkg-gallery__photo.is-current img { animation: panorama-in 10s ease-out; }
