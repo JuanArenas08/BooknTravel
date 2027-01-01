@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, FileText, MapPin, Receipt, Users } from '../Icons/index.jsx'
+import { ChevronRight, FileText, Info, MapPin, Receipt, Users } from '../Icons/index.jsx'
 import Button from '../Button/Button.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { CONFIG, whatsappLink } from '../../data/site.js'
 import SmartImage from './SmartImage.jsx'
 import IncludedServices from './IncludedServices.jsx'
+import { serviceIcon } from './serviceIcons.js'
 import './Blocks.css'
 
 /** Encabezado azul de páginas internas, con migas de pan. */
@@ -83,13 +84,17 @@ export function IncludeExclude({ includes, excludes, excludesTitle = 'No incluye
           <p>Estos conceptos no forman parte de la tarifa.</p>
         </div>
         <ul className="inc-exc__list">
-          {excludes.map((x) => (
-            <li key={x}>
-              <span>{x}</span>
-            </li>
-          ))}
+          {excludes.map((x) => {
+            const Icon = serviceIcon(x)
+            return (
+              <li key={x}>
+                <Icon size={24} />
+                <span>{x}</span>
+              </li>
+            )
+          })}
         </ul>
-        {note && <p className="fine inc-exc__note">{note}</p>}
+        {note && <p className="inc-exc__note"><Info size={20} />{note}</p>}
         <a href="#cotizar" className="inc-exc__consult">Consulta la tarifa final <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
       </div>
     </div>
