@@ -8,7 +8,7 @@ import Button from '../components/Button/Button.jsx'
 import Faq from '../components/Faq/Faq.jsx'
 import VisaForm from '../components/Forms/VisaForm.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
-import Flag, { VISA_FLAG } from '../components/Art/Flags.jsx'
+import Flag from '../components/Art/Flags.jsx'
 import { getVisa } from '../data/visas.js'
 import { IMAGES } from '../data/images.js'
 import { SEGURO } from '../data/content.js'
@@ -19,8 +19,6 @@ import './pages.css'
 import '../components/ui/Blocks.css'
 import './visa-detail.css'
 import { VisaFee, VisaFacts, VisaServices, VisaProcess } from '../components/VisaPresentation/VisaPresentation.jsx'
-
-const PLACE = { americana: 'Estados Unidos', esta: 'Estados Unidos', schengen: 'Espacio Schengen', alemania: 'Alemania' }
 
 function SchengenQuote() {
   const [days, setDays] = useState(15)
@@ -66,8 +64,6 @@ export default function VisaDetail() {
   })
   if (!visa) return <NotFound />
 
-  const flag = VISA_FLAG[visa.slug]
-
   return (
     <>
       {/* Encabezado con foto del destino y bandera */}
@@ -92,8 +88,8 @@ export default function VisaDetail() {
               </ol>
             </nav>
             <div className="vd-hero__place">
-              {flag && <Flag code={flag} width={32} className="vd-hero__flag" />}
-              <span>{PLACE[visa.slug]}</span>
+              {visa.flag && <Flag code={visa.flag} width={32} className="vd-hero__flag" />}
+              <span>{visa.place}</span>
             </div>
             <h1>{visa.name}</h1>
             <p className="page-hero__lead">{visa.slug === 'esta' ? visa.intro : visa.short}</p>

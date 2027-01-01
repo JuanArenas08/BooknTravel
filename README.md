@@ -57,3 +57,7 @@ En `src/data/site.js` cambia `PROMO = null` por un objeto con `title`, `text`, `
 - `sitemap.xml` y `robots.txt` se generan al compilar. En GitHub Pages de proyecto, Google solo lee el robots.txt de la raíz del dominio: con dominio propio funciona completo.
 - Iconos: `src/components/Icons/index.jsx` (set propio). No hay librerías de iconos genéricos.
 - Rendimiento: `src/lib/perf.js` detecta equipos modestos o datos lentos y apaga WebGL, chispas y animaciones en bucle.
+
+## Ampliar el catálogo
+
+Consulta [Mantenimiento de paquetes y visas](docs/catalogos.md) para agregar servicios, verificar sus datos y comprobar su publicación. Actualiza esa guía y la documentación afectada cuando cambie el catálogo o su implementación.

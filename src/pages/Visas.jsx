@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Flag, { VISA_FLAG } from '../components/Art/Flags.jsx'
+import Flag from '../components/Art/Flags.jsx'
 import { PageHero } from '../components/ui/Blocks.jsx'
 import { IMAGES } from '../data/images.js'
 import Button from '../components/Button/Button.jsx'
@@ -16,14 +16,14 @@ export default function Visas() {
   const visas = publishedVisas()
   usePageMeta({
     title: 'Asesoría de visas | Book&Travel Guayaquil',
-    description: 'Asesoría para visa americana B1/B2, ESTA, Schengen y Alemania. Consulta personalizada desde $20 y 50% de descuento para estudiantes.',
+    description: 'Compara nuestras asesorías de visas y autorizaciones de viaje, sus requisitos y honorarios.',
   })
   return (
     <>
       <PageHero
         crumbs={[{ label: 'Visas y autorizaciones de viaje' }]}
         background={IMAGES.nuevaYork}
-        title="Visas para Estados Unidos y Europa."
+        title="Asesoría para tu visa."
         lead="Revisamos tu perfil, te explicamos los requisitos y preparamos contigo la solicitud de visa o autorización ESTA."
       >
         <Button href="#servicios">Comparar asesorías</Button>
@@ -57,7 +57,7 @@ export default function Visas() {
                   <tr key={v.slug}>
                     <th scope="row">
                       {v.slug === 'consulta' ? <a href="#consulta">{v.name}</a> : (
-                        <Link to={'/visas/' + v.slug}><Flag code={VISA_FLAG[v.slug]} width={30} />{v.name}</Link>
+                        <Link to={'/visas/' + v.slug}><Flag code={v.flag} width={30} />{v.name}</Link>
                       )}
                     </th>
                     <td>${v.general}</td>

@@ -17,13 +17,14 @@ import { getPaquete } from '../data/paquetes.js'
 import { smaller } from '../data/images.js'
 import CountryFlag from '../components/ui/CountryFlag.jsx'
 import SmartImage from '../components/ui/SmartImage.jsx'
+import { splitTripDuration } from '../lib/trip-duration.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import NotFound from './NotFound.jsx'
 import './pages.css'
 
 function PackageGallery({ trip }) {
   const { index, change, duration } = useTimedSlides(trip.gallery.length)
-  const tripLength = trip.duration.match(/(\d+)\s*días?\s*\/\s*(\d+)\s*noches?/i)
+  const tripLength = splitTripDuration(trip.duration)
   return (
     <div className="pkg-gallery on-blue">
       {trip.gallery.map((photo, i) => (
@@ -40,11 +41,11 @@ function PackageGallery({ trip }) {
           <div className="pkg-gallery__duration" aria-label={trip.duration}>
             <span aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
-              {tripLength[1]}
+              {tripLength.days}
             </span>
             <span aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z" /></svg>
-              {tripLength[2]}
+              {tripLength.nights}
             </span>
           </div>
         ) : <div className="pkg-gallery__duration">{trip.duration}</div>}
@@ -211,7 +212,7 @@ export default function PaqueteDetail() {
         </section>
       )}
 
-      <section className="section section--slim" aria-labelledby="traslado-mini">
+      {p.homeTransfer && <section className="section section--slim" aria-labelledby="traslado-mini">
         <div className="wrap home-ride">
           <SmartImage src={p.transferPhoto.src} alt={p.transferPhoto.alt} className="home-ride__img" loading="lazy" />
           <div className="home-ride__text">
@@ -223,7 +224,7 @@ export default function PaqueteDetail() {
             <p className="fine">Aplica si vives en Guayaquil, Durán o Samborondón y sales y regresas por Guayaquil.</p>
           </div>
         </div>
-      </section>
+      </section>}
 
 
       <PayInSteps withTransfer={false} photo={p.paymentPhoto} />
