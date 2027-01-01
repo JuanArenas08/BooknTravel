@@ -29,6 +29,15 @@
   position: relative;
   z-index: 1;
 }
+.tc__baby {
+  position: absolute;
+  left: 35%;
+  top: 32%;
+  display: flex;
+  z-index: 2;
+  transform-origin: center;
+}
+.tc__notice { color: var(--muted); font-size: .85rem; margin: 0 0 .5rem; }
 .tc__ground {
   position: absolute;
   left: 10%;

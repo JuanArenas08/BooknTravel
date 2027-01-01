@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number'
+import { useReducedMotion } from 'motion/react'
 import { estimateTotal, formatUSD } from '../lib/insurance.js'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, ArrowRight } from '../components/Icons/index.jsx'
@@ -22,6 +24,8 @@ const PLACE = { americana: 'Estados Unidos', esta: 'Estados Unidos', schengen: '
 
 function SchengenQuote() {
   const [days, setDays] = useState(15)
+  const reduce = useReducedMotion()
+  const total = estimateTotal(days, 1)
   return (
     <section className="section section--slim" id="seguro" aria-labelledby="seguro-title">
       <div className="wrap">
@@ -39,7 +43,8 @@ function SchengenQuote() {
               ))}
             </div>
             <p aria-live="polite" aria-atomic="true">
-              <strong>{formatUSD(estimateTotal(days, 1))}</strong>
+              <strong aria-hidden="true">${reduce ? total.toFixed(2) : <SlidingNumber number={total} decimalPlaces={2} />}</strong>
+              <span className="sr-only">{formatUSD(total)}</span>
               <span>Estimado por persona<br />para {days} días de viaje</span>
             </p>
             <Button to={'/seguros?dias=' + days} iconEnd={<ArrowRight />}>Cotizar mi seguro</Button>
