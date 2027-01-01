@@ -88,7 +88,7 @@
 .offer--insurance { --highlight: #a9dfcb; }
 .insurance-kicker { display: inline-flex; margin-bottom: .75rem; padding: .45rem .8rem; border-radius: 2rem; background: #e3f2ed; color: #006a56; font-size: .8rem; font-weight: 700; }
 .insurance-rate { --rate-size: clamp(2.9rem,6vw,4.25rem); display: grid; justify-items: start; gap: .3rem; color: var(--blue-900); font-size: .95rem; }
-.insurance-rate__price { font-family: var(--display-font); }
+.insurance-rate__price { font: 750 var(--rate-size)/1 var(--display-font); }
 /* Las visas ocupan el alto de la fila en lugar de dejar un vacío bajo la lista. */
 @media (min-width: 960px) {
   .offer--visa .offer-destinations { flex: 1; grid-auto-rows: 1fr; }
@@ -103,14 +103,14 @@
 .student-rate__bar del { font: 700 1.35rem/1 var(--display-font); }
 .student-rate__row { display: flex; align-items: center; gap: .75rem; font-size: .95rem; font-weight: 700; }
 .student-rate__bar--student { flex: none; justify-content: flex-end; min-height: 72px; background: var(--blue-900); color: var(--yellow); }
-.student-rate__price { font-family: var(--display-font); }
+.student-rate__price { font: 750 var(--price-size)/1 var(--display-font); }
 
 /* Total del seguro con los días del viaje marcados en el calendario. */
 .insurance-estimate { --price-size: clamp(2rem,1.4rem + 2.4vw,2.75rem); width: 100%; margin-top: 1.5rem; color: var(--blue-900); }
 .insurance-estimate__total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
 .insurance-estimate__total strong { display: block; font: 700 1.25rem/1.2 var(--display-font); }
 .insurance-estimate__total p span { color: var(--muted); font-size: .875rem; }
-.insurance-estimate__price { font-family: var(--display-font); }
+.insurance-estimate__price { font: 750 var(--price-size)/1 var(--display-font); }
 .insurance-estimate__days { display: grid; grid-template-columns: repeat(10,1fr); gap: .375rem; margin-top: .75rem; }
 .insurance-estimate__days span { height: 20px; border-radius: 6px; background: var(--blue-100); transition: background-color .2s linear calc(var(--day) * 12ms); }
 .insurance-estimate__days .is-trip { background: #a9dfcb; }

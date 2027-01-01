@@ -338,15 +338,6 @@
   padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
   background: linear-gradient(var(--blue-50), #fff);
 }
-.pkg-hero .crumbs--dark li {
-  color: #003c6a;
-}
-.pkg-hero .crumbs--dark a {
-  color: var(--blue);
-}
-.pkg-hero .crumbs--dark [aria-current] {
-  color: var(--blue);
-}
 .pkg-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -490,7 +481,7 @@
 .schengen-offer__cover { --minimum-size: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.5rem); }
 .schengen-offer__cover h3 { font-size: 1.25rem; line-height: 1.4; color: #fff; }
 .schengen-offer__minimum { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin: 1rem 0 0; }
-.schengen-offer__minimum .counter { font-family: var(--display-font); letter-spacing: -.035em; }
+.schengen-offer__figure { font: 600 var(--minimum-size)/1 var(--display-font); letter-spacing: -.035em; }
 .schengen-offer__cover ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem 2rem; }
 .schengen-offer__cover li { display: flex; gap: .875rem; align-items: center; line-height: 1.45; text-wrap: balance; }
 .schengen-offer__cover li svg { flex: none; }
