@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
-import Chip from '@mui/material/Chip'
 import CountryFlag from './CountryFlag.jsx'
 import Button from '../Button/Button.jsx'
 import { FLIGHT_TIMES } from '../../data/flightTimes.js'
@@ -48,7 +47,6 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
               <option value="GYE">Guayaquil</option><option value="UIO">Quito</option>
             </select>
           </label>
-          {trip.code !== 'PTY' && <Chip label={trip.duration} size="small" />}
         </div>
         <div className="fare-route" aria-label={`Desde ${origin === 'GYE' ? 'Guayaquil' : 'Quito'} hasta ${trip.airport}`}>
           <Airport code={origin} name={origin === 'GYE' ? 'Guayaquil' : 'Quito'} flag="ec" />
@@ -56,7 +54,7 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
           <Airport code={trip.code} name={trip.airport} flag={trip.flag} />
         </div>
         <div className="fare-flight-time" aria-live="polite">
-          <p>{time?.connection ? 'Duración con escala' : 'Vuelo directo de referencia'}<strong>{time?.label || 'Por confirmar'}</strong></p>
+          <p>{!time ? 'Duración del vuelo' : time.connection ? 'Duración con escala' : 'Vuelo directo de referencia'}<strong>{time?.label || 'Por confirmar'}</strong></p>
           <p>{time?.connection ? 'El asesor confirma el tiempo total y las conexiones.' : 'Tiempo aproximado. La ruta y las escalas se confirman al cotizar.'}</p>
           {time && <a href={time.source} target="_blank" rel="noreferrer">Referencia de duración</a>}
         </div>
@@ -64,11 +62,7 @@ export default function TripFareSummary({ trip, origin = 'GYE', onOriginChange }
       <div className="fare-summary__price">
         <p>Desde <strong>${trip.price}</strong><span>USD por persona</span></p>
         <p className="fare-summary__conditions">Tarifa final según fechas, ocupación y disponibilidad.</p>
-        <p className="fare-summary__extras">{trip.excludesNote ?? (
-          trip.code === 'PTY'
-            ? 'Las entradas al Canal y a la Zona Libre, los almuerzos y las cenas se pagan aparte.'
-            : 'Las excursiones opcionales y el seguro se pagan aparte.'
-        )}</p>
+        <p className="fare-summary__extras">{trip.excludesNote ?? 'Consulta con tu asesor qué gastos se pagan por separado.'}</p>
         <Button href="#cotizar" variant="primary">Cotizar este viaje</Button>
       </div>
     </Paper>

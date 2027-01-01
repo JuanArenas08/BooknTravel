@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChatsCircle, GraduationCap } from '../Icons/index.jsx'
-import Flag, { VISA_FLAG } from '../Art/Flags.jsx'
+import Flag from '../Art/Flags.jsx'
 import useInView from '../../hooks/useInView.js'
 import './FeeChart.css'
 
@@ -68,8 +68,8 @@ export default function FeeChart({ rows }) {
             return (
               <li key={r.slug} className="fc__row" style={{ '--d': `${d}ms` }}>
                 <div className="fc__name">
-                  {VISA_FLAG[r.slug] ? (
-                    <Flag code={VISA_FLAG[r.slug]} width={30} className="fc__flag" />
+                  {r.flag ? (
+                    <Flag code={r.flag} width={30} className="fc__flag" />
                   ) : (
                     <span className="fc__icon">
                       <ChatsCircle size={18} />
