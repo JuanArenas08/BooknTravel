@@ -1,6 +1,6 @@
 // Detección de equipos modestos o conexiones lentas.
-// Con LOW_POWER la web apaga los efectos costosos (WebGL, chispas al clic,
-// animaciones en bucle, desenfoques) y muestra versiones estáticas.
+// Con LOW_POWER la web apaga los efectos costosos (chispas al clic,
+// desenfoque de fondo y de los números al girar). Las ilustraciones animadas siguen: solo corren mientras se ven.
 const nav = typeof navigator !== 'undefined' ? navigator : {}
 const conn = nav.connection || {}
 const mq = (q) => typeof window !== 'undefined' && window.matchMedia?.(q).matches

@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { useReducedMotion } from 'motion/react'
 import Paper from '@mui/material/Paper'
 import CountryFlag from './CountryFlag.jsx'
 import Button from '../Button/Button.jsx'
 import { FLIGHT_TIMES } from '../../data/flightTimes.js'
+import AnimatedScene from '../Art/AnimatedScene.jsx'
 import './TripFareSummary.css'
 
 function Airport({ code, name, flag }) {
@@ -17,21 +17,16 @@ function Airport({ code, name, flag }) {
 }
 
 function FlightArc() {
-  const reduce = useReducedMotion()
-  const route = 'M16 54 Q100 -22 184 54'
   return (
-    <svg className="fare-arc" aria-hidden="true" viewBox="0 0 200 68" fill="none">
-      <path d={route} stroke="#8297ab" strokeWidth="1.75" strokeDasharray="4 5" />
+    <AnimatedScene className="fare-arc" viewBox="0 0 200 68" fill="none">
+      <path d="M16 54 Q100 -22 184 54" stroke="#8297ab" strokeWidth="1.75" strokeDasharray="4 5" />
       <circle cx="16" cy="54" r="4" fill="#183d62" />
       <circle cx="184" cy="54" r="4" fill="#183d62" />
-      <g transform={reduce ? 'translate(100 16)' : undefined}>
-        {!reduce && <animateMotion path={route} dur="3.2s" rotate="auto" repeatCount="indefinite"
-          calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".32 .09 .68 .91" />}
-        {!reduce && <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.12;.84;.96;1" dur="3.2s" repeatCount="indefinite" />}
+      <g className="fare-arc__plane">
         <path fill="#102f51" stroke="var(--blue-50)" strokeWidth="2" strokeLinejoin="round"
           d="M20 0Q19 -3 12 -3H5L-5 -16H-10L-5 -3L-13 -2L-16 -7H-20L-18 0L-20 7H-16L-13 2L-5 3L-10 16H-5L5 3H12Q19 3 20 0Z" />
       </g>
-    </svg>
+    </AnimatedScene>
   )
 }
 

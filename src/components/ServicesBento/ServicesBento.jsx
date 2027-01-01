@@ -150,7 +150,7 @@ export default function ServicesBento() {
           initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: .45, delay: index * .06 }}>
           {kind === 'student' ? (
-            <GlareHover mode="loop" interval={5} glareColor="#ffffff" glareOpacity={.35}
+            <GlareHover mode="loop" interval={5} glareColor="#ffffff" blendMode="normal" glareOpacity={.35}
               borderRadius="24px" background="transparent">{card}</GlareHover>
           ) : (
             <SpotlightCard theme={kind === 'visa' ? 'dark' : 'light'} intensity={.15}

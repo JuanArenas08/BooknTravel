@@ -91,12 +91,14 @@ function Takeoff() {
       <path d="M0 102h120v18H0z" fill={NAVY} />
       <path d="M12 111h16M42 111h16M72 111h16M102 111h16" stroke={PAPER} strokeWidth="3" />
       <g className="itinerary-scene__plane">
-        <g transform="rotate(-16 62 72)">
-          <path d="M26 72l-9-17h9l12 13z" fill={AMBER} />
-          <path d="M24 70c0-5 6-6 12-6h46c10 0 17 5 18 10 0 4-6 6-14 6H40c-10 0-16-4-16-10z" fill={PAPER} />
-          <path d="M84 65c8 1 13 4 15 8H86z" fill={NAVY} />
-          <path d="M44 70h32" stroke={NAVY} strokeWidth="3.5" strokeDasharray="4 4" />
-          <path d="M66 75H52L38 94h9z" fill={AMBER} />
+        <g className="itinerary-scene__hover">
+          <g transform="rotate(-16 62 72)">
+            <path d="M26 72l-9-17h9l12 13z" fill={AMBER} />
+            <path d="M24 70c0-5 6-6 12-6h46c10 0 17 5 18 10 0 4-6 6-14 6H40c-10 0-16-4-16-10z" fill={PAPER} />
+            <path d="M84 65c8 1 13 4 15 8H86z" fill={NAVY} />
+            <path d="M44 70h32" stroke={NAVY} strokeWidth="3.5" strokeDasharray="4 4" />
+            <path d="M66 75H52L38 94h9z" fill={AMBER} />
+          </g>
         </g>
       </g>
     </>

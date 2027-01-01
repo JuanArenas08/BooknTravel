@@ -3,11 +3,15 @@
   transform-origin: 181px 180px;
   animation: student-raise 0.9s var(--ease) 0.25s backwards;
 }
-.student-passport__document {
+.student-passport__document,
+.student-passport__cover {
   transform-origin: 196px 100px;
-  animation:
-    student-present 0.7s var(--ease) 0.4s backwards,
-    student-show 6s ease-in-out 1.4s infinite;
+}
+.student-passport__document {
+  animation: student-present 0.7s var(--ease) 0.4s backwards;
+}
+.student-passport__cover {
+  animation: student-show 6s ease-in-out 1.4s infinite;
 }
 .student-passport__eyes {
   transform-origin: 104px 82px;
@@ -20,7 +24,7 @@
 }
 @keyframes student-present {
   from {
-    scale: 0.35;
+    transform: scale(0.35);
   }
 }
 @keyframes student-show {

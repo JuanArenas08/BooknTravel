@@ -1,5 +1,6 @@
 // Ilustraciones propias de los valores de Book&Travel (Nosotros).
-// Cada una tiene una animación suave que se pausa con prefers-reduced-motion.
+// Cada una tiene una animación suave que solo corre mientras se ve y se apaga con prefers-reduced-motion.
+import AnimatedScene from './AnimatedScene.jsx'
 import './ValueArt.css'
 
 const N = '#003c6a'
@@ -99,8 +100,8 @@ export default function ValueArt({ name }) {
   const Body = ART[name]
   if (!Body) return null
   return (
-    <svg viewBox="0 0 160 120" className="va" aria-hidden="true">
+    <AnimatedScene viewBox="0 0 160 120" className="va">
       <Body />
-    </svg>
+    </AnimatedScene>
   )
 }

@@ -35,10 +35,12 @@ function Suitcase() {
 function Umbrella() {
   return (
     <g className="insured-luggage__umbrella">
-      <path d="M158 74v92c0 15 20 15 20 1" fill="none" stroke={DEEP} strokeWidth="5" strokeLinecap="round" transform="translate(-4 0)" />
-      <path d="M20 78a84 62 0 01168 0c-8-10-20-10-28 0-8-10-20-10-28 0-8-10-48-10-56 0-8-10-20-10-28 0-8-10-20-10-28 0z" fill={YELLOW} />
-      <path d="M104 16c-18 12-28 34-28 62 8-10 48-10 56 0 0-28-10-50-28-62z" fill={AMBER} />
-      <path d="M104 16V8" stroke={DEEP} strokeWidth="5" strokeLinecap="round" />
+      <g className="insured-luggage__canopy">
+        <path d="M158 74v92c0 15 20 15 20 1" fill="none" stroke={DEEP} strokeWidth="5" strokeLinecap="round" transform="translate(-4 0)" />
+        <path d="M20 78a84 62 0 01168 0c-8-10-20-10-28 0-8-10-20-10-28 0-8-10-48-10-56 0-8-10-20-10-28 0-8-10-20-10-28 0z" fill={YELLOW} />
+        <path d="M104 16c-18 12-28 34-28 62 8-10 48-10 56 0 0-28-10-50-28-62z" fill={AMBER} />
+        <path d="M104 16V8" stroke={DEEP} strokeWidth="5" strokeLinecap="round" />
+      </g>
     </g>
   )
 }

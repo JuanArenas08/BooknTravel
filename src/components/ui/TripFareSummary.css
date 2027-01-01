@@ -48,3 +48,37 @@
 .fare-summary__price .fare-summary__extras { font-size: .9375rem; line-height: 1.5; }
 .fare-summary__price .btn { min-height: 56px; }
 .fare-summary__price .btn:focus-visible { outline-color: var(--yellow); }
+
+/* El avión sigue el arco. Son puntos de su curva (Q100 -22) ya con la aceleración
+   aplicada: animar transform evita recalcular la página en cada cuadro. */
+.fare-arc__plane { animation: fare-flight 3.2s linear infinite, fare-fade 3.2s linear infinite; }
+@keyframes fare-flight {
+  0% { transform: translate(16.00px, 54.00px) rotate(-42.14deg); }
+  5% { transform: translate(19.30px, 51.07px) rotate(-41.00deg); }
+  10% { transform: translate(24.30px, 46.86px) rotate(-39.19deg); }
+  15% { transform: translate(30.76px, 41.82px) rotate(-36.72deg); }
+  20% { transform: translate(38.46px, 36.40px) rotate(-33.54deg); }
+  25% { transform: translate(47.19px, 31.02px) rotate(-29.63deg); }
+  30% { transform: translate(56.76px, 26.07px) rotate(-24.97deg); }
+  35% { transform: translate(67.00px, 21.86px) rotate(-19.57deg); }
+  40% { transform: translate(77.73px, 18.67px) rotate(-13.49deg); }
+  45% { transform: translate(88.79px, 16.68px) rotate(-6.89deg); }
+  50% { transform: translate(100.00px, 16.00px) rotate(0.00deg); }
+  55% { transform: translate(111.21px, 16.68px) rotate(6.89deg); }
+  60% { transform: translate(122.27px, 18.67px) rotate(13.49deg); }
+  65% { transform: translate(133.00px, 21.86px) rotate(19.57deg); }
+  70% { transform: translate(143.24px, 26.07px) rotate(24.97deg); }
+  75% { transform: translate(152.81px, 31.02px) rotate(29.63deg); }
+  80% { transform: translate(161.54px, 36.40px) rotate(33.54deg); }
+  85% { transform: translate(169.24px, 41.82px) rotate(36.72deg); }
+  90% { transform: translate(175.70px, 46.86px) rotate(39.19deg); }
+  95% { transform: translate(180.70px, 51.07px) rotate(41.00deg); }
+  100% { transform: translate(184.00px, 54.00px) rotate(42.14deg); }
+}
+@keyframes fare-fade {
+  0%, 96%, 100% { opacity: 0; }
+  12%, 84% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fare-arc__plane { animation: none; transform: translate(100px, 16px); }
+}

@@ -1,8 +1,13 @@
-.insured-luggage__umbrella {
+/* Una animación de transform por elemento: así el navegador no recalcula la página en cada cuadro. */
+.insured-luggage__umbrella,
+.insured-luggage__canopy {
   transform-origin: 154px 160px;
-  animation:
-    luggage-cover 0.9s var(--ease) 0.25s backwards,
-    luggage-sway 6s ease-in-out 1.4s infinite;
+}
+.insured-luggage__umbrella {
+  animation: luggage-cover 0.9s var(--ease) 0.25s backwards;
+}
+.insured-luggage__canopy {
+  animation: luggage-sway 6s ease-in-out 1.4s infinite;
 }
 .insured-luggage__drop {
   animation: luggage-rain 2.6s ease-in calc(var(--drop) * 0.55s) infinite;

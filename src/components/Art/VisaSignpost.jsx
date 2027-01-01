@@ -17,10 +17,12 @@ const BOARDS = [
 
 function Board({ text, fill, ink, y, side, order }) {
   return (
-    <g className="visa-signpost__board" style={{ '--board': order, '--tilt': `${side * 26}deg`, transformOrigin: `120px ${y + 15}px` }}>
-      <path d="M70 0h86l18 15-18 15H70a5 5 0 01-5-5V5a5 5 0 015-5z" fill={fill}
-        transform={side > 0 ? `translate(0 ${y})` : `translate(240 ${y}) scale(-1 1)`} />
-      <text x={120 - side * 4} y={y + 20} textAnchor="middle" fontSize="14" fontWeight="750" fill={ink}>{text}</text>
+    <g className="visa-signpost__board" style={{ '--board': order, '--tilt': `${side * 26}deg`, '--pivot': `120px ${y + 15}px` }}>
+      <g className="visa-signpost__plank">
+        <path d="M70 0h86l18 15-18 15H70a5 5 0 01-5-5V5a5 5 0 015-5z" fill={fill}
+          transform={side > 0 ? `translate(0 ${y})` : `translate(240 ${y}) scale(-1 1)`} />
+        <text x={120 - side * 4} y={y + 20} textAnchor="middle" fontSize="14" fontWeight="750" fill={ink}>{text}</text>
+      </g>
     </g>
   )
 }

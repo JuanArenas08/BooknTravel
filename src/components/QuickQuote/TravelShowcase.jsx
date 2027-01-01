@@ -26,7 +26,7 @@ const trips = [...PAQUETES].sort((a, b) => Number(b.code === 'PUJ') - Number(a.c
 export default function TravelShowcase() {
   const [journey, setJourney] = useState({ city: 'Guayaquil', date: '', people: '2' })
   const [linkFocused, setLinkFocused] = useState(false)
-  const { index, setIndex, change, rotating, reduce, duration } = useTimedSlides(trips.length, linkFocused)
+  const { ref, index, setIndex, change, rotating, reduce, duration } = useTimedSlides(trips.length, linkFocused)
   const [quoteTrip, setQuoteTrip] = useState(null)
   const trip = trips[index]
 
@@ -42,7 +42,7 @@ export default function TravelShowcase() {
 
   return (
     <section className="showcase" aria-label="Destinos y cotización">
-      <div className="showcase__scene on-blue">
+      <div className="showcase__scene on-blue" ref={ref}>
         <AnimatePresence initial={false}>
           <motion.div className="showcase__photo" key={trip.slug}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}

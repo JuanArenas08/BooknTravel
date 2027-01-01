@@ -1,30 +1,36 @@
-import { useEffect, useId, useState } from 'react'
+import { useReducedMotion } from 'motion/react'
+import AnimatedScene from './AnimatedScene.jsx'
 import './TransferRoute.css'
 
 const LOOP = 'M150 70 H530 A50 50 0 0 1 530 170 H150 A50 50 0 0 1 150 70 Z'
-const DUR = '9s'
 
-function useReducedMotion() {
-  const [reduce, setReduce] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const on = () => setReduce(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return reduce
+// 17 trazos por recta y 7 por curva: al avanzar uno completo, el dibujo se repite sin salto.
+const DASH = 380 / 17
+
+/** Mitad de la línea central (recta y curva). La otra mitad es la misma, girada 180°. */
+function LaneHalf() {
+  return (
+    <g fill="none" stroke="#fff" strokeWidth="2.5">
+      <svg x="150" y="60" width="380" height="20" viewBox="150 60 380 20">
+        <path className="tr__dash" d={`M${150 - DASH} 70H530`} strokeDasharray={`${DASH * 10 / 22} ${DASH * 12 / 22}`} />
+      </svg>
+      <svg x="530" y="60" width="60" height="120" viewBox="530 60 60 120">
+        <circle className="tr__bend" cx="530" cy="120" r="50" pathLength="308" strokeDasharray="10 12" transform="rotate(-90 530 120)" />
+      </svg>
+    </g>
+  )
 }
 
 /** Recorrido del traslado: casa → aeropuerto (ida) y aeropuerto → casa (regreso). */
 export default function TransferRoute({ city = 'Guayaquil' }) {
-  const id = useId()
   const reduce = useReducedMotion()
   return (
     <div className="tr" role="img" aria-label={`Recorrido del traslado desde ${city}: de tu casa al aeropuerto de Guayaquil y regreso a tu casa`}>
-      <svg viewBox="0 0 680 240" className="tr__svg" aria-hidden="true">
+      <AnimatedScene viewBox="0 0 680 240">
         {/* carretera */}
         <path d={LOOP} fill="none" stroke="#dfe6ef" strokeWidth="30" strokeLinejoin="round" />
-        <path d={LOOP} fill="none" stroke="#fff" strokeWidth="2.5" strokeDasharray="10 12" className={reduce ? '' : 'tr__dash'} />
+        <LaneHalf />
+        <g transform="rotate(180 340 120)"><LaneHalf /></g>
         {/* césped central con árboles */}
         <rect x="150" y="92" width="380" height="56" rx="28" fill="#eef4e8" />
         {[200, 270, 410, 480].map((x, i) => (
@@ -71,22 +77,14 @@ export default function TransferRoute({ city = 'Guayaquil' }) {
         </g>
 
         {/* auto (vista desde arriba) */}
-        <g>
-          {!reduce && (
-            <animateMotion dur={DUR} repeatCount="indefinite" rotate="auto">
-              <mpath href={'#' + id} />
-            </animateMotion>
-          )}
-          <g transform={reduce ? 'translate(220 70)' : undefined}>
-            <rect x="-16" y="-9" width="32" height="18" rx="6" fill="#f6b63c" stroke="#a67a1e" strokeWidth="1.5" />
-            <rect x="-4" y="-7" width="9" height="14" rx="2" fill="#003c6a" opacity=".85" />
-            <rect x="-13" y="-6" width="5" height="12" rx="2" fill="#003c6a" opacity=".55" />
-            <circle cx="15" cy="-5" r="1.6" fill="#fff" />
-            <circle cx="15" cy="5" r="1.6" fill="#fff" />
-          </g>
+        <g className="tr__car">
+          <rect x="-16" y="-9" width="32" height="18" rx="6" fill="#f6b63c" stroke="#a67a1e" strokeWidth="1.5" />
+          <rect x="-4" y="-7" width="9" height="14" rx="2" fill="#003c6a" opacity=".85" />
+          <rect x="-13" y="-6" width="5" height="12" rx="2" fill="#003c6a" opacity=".55" />
+          <circle cx="15" cy="-5" r="1.6" fill="#fff" />
+          <circle cx="15" cy="5" r="1.6" fill="#fff" />
         </g>
-        <path id={id} d={LOOP} fill="none" />
-      </svg>
+      </AnimatedScene>
 
       <span className="tr__label tr__label--tl">Tu casa</span>
       <span className="tr__label tr__label--tr">Salida GYE</span>
