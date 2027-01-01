@@ -17,27 +17,15 @@
 .offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: auto; padding-top: .5rem; }
 .offer__actions > a:last-child { margin-top: 1.5rem; font-size: .85rem; color: #e1e9f2; }
 .offer--student { background: var(--yellow-100); border-color: #e7d5af; }
-.offer-student-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin-bottom: 1.5rem; }
-.offer-student-head .student-passport { flex: 0 1 230px; min-width: 0; }
-.offer-saving { font: 650 clamp(5rem,9vw,7rem)/1 var(--display-font); letter-spacing: -.065em; color: var(--blue-900); }
-.offer-saving > span { font-size: .55em; vertical-align: top; line-height: 1.7; }
 .offer--student > p:not([class]) { color: var(--body); }
-.offer-student-example { margin: 1.5rem 0 0; padding-block: 1.25rem; border-block: 1px solid #d9c69e; width: 100%; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.offer-student-example dt { font-size: .9rem; }
-.offer-student-example dd { margin: 0; display: flex; gap: .75rem; align-items: baseline; }
-.offer-student-example del { color: var(--muted); font-size: .9rem; }
-.offer-student-example strong { font: 600 1.75rem var(--display-font); color: var(--blue-900); }
 .offer--student .btn { margin-top: auto; margin-bottom: 0; align-self: stretch; }
 .offer--student .offer__fine { margin-bottom: 1.5rem; }
 .offer-daily-price { margin-block: 1.5rem 1rem; }
 .offer-daily-price > strong { display: block; font: 650 clamp(2.8rem,5vw,4rem)/1 var(--display-font); letter-spacing: -.055em; color: var(--blue-900); }
 .offer-daily-price > span { display: block; margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .offer-duration, .offer-cities { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-.offer-duration button, .offer-cities button { min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line-strong); background: #fff; border-radius: 2rem; color: var(--blue); font: 500 .85rem var(--font); cursor: pointer; }
-.offer-duration button[aria-pressed="true"], .offer-cities button[aria-pressed="true"] { background: var(--blue-900); color: white; border-color: var(--blue-900); }
-.offer-estimate { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; width: 100%; }
-.offer-estimate span { font-size: .8rem; color: var(--muted); }
-.offer-estimate strong { font: 600 1.6rem var(--display-font); color: var(--blue-900); }
+:is(.offer-duration, .offer-cities, .offer-visas) button { min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line-strong); background: #fff; border-radius: 2rem; color: var(--blue); font: 500 .85rem var(--font); cursor: pointer; }
+:is(.offer-duration, .offer-cities, .offer-visas) button[aria-pressed="true"] { background: var(--blue-900); color: white; border-color: var(--blue-900); }
 .offer--insurance .btn { margin-top: auto; }
 .offer--insurance .offer__fine { margin-bottom: 1.5rem; }
 .offer--transfer { padding: 0; overflow: hidden; }
@@ -64,8 +52,6 @@
 .offer-transfer-selection .tr { margin-block: 2rem 1.5rem; }
 .sb .btn { min-height: 56px; font-size: 1rem; padding: 1rem 1.5rem; }
 .sb .offer-destinations strong { font-size: clamp(1.75rem,3vw,2.25rem); }
-.sb .offer-student-example strong { font-size: 2.25rem; }
-.sb .offer-estimate strong { font-size: 2.1rem; }
 
 /* Cada asesoría conserva su bandera como fondo, con texto y precio legibles. */
 .offer-destinations { gap: .5rem; }
@@ -81,20 +67,29 @@
 .offer-consultation:hover { background: #ffffff12; }
 
 .offer-destination__flag { opacity: .32; }
-.offer--insurance .insurance-kicker { display: inline-flex; margin: 0 0 .8rem; padding: .45rem .8rem; border-radius: 2rem; background: #e3f2ed; color: #006a56; font-size: .8rem; font-weight: 700; }
 .offer--insurance .insurance-description { margin: .9rem 0 0; color: var(--muted); line-height: 1.5; }
-.insurance-rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; margin-top: 1.35rem; color: var(--blue-900); }
-.insurance-rate strong { font: 700 clamp(2.75rem,4vw,3.75rem)/1 var(--display-font); letter-spacing: -.05em; }
-.insurance-rate span { font-size: .9rem; }
-.insurance-question { margin: 1.4rem 0 0; color: var(--blue-900); font-weight: 700; }
 .offer--insurance .offer-duration { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; margin-top: .65rem; }
 .offer--insurance .offer-duration button { padding-inline: .4rem; font-weight: 600; }
-.offer--insurance .offer-estimate { margin-top: 1.15rem; padding: 1rem; align-items: center; border: 0; border-radius: 14px; color: #fff; background: var(--blue-900); }
-.offer--insurance .offer-estimate span { color: #e2ebf4; font-size: .9rem; line-height: 1.45; }
-.sb .offer--insurance .offer-estimate strong { color: var(--yellow); font-size: clamp(1.7rem,3vw,2.2rem); }
 .offer--insurance .offer__fine { margin: .8rem 0 0; }
 .offer--insurance .btn { align-self: stretch; margin-top: 1.25rem; justify-content: center; }
 .insurance-visas-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; align-self: stretch; min-height: 48px; margin-top: .5rem; padding: .65rem; border: 1px solid #9aadc0; border-radius: 2rem; color: var(--blue-900); font-weight: 600; text-align: center; text-decoration: none; }
 .insurance-visas-link:hover { background: var(--blue-50); }
-.offer--insurance .offer-estimate strong { display: inline-flex; align-items: baseline; white-space: nowrap; }
-.offer--insurance .offer-estimate strong span { font-size: inherit; color: inherit; line-height: inherit; }
+
+/* Cabecera compartida: cifra principal a la izquierda, ilustración a la derecha. */
+.offer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin-bottom: 1.5rem; }
+.offer-head > .animated-scene { flex: 0 1 230px; min-width: 0; }
+.offer-saving { font: 750 clamp(5.25rem,10vw,7.5rem)/1 var(--display-font); color: var(--blue-900); }
+.offer-saving__figure { display: inline-flex; align-items: flex-start; }
+.offer-seal { width: .52em; height: .52em; animation: seal-stamp .6s var(--ease) .5s backwards; }
+@keyframes seal-stamp { from { opacity: 0; transform: scale(1.7) rotate(-30deg); } }
+.offer .offer-question { margin-top: 1.4rem; color: var(--blue-900); font-weight: 700; }
+.offer--student .offer-visas { display: grid; grid-template-columns: repeat(2,1fr); gap: .5rem; width: 100%; margin-top: .65rem; }
+.offer--insurance { --highlight: #a9dfcb; }
+.insurance-kicker { display: inline-flex; margin-bottom: .75rem; padding: .45rem .8rem; border-radius: 2rem; background: #e3f2ed; color: #006a56; font-size: .8rem; font-weight: 700; }
+.insurance-rate { --rate-size: clamp(2.9rem,6vw,4.25rem); display: grid; justify-items: start; gap: .3rem; color: var(--blue-900); font-size: .95rem; }
+.insurance-rate__price { font-family: var(--display-font); }
+/* Las visas ocupan el alto de la fila en lugar de dejar un vacío bajo la lista. */
+@media (min-width: 960px) {
+  .offer--visa .offer-destinations { flex: 1; grid-auto-rows: 1fr; }
+  .offer--visa .offer-destinations a { height: 100%; }
+}

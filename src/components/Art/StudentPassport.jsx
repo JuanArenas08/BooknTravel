@@ -1,5 +1,5 @@
-import { useId, useRef } from 'react'
-import { useInView } from 'motion/react'
+import { useId } from 'react'
+import AnimatedScene from './AnimatedScene.jsx'
 import './StudentPassport.css'
 
 const NAVY = '#233f60'
@@ -84,14 +84,11 @@ function RaisedArm() {
   )
 }
 
-/** Estudiante que levanta su pasaporte. Decorativo: se detiene fuera de pantalla. */
+/** Estudiante que levanta su pasaporte. */
 export default function StudentPassport() {
-  const ref = useRef(null)
-  const visible = useInView(ref, { amount: 0.5 })
   const clipId = useId()
   return (
-    <svg ref={ref} viewBox="18 20 208 194" aria-hidden="true"
-      className={`student-passport${visible ? ' is-playing' : ''}`}>
+    <AnimatedScene viewBox="18 20 208 194" className="student-passport">
       <clipPath id={clipId}>
         <path d="M0 0h240v118h-32a94 94 0 01-188 0H0z" />
       </clipPath>
@@ -102,6 +99,6 @@ export default function StudentPassport() {
         <Books />
       </g>
       <RaisedArm />
-    </svg>
+    </AnimatedScene>
   )
 }
