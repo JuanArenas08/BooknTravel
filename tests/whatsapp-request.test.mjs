@@ -28,3 +28,10 @@ test('abre el número de la agencia con el mensaje codificado', () => {
   assert.equal(opened[1], '_blank')
   assert.equal(opened[2], 'noopener,noreferrer')
 })
+
+test('incluye infantes y omite edades de niños que ya no viajan', () => {
+  const message = requestMessage('Viaje', { adults: 1, kids: 0, infants: 2, kidsAges: '6 y 8' })
+  assert.match(message, /Adultos: 1/)
+  assert.match(message, /Infantes \(0 a 1 año\): 2/)
+  assert.doesNotMatch(message, /Edades de los niños|Niños \(2 a 11 años\)/)
+})

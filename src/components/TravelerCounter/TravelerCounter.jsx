@@ -58,7 +58,28 @@ function Figure({ kind, variant, index, scale = 1 }) {
   )
 }
 
-function Stepper({ label, hint, value, min, max, onChange }) {
+function Infant({ stroller = false, scale = 1 }) {
+  return stroller ? (
+    <svg width={40 * scale} height={48 * scale} viewBox="0 0 40 48" aria-hidden="true">
+      <path d="M8 16h25l-3 15H12z" fill="var(--blue)" />
+      <path d="M8 16a12 12 0 0 1 12-12v12z" fill="var(--yellow)" />
+      <circle cx="24" cy="12" r="5" fill="#f1c9a5" />
+      <path d="M5 11l3 5M12 31l-2 9m20-9 2 9M9 40h24" fill="none" stroke="#1a2b40" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="11" cy="41" r="4" fill="#1a2b40" /><circle cx="31" cy="41" r="4" fill="#1a2b40" />
+      <circle cx="11" cy="41" r="1.5" fill="#fff" /><circle cx="31" cy="41" r="1.5" fill="#fff" />
+    </svg>
+  ) : (
+    <svg width={24 * scale} height={30 * scale} viewBox="0 0 24 30" aria-hidden="true">
+      <path d="M5 18q7-8 14 0l-2 10H7z" fill="#f6bf50" stroke="#1a2b40" strokeWidth=".7" />
+      <circle cx="12" cy="10" r="7" fill="#f1c9a5" stroke="#1a2b40" strokeWidth=".6" />
+      <path d="M9 8q1-2 3-2" fill="none" stroke="#785440" strokeWidth="1" strokeLinecap="round" />
+      <circle cx="10" cy="11" r=".7" fill="#1a2b40" /><circle cx="14" cy="11" r=".7" fill="#1a2b40" />
+      <path d="M10 14q2 1.4 4 0" fill="none" stroke="#1a2b40" strokeWidth=".7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function Stepper({ label, hint, value, min, max, onChange, addDisabled = false }) {
   const id = useId()
   return (
     <div className="tc__step">
@@ -75,7 +96,7 @@ function Stepper({ label, hint, value, min, max, onChange }) {
         <output className="tc__value tabular" aria-live="polite">
           {value}
         </output>
-        <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label={`Agregar ${label.toLowerCase()}`}>
+        <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max || addDisabled} aria-label={`Agregar ${label.toLowerCase()}`}>
           <Plus size={18} weight="bold" />
         </button>
       </div>
@@ -87,11 +108,12 @@ function Stepper({ label, hint, value, min, max, onChange }) {
  * Contador de viajeros con escena animada: cada adulto o niño agregado aparece
  * como una figura; al quitarlo, sale con animación.
  */
-export default function TravelerCounter({ adults, kids, onAdults, onKids, error }) {
+export default function TravelerCounter({ adults, kids, infants, onAdults, onKids, onInfants, error }) {
   const reduce = useReducedMotion()
   const people = [
-    ...Array.from({ length: adults }, (_, i) => ({ key: `a${i}`, kind: 'adult', variant: i % 2 ? 'b' : 'a', index: i })),
+    ...Array.from({ length: adults }, (_, i) => ({ key: `a${i}`, kind: 'adult', variant: i % 2 ? 'b' : 'a', index: i, carrying: i < infants })),
     ...Array.from({ length: kids }, (_, i) => ({ key: `k${i}`, kind: 'child', variant: i % 2 ? 'a' : 'b', index: i + 1 })),
+    ...Array.from({ length: Math.max(0, infants - adults) }, (_, i) => ({ key: `stroller${i}`, kind: 'stroller', index: i })),
   ]
   // Con muchos viajeros las figuras se reducen para que siempre quepan en la escena
   const scale = Math.min(1, 7 / Math.max(people.length, 1))
@@ -103,19 +125,29 @@ export default function TravelerCounter({ adults, kids, onAdults, onKids, error 
             <motion.span
               key={p.key}
               className="tc__fig"
+              data-kind={p.kind}
               initial={reduce ? false : { opacity: 0, y: 18, scale: 0.4 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.4 }}
               transition={{ type: 'spring', stiffness: 420, damping: 22 }}
             >
-              <Figure kind={p.kind} variant={p.variant} index={p.index} scale={Math.max(scale, 0.42)} />
+              {p.kind === 'stroller' ? <Infant stroller scale={Math.max(scale, 0.28)} /> : <Figure kind={p.kind} variant={p.variant} index={p.index} scale={Math.max(scale, 0.28)} />}
+              {p.kind === 'adult' && <AnimatePresence initial={false}>{p.carrying && (
+                <motion.span className="tc__baby" data-carrying="true"
+                  initial={reduce ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: reduce ? 1 : 0.6 }} transition={{ duration: reduce ? 0 : .22 }}>
+                  <Infant scale={Math.max(scale, 0.28)} />
+                </motion.span>
+              )}</AnimatePresence>}
             </motion.span>
           ))}
         </AnimatePresence>
         <span className="tc__ground" />
       </div>
-      <Stepper label="Adultos" hint="12 años o más" value={adults} min={0} max={9} onChange={onAdults} />
-      <Stepper label="Niños" hint="De 0 a 11 años" value={kids} min={0} max={8} onChange={onKids} />
+      <Stepper label="Adultos" hint="12 años o más" value={adults} min={infants > 0 ? 1 : 0} max={9} onChange={onAdults} />
+      <Stepper label="Niños" hint="De 2 a 11 años" value={kids} min={0} max={8} onChange={onKids} />
+      <Stepper label="Infantes" hint="De 0 a 1 año" value={infants} min={0} max={8} onChange={onInfants} addDisabled={adults < 1} />
+      {adults < 1 && <p className="tc__notice">Agrega al menos un adulto para incluir infantes.</p>}
       {error && (
         <p className="field__error" role="alert">
           {error}
